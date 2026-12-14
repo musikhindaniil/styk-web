@@ -1,0 +1,1077 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="styk-google-client" content=""><title>СТЫК • студия мэшапов</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#323432;color:#242720;font:15px Arial,sans-serif}main{width:min(1100px,97%);margin:3vh auto;background:#d9d9ce;border:2px outset #eee;padding:7px;box-shadow:0 12px 32px #15151588}header,footer,.bar,.line{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header{background:#212623;color:#f6f2e2;padding:12px 18px;border-bottom:4px solid #eb582d}header b{font:bold italic 32px Arial;letter-spacing:-2px}header i{color:#ff6a39;letter-spacing:-5px;margin-right:7px}small,summary{font-size:13px}button,select,input{font:inherit;accent-color:#bd461e}button,select{background:linear-gradient(#fafaf2,#cecec3);border:1px solid #818177;border-radius:3px;box-shadow:inset 1px 1px white,0 1px #fff9;padding:7px 11px;color:#21251f;cursor:pointer}button:hover{filter:brightness(1.08)}button:active,button.on{background:#323932;color:#eeffb9;box-shadow:inset 1px 2px 3px #111}button.on:before{content:'● ';color:#bcf57b}button:disabled{opacity:.5;cursor:default}.right{margin-left:auto}.bar{padding:11px 8px;border-bottom:1px solid #aaa}.primary{background:#f36232;font-weight:bold;border-color:#83341c;color:#1a190e}section{margin:8px 0;border:1px solid #898b82;background:#eaeae1;padding:12px;box-shadow:inset 1px 1px white}h2{font-size:17px;margin:0;overflow-wrap:anywhere}.num{background:#333932;color:white;font:bold 16px monospace;padding:5px 9px}canvas{background:#232923;width:100%;height:68px;cursor:crosshair;margin:9px 0 4px;border:2px inset #bbb}.parts button{min-width:104px;font-weight:bold}.parts{margin-top:10px}input[type=number]{width:70px;padding:4px}details{margin-top:10px}summary{cursor:pointer;text-decoration:underline}p{line-height:1.4;margin:8px 0}.screen{background:#222b24;color:#dcf6a4;border:2px inset #999;padding:12px;font:15px monospace}footer{padding:10px;background:#bdbeb4;position:sticky;bottom:0;border-top:1px solid #888}#play{font-weight:bold;min-width:130px;padding:12px}#seek{flex:1;min-width:70px}#drop{text-align:center;border:2px dashed #95978a;margin:12px 3px;padding:42px 8px;background:#e7e7de}#drop h2{font-size:26px;letter-spacing:-1px}#drop button{padding:12px 24px;margin:14px}#help{padding:8px 15px}#warning{background:#ffedbb;padding:8px}#warning:empty{display:none}label{display:inline-flex;align-items:center;gap:5px}#notice{color:#8c280c;font-weight:bold}button:focus-visible{outline:3px solid #1266ab}.thin{font:13px monospace}body.over main{outline:5px solid #f36232}
+:root{color-scheme:dark}body{background:#101213;color:#e9ebec;font:15px -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{background:#1d2022;border:1px solid #414448;box-shadow:0 14px 60px #0006;margin:2vh auto;padding:10px}header{background:#161819;border-bottom:2px solid #ff7244}header small,.thin,small{color:#b8c0c4}button,select,input[type=number]{background:linear-gradient(#383d41,#2b2f32);border:1px solid #50565a;box-shadow:inset 0 1px #ffffff0b,0 1px 2px #0004;color:#f3f4f5;border-radius:4px;font-size:14px;min-height:34px}button:hover{border-color:#91989c}button.on{background:#20372f;border-color:#679c84;color:#b0faca}button.on:before{color:#83efaa}button.primary{background:#ff7747;color:#180d06;border:1px solid #ff966f}button:disabled{opacity:.55}.bar{border-color:#373c40}section,#drop{background:#24282b;border:1px solid #41464b;box-shadow:none;border-radius:5px}#drop{border:1px dashed #676e74;padding:48px 10px}#drop p{color:#bdc6cc}#drop button{margin:14px 5px}.num{background:#141618;color:#ffac75}canvas{border:1px solid #48514d;height:58px}summary{color:#c4ced4}footer{background:#17191a;border:1px solid #474d50;box-shadow:0 -6px 16px #0003}input{accent-color:#ff784a}.screen{border:1px solid #38433c;background:#161d19;color:#bce0c0}#warning,#notice:not(:empty){color:#ffce92;background:#392d20;padding:10px}#guide{background:#24282b;padding:15px;border-left:3px solid #ff7747;margin:9px 0;display:flex;gap:16px;align-items:center;flex-wrap:wrap}#guide strong{font-size:18px}#guide p{margin:4px 0;color:#cdd4d8}#guide small{color:#ff986b;font-weight:bold;letter-spacing:1px}#guide:empty{display:none}.target,button:focus-visible,canvas:focus-visible{outline:2px solid #ff8659;outline-offset:3px}body.lesson .bar,body.lesson #help,body.lesson section details,body.lesson section .line:first-child button,body.lesson section .line:nth-child(4),body.lesson #recipes,body.lesson #msg{display:none!important}body.lesson .parts button:nth-child(6){display:none}body.lesson section{padding:10px}body.lesson #guide button{white-space:nowrap}body.lesson header{padding:6px 12px}body.lesson main{margin:6px auto}body.lesson canvas{height:48px}body.lesson #guide{position:sticky;top:0;z-index:2;box-shadow:0 4px 12px #0004}body.lesson footer{z-index:3}.lesson .parts button:disabled{opacity:.64}.lesson canvas{cursor:default}.lesson canvas.target{cursor:crosshair}
+@media(max-width:760px){main{width:100%;padding:5px}header small{display:none}.parts button{min-width:0;flex:auto}.right{margin-left:0}body.lesson #guide{gap:6px;padding:9px}footer{gap:5px}#seek{width:80px}header b{font-size:24px}}
+#tempoBox{border-left:3px solid #86d7aa;padding:12px 16px;background:#202b29;margin:8px 0}#tempoBox .line:last-child{margin-top:9px}.adjust{margin-top:6px;color:#dce6e4}.adjust b{color:#a0e7bb}#tempoBox p{color:#ffd7a3;font-size:14px}dialog{background:#22252a;border:1px solid #484d55;color:#eee;border-radius:12px;width:min(430px,95vw);padding:21px}dialog::backdrop{background:#050608ad}dialog label{display:flex;cursor:pointer;gap:12px;padding:16px 10px;border-radius:7px;margin-top:10px;background:#303338}dialog label:has(:checked){outline:2px solid #929aff}dialog small{display:block;margin-top:5px}.mute[aria-pressed=true]{color:#ffc5ae;border-color:#ef886a;background:#532f29}section.muted canvas{opacity:.32}section.muted h2{color:#a6acb3}.bpmbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:9px 8px;border-bottom:1px solid #373c40}.bpmbar input[type=range]{flex:1;min-width:100px;max-width:420px}.bpmbar button{font-size:18px;min-width:38px;padding:4px}.bpmbar input[type=number]{font-variant-numeric:tabular-nums;font-weight:bold;text-align:center;width:80px}body.lesson .bpmbar{display:none}.bpmbar small{margin-left:auto}
+body.modern{background:#141519;color:#eef0f5;font:14px/1.4 -apple-system,BlinkMacSystemFont,Arial,sans-serif;accent-color:#8994ff}
+.modern main{background:#1b1d22;padding:0 18px 15px;border:none;border-radius:14px;box-shadow:none;width:min(1160px,100%);margin:10px auto}
+.modern header{background:none;border-bottom:1px solid #383a43;padding:14px 0;color:#f3f4fa;gap:12px}.modern header b{font:800 21px -apple-system,Arial;letter-spacing:-.8px}.modern header i{color:#919bff;letter-spacing:-4px}.modern header small{display:none}.modern #tour{margin-left:auto}
+.modern button,.modern select,.modern input[type=number]{background:#343740;border:1px solid transparent;border-radius:6px;box-shadow:none;color:#ebedf6;font:500 14px -apple-system,Arial;min-height:34px}.modern button:hover:not(:disabled){background:#444854;filter:none}.modern button.primary,.modern button.primary:hover{background:#6370ea;color:white}.modern button.on,.modern button.on:hover{background:#414878;color:#f0f2ff;border-color:#858fff}.modern button.on:before{color:#b7beff}.modern input{accent-color:#8a96ff}.modern .bar,.modern .bpmbar{border-color:#34363f;padding:10px 0}.modern #guide,.modern #tempoBox{background:#22252e;border:0;border-radius:8px;color:#cdd2e2;padding:12px 15px}.modern #tempoBox b,.modern #guide small{color:#b0baff}.modern #tempoBox strong{color:#fff}
+.modern section,.modern #drop{background:#24262d;border:0;border-radius:10px;padding:15px;margin:10px 0}.modern #drop{padding:8vh 10px;border:1px dashed #525769}.modern .num{background:#333745;color:#bdc6ff;border-radius:5px;font-size:13px}.modern h2{font-size:16px;font-weight:600}.modern canvas{background:#17191e;border:0;border-radius:5px}.modern footer{background:#1b1d22;border:none;border-top:1px solid #393d49;box-shadow:none;padding:12px 0}.modern .screen{background:none;color:#c2c6d4;border:0;font:14px -apple-system,Arial}.modern summary{text-decoration:none;color:#aab3ce}.modern .mute[aria-pressed=true]{background:#57383d;color:#ffb5ba}.modern .parts button{min-width:92px}.modern #save{background:#454c78}.modern .line h2{min-width:0}.modern .bpmbar button{font-size:20px}
+
+body.home main>:is(.bar,.bpmbar,#msg,footer,#help,#guide,#tempoBox,#rows,#warning),body.home header small,body:not(.home) #mine,body.home #toHome,body.lesson #toHome{display:none!important}
+body.home main{max-width:1060px;margin:4vh auto;padding:0 22px 22px}
+body.home header{padding:16px 0;background:transparent;gap:12px}
+body.home #mine{margin-left:auto}
+body.home #tour{margin-left:0}
+body.home #drop{margin:22px 0 0;padding:clamp(60px,15vh,150px) 12px}
+body.home #drop h2{font-size:clamp(23px,3vw,34px);letter-spacing:-.8px}
+body.home #drop p{margin:8px 0;color:#bdc2cc}
+body.home #drop button{font-size:16px;padding:14px 32px;margin:20px auto 13px}
+body.home #drop small{display:block}body.home #drop>svg{display:block;margin:0 auto 20px;color:#ff9263}
+body.modern.home #drop svg{color:#a0acff}
+#mixes{width:min(630px,96%)}#mixList{margin-top:16px;line-height:1.5}
+.mixItem{display:flex;align-items:center;gap:6px;border-top:1px solid #444853;padding:12px 0;flex-wrap:wrap}
+.mixItem .openMix{text-align:left;flex:1;min-width:145px;overflow-wrap:anywhere;padding:12px}
+@media(max-width:650px){body.home main{margin:0 auto;padding:0 10px 12px}body.home header{gap:6px}body.home header b{width:100%}body.home #mine{margin:0}body.home header button{padding:6px;font-size:13px}.home .tagline{display:none}}
+
+#drop{position:relative;isolation:isolate;overflow:hidden}
+#drop #lcd{position:absolute;inset:0;z-index:-2;width:100%;height:100%;margin:0;border:0;background:transparent;pointer-events:none;image-rendering:pixelated}
+#drop.lit:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:repeating-linear-gradient(0deg,#09091b44 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,#0d111733 0 1px,transparent 1px 3px);mask-image:radial-gradient(ellipse,transparent 18%,black 70%)}
+#drop.lit{background:#191c25;border-color:#4c5060}
+#previewBar:not([hidden]){display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:16px}
+#previewBar small{margin-right:5px}#previewBar button[aria-pressed=true]{border-color:#afb6ff;background:#404475;color:white}
+#previewBar button{min-height:36px}#previewBar .primary{margin-left:auto}
+#fxSettings{margin-top:16px;width:100%}body:not(.home) #fxSettings{display:none}
+@media(max-height:750px){body.home:has(#previewBar:not([hidden])) #drop{padding-block:8vh}}
+
+#drop.lit:is([data-style="4"],[data-style="5"],[data-style="6"]) #lcd{image-rendering:auto}
+#drop.lit:is([data-style="5"],[data-style="6"]):after{background:radial-gradient(ellipse,#05030cbb,transparent 55%);mask-image:none}
+#drop.lit[data-style="4"]:after{background:repeating-linear-gradient(to bottom,transparent 0 2px,#0304208c 2px 3px,#07091b40 3px 4px),repeating-linear-gradient(to right,#f047360d 0 1px,#3141e514 1px 2px,transparent 2px 3px);mask-image:none}
+#previewBar small{display:none}#previewBar button{padding:7px 9px;font-size:13px}
+#previewBar button[data-fx]{flex:auto}
+#previewBar button[data-fx="0"]{margin-right:0}
+#previewBar:before{content:"";order:1;width:100%;height:0}
+#previewBar button:not([data-fx]){order:2}
+#drop.lit small{color:white;text-shadow:0 1px 4px black,0 0 9px black} #drop.lit p{text-shadow:0 1px 4px black}body.glass{background:#030514;color:#f7faff;min-height:100vh;isolation:isolate;accent-color:#ff9667}
+body.glass #lcd{position:fixed;inset:0;width:100%;height:100%;margin:0;border:none;border-radius:0;pointer-events:none;z-index:-2;background:#030514;image-rendering:auto}
+body.glass:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(#02081980,#03091c33 28%,#03081544 72%,#01071688)}
+body.glass.home:before{background:linear-gradient(#00051466,transparent 25%,transparent 76%,#00061652),radial-gradient(ellipse 32% 40% at center,#01051491,transparent)}
+body.glass main,body.glass.home main,body.glass.lesson main{margin:0 auto;border:0;box-shadow:none;background:transparent;padding:0 clamp(14px,3vw,48px) 18px;width:100%;max-width:1350px;border-radius:0}
+body.glass.home main{min-height:100svh;max-width:none;display:flex;flex-direction:column;padding-bottom:0}
+body.glass header,body.glass.home header,body.glass.lesson header{border:none;background:transparent;padding:20px 0;gap:10px;text-shadow:0 1px 9px #0008}
+.glass header b{font:italic 900 27px Arial;letter-spacing:-1px}.glass header i{color:#ff895d}
+body.glass.home #drop{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;background:none;padding:20px 0 10vh;margin:0;box-shadow:none;border:0;overflow:visible;text-shadow:0 2px 16px #000b}
+body.glass.home #drop:after{display:none}
+body.glass.home #drop h2{font-size:clamp(32px,4vw,54px);font-weight:700;letter-spacing:-.045em}
+body.glass.home #drop svg{color:#ff986f;margin-bottom:18px}
+body.glass.home #drop p{font-size:17px;color:#eff4fc}body.glass.home #drop small{color:#e0e7f5}
+body.glass :is(button,select,input[type=number]),body.glass #previewBar button{background:linear-gradient(155deg,#ffffff24,#b1d3ff09),#10182b52;color:#fff;border:1px solid #ffffff38;box-shadow:inset 0 1px 0 #ffffff20,0 3px 12px #01071920;border-radius:12px;backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);transition:background .16s,border-color .16s}
+body.glass header button{padding:10px 17px;border-radius:24px;font-weight:550}
+body.glass button:hover:not(:disabled){background-color:#ffffff29;border-color:#ffffff80}
+body.glass button.primary,body.glass button.primary:hover{background:linear-gradient(160deg,#ffb287ed,#ff7952d9);color:#21120e;border-color:#ffdbbdab;font-weight:650}
+body.glass.home #drop button{border-radius:30px;padding:16px 38px;margin:21px 0 16px;font-size:17px}
+body.glass button.on,body.glass button.on:hover{background:#42636099;color:#d8fffa;border-color:#92f4e596}
+body.glass button.on:before{color:#86ffdf}body.glass input{accent-color:#ff9268}
+body.glass :is(section,#guide,#tempoBox,.bar,.bpmbar,footer,#help,#msg,dialog,#warning:not(:empty),#notice:not(:empty)){background:linear-gradient(115deg,#efffff0e,transparent),#071022a8;backdrop-filter:blur(24px) saturate(125%);-webkit-backdrop-filter:blur(24px) saturate(125%);border:1px solid #ffffff25;border-radius:17px;box-shadow:inset 0 1px #ffffff0c,0 8px 28px #01041219;padding:13px 16px;color:#f4f7ff}
+body.glass :is(.bar,.bpmbar,#help,#msg){margin:8px 0}
+body.glass footer{background-color:#070c1ac9;bottom:8px;z-index:4}
+body.glass dialog{background-color:#0b1225da;padding:20px}body.glass dialog::backdrop{background:#00061755;backdrop-filter:blur(6px)}
+.glass dialog label{background:#ffffff0e;border-radius:10px}.glass dialog label:has(:checked){outline-color:#ff9a75}
+body.glass :is(summary,small,#guide p,.adjust){color:#e0e9f8}
+body.glass :is(#guide small,#tempoBox b,.num){color:#ffbe9b}
+body.glass section canvas{background:#090e2088}
+.glass #fxSettings,body:not(.glass) #motionControl{display:none}
+body.glass.home #motionControl{display:flex}
+body.glass:not(.home) #motionControl,body:not(.home) #lcd{display:none}
+body.glass:not(.home){background:#11151d}
+body.glass:not(.home):before{display:none}
+body.glass:not(.home) :is(section,.bar,.bpmbar,#msg,#guide,#help,#tempoBox,footer){background:#1c222d;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+body.glass.over main{outline:0;box-shadow:inset 0 0 80px #ffad8699}
+@media(max-width:660px){body.glass.home header button{padding:8px 10px;font-size:13px}body.glass.home header{gap:5px}body.glass.home #drop p{font-size:15px}body.glass.home #drop small{font-size:12px}body.glass.home:before{background:radial-gradient(ellipse 70% 41%,#010516da,#00041455)}}
+body.console{--ink:#eef1e7;--muted:#adb9ac;--edge:#39433b;--signal:#d2fc81;--surface:#181d19;background:#101411;color:var(--ink);font:14px system-ui,sans-serif}
+body.console main,body.console.home main{width:min(1460px,100%);max-width:none;margin:0 auto;padding:0 clamp(12px,3vw,40px) 18px;background:transparent;border:0;border-radius:0;box-shadow:none}
+body.console header,body.console.home header,body.console.lesson header{padding:14px 0;background:transparent;border-bottom:1px solid var(--edge)}
+.console .brand{font-weight:850;font-size:22px;letter-spacing:-1px;background:none;border:0;padding:0 4px;box-shadow:none}
+.console .brand .uiIcon{color:var(--signal)}
+.console :is(button,select,input[type=number]){background:#202720;color:var(--ink);border:1px solid var(--edge);border-radius:2px;box-shadow:none;font:inherit;font-size:13px}
+.console button:hover:not(:disabled){filter:none;border-color:var(--signal);background:#2c3828}
+.console :is(button.primary,button.on,button[aria-pressed=true]){background:var(--signal);color:#151c0e;border-color:var(--signal)}
+.console button.on:before{display:none}
+.console input{accent-color:var(--signal)}
+.console small,.console summary{color:var(--muted)}
+.console :is(.bar,.bpmbar){border-color:var(--edge)}
+.console .bpmbar small{margin:0}
+.console :is(dialog,section,#tempoBox,#guide,footer,#msg,#help){background:var(--surface);border:1px solid var(--edge);border-radius:0;box-shadow:none}
+.console dialog label{background:#212923;border-radius:2px}
+.console dialog label:has(:checked){outline-color:var(--signal)}
+.console footer{z-index:2}
+.console #guide:not(:empty){border-left:2px solid var(--signal);font-size:13px}
+.console #guide strong{font-size:14px}
+.console #guide small,.console #tempoBox b{color:var(--signal)}
+.console #notice:not(:empty){margin:6px 0}
+body.console.home #drop{background:#181d19;border:1px dashed #536650;border-radius:2px;padding:clamp(70px,15vh,155px) 12px}
+body.console.home #drop.lit{background:#141a18}
+body.console.home #drop svg{color:var(--signal)}
+body.console.home #drop button svg{margin:0;color:currentColor}
+.console .workbench{display:grid;grid-template-columns:minmax(0,1fr) 240px;align-items:start;border:1px solid var(--edge);background:var(--surface)}
+.console .tracks{min-width:0}
+.console .mixControls{padding:0 10px 10px;border-left:1px solid var(--edge);min-width:0}
+.console .mixControls h2{padding:9px 0;border-bottom:1px solid var(--edge)}
+.console .mixControls .bpmbar input[type=range]{flex-basis:100%;max-width:100%}
+.console .mixControls #tempoBox{padding:10px 0;border-width:1px 0 0}
+.console .mixControls select{max-width:100%}
+.console .mixControls .line{gap:5px}
+.console .mixControls .line button{padding:5px}
+.console .deskTrack{display:grid;grid-template-columns:200px minmax(0,1fr);margin:0;padding:0;border-width:0 0 1px}
+.console .channel{padding:10px;border-right:1px solid var(--edge);min-width:0}
+.console .channel h2{font-size:14px;overflow-wrap:anywhere}
+.console .channel .num{padding:0;color:var(--muted);background:none;font-size:11px}
+.console .channelTop,.console .channelActions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.console .channelActions{margin-top:8px}
+.console .channelActions button,.console .deskTrack .parts button{min-width:0;padding:4px 6px;font-size:11px}
+.console .deskTrack .parts{margin-top:8px;gap:4px}
+.console .deskTrack .channel label{font-size:11px}
+.console .trackLane{min-width:0;padding-bottom:7px}
+.console .timelineRuler{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:31px;border-bottom:1px solid var(--edge);color:var(--muted);font:11px monospace;align-items:center}
+.console .timelineRuler>span{padding:0 10px}
+.console .ticks{display:flex;justify-content:space-between;border-left:1px solid var(--edge);padding:0 9px}
+.console .deskTrack canvas{height:62px;margin:0;border:0;background:#121813;display:block;width:100%;cursor:crosshair}
+.console .trackFields{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:6px 8px}
+.console .trackFields label{display:grid;gap:4px;color:var(--muted);font-size:10px;min-width:0}
+.console .trackFields input{width:100%;padding:5px}
+.console .trackQuick{display:flex;gap:4px;flex-wrap:wrap;padding:0 8px}
+.console .trackQuick button{padding:4px;font-size:11px}
+.console .lesson .trackFields{display:none}
+.console #saveStatus:empty{display:none}
+body:not(.console) .tracks>#timelineRuler,body:not(.console) .mixControls>h2,body.lesson #timelineRuler,body.lesson .mixControls,body.home .workbench{display:none}
+body.console.lesson .workbench{display:block;border:0}
+.uiIcon{width:16px;height:16px;flex:0 0 16px;vertical-align:middle}
+button:has(.uiIcon){display:inline-flex;align-items:center;justify-content:center;gap:6px}
+@media(max-width:950px){.console .workbench{grid-template-columns:minmax(0,1fr)}.console .mixControls{border:0}}
+@media(max-width:660px){.console .deskTrack,.console .timelineRuler{grid-template-columns:125px minmax(0,1fr)}.console .trackFields{grid-template-columns:repeat(2,minmax(0,1fr))}.console .deskTrack canvas{height:49px}.console .bpmbar input[type=range]{max-width:100%}}
+.console .deskTrack .signal{position:relative}
+.console .mixPlayhead{position:absolute;height:100%;top:0;left:var(--playhead,0%);width:1px;background:var(--signal);pointer-events:none}
+body.console .brand{background:none;border:0;box-shadow:none;font-size:23px;line-height:1.15}
+body.console #save{background:#303e29;border-color:#4b6840;color:#e4f4d8}
+.console .mixControls .bpmbar>label{flex-basis:100%}
+.console .mixControls .bpmbar small{display:none}
+.console .mixControls .bpmbar input[type=number]{width:64px}
+.console .mixControls .bpmbar button{min-width:28px}
+.console .mixControls .bpmbar{column-gap:5px}
+/* Club poster typography with an LED raster reserved for the home screen. */
+body.console{
+ --ink:#f2f6ee;--muted:#b4bdb0;--edge:#3d4d3a;--signal:#a9ff55;--surface:#101610;
+ background:#070a07;color:var(--ink)
+}
+body.console main,body.console.home main{width:min(1500px,100%);padding-inline:clamp(14px,4vw,64px)}
+body.console header,body.console.home header,body.console.lesson header{border-bottom:1px solid #649252;min-height:65px;gap:10px}
+body.console .brand{font:900 27px/1 Arial,sans-serif;letter-spacing:-.1em;color:#080d07;background:var(--signal);padding:5px 9px 5px 6px;border-radius:0}
+.console .tagline,.console .timelineRuler,.console .screen,.console .mixControls label,.console .trackFields label,.console #saveStatus,.console .num{font-family:ui-monospace,monospace}
+.console .tagline{font-size:12px;color:var(--muted)}
+body.console :is(button,select,input[type=number]){border-radius:0;background:#111811;border-color:#405440}
+body.console :is(button.primary,button.on,button[aria-pressed=true]){background:var(--signal);color:#081206;border-color:var(--signal)}
+.console :is(button,input,select):focus-visible{outline:2px solid #ff76bc;outline-offset:2px}
+.console .workbench,.console .mixControls{background:#090e09}
+.console :is(.deskTrack,#guide,#msg,footer,#help,dialog){background:#101610}
+.console #guide small,.console #tempoBox strong{color:var(--signal)}
+.console .deskTrack canvas{background:#090e09}
+.console .timelineRuler{background:#202e1e;color:#d2e7c8}
+.console .mixControls h2,.console dialog h2{color:var(--signal);font:700 15px ui-monospace,monospace}
+.console .trackFields input{background:#151e14}
+.console button[aria-label=Выключить][aria-pressed=true]{background:#ff76bc;color:#210719;border-color:#ff76bc}
+body.console #save{background:transparent;border:1px solid #698359;color:#ddf4d0}
+.console .mixItem{border-color:var(--edge)}
+.console dialog label{background:#151e15}
+.console dialog label:has(:checked){outline-color:var(--signal)}
+.console #previewBar button[aria-pressed=true]{background:var(--signal);color:#10160b;border-color:var(--signal)}
+body.console.home #drop{isolation:isolate;display:grid;grid-template-columns:minmax(310px,.85fr) minmax(380px,1.15fr);align-items:center;min-height:min(650px,75svh);margin:0;padding:20px 0;border:0;border-bottom:1px solid var(--edge);background:transparent;text-align:left;overflow:hidden}
+body.console.home #drop:after{display:none}
+#dropContent{display:contents}
+body.console.home #dropContent{display:block;grid-column:1;grid-row:1;position:relative;z-index:1;padding:clamp(12px,2vw,24px)}
+body.console.home #dropContent>svg{display:none}
+body.console.home #drop h2{font:950 clamp(54px,7vw,116px)/.85 Arial,sans-serif;letter-spacing:-.09em;text-transform:uppercase;color:var(--signal);max-width:7ch;overflow-wrap:normal;margin:0 0 22px}
+body.console.home #drop p{font-size:16px;color:#edf6e7;margin:0;max-width:31ch;text-shadow:0 1px 6px #000}
+body.console.home #drop small{font:11px/1.5 ui-monospace,monospace;color:#bbc4b7;max-width:36ch}
+body.console.home #drop button{margin:20px 0 13px;padding:13px 17px;font-size:14px;border:1px solid var(--signal)}
+body.console.home #drop button svg{display:block;color:currentColor;margin:0}
+body.console.home #drop #lcd{position:relative;grid-column:2;grid-row:1;z-index:0;width:100%;height:auto;aspect-ratio:576/440;background:transparent;image-rendering:auto}
+body.console.home #drop:has(#lcd[hidden]){grid-template-columns:1fr}
+body.console.home #drop:has(#lcd[hidden]) #dropContent{justify-self:center;text-align:center}
+body.console.home #drop:has(#lcd[hidden]) #dropContent :is(h2,p,small){margin-inline:auto}
+body.console.over main{outline:none}
+body.console.over #drop{box-shadow:inset 0 0 0 1px var(--signal)}
+body.console.home #motionControl{display:flex}
+@media(max-width:760px){
+ body.console.home #drop{grid-template-columns:1fr;min-height:calc(100svh - 110px);align-content:center;padding:28px 0}
+ body.console.home #dropContent{grid-column:1;grid-row:2;padding:0 5px 8px}
+ body.console.home #drop h2{font-size:clamp(51px,12vw,84px)}
+ body.console.home #drop #lcd{grid-column:1;grid-row:1;width:min(100%,470px);max-height:35svh;object-fit:contain;justify-self:center;margin:0 0 17px}
+}
+body.console.home #drop[data-style="7"] #lcd{filter:drop-shadow(0 0 7px #83ff5345)}
+body.console header button.brand{color:#080d07;background:var(--signal)}
+body.console header button.brand:hover{color:#080d07;background:#d0ffad}
+body.console.home{isolation:isolate}
+body.console.home main{min-height:100svh;display:flex;flex-direction:column}
+body.console.home #lcd{
+ position:fixed;inset:0;display:block;width:100%;height:100%;margin:0;
+ border:0;background:transparent;z-index:-2;pointer-events:none;image-rendering:auto
+}
+body.console.home #lcd[hidden]{display:none}
+body.console.home:has(#lcd:not([hidden]))::before{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(90deg,#070a07ee 0%,#070a07c2 23%,#070a0726 61%,#070a0710),
+ linear-gradient(#070a077d,transparent 22%,transparent 80%,#070a0766)
+}
+body.console.home #drop{flex:1;grid-template-columns:1fr;align-content:center;border:0;min-height:0}
+body.console.home #dropContent{padding-block:42px}
+body.console.home #drop h2{position:relative;text-wrap:balance}
+body.console.home #drop h2::before,body.console.home #drop h2::after{
+ content:attr(data-title);position:absolute;inset:0;opacity:0;pointer-events:none
+}
+body.console.home.fx-moving #drop h2::before{color:#ff76bc;animation:titleGlitchTop 10.7s infinite}
+body.console.home.fx-moving #drop h2::after{color:#82d7ff;animation:titleGlitchBottom 10.7s infinite}
+@keyframes titleGlitchTop{
+ 0%,76%,81%,100%{opacity:0}
+ 77%,78%{opacity:.88;clip-path:inset(22% 0 65% 0);transform:translate(5px,-1px)}
+ 79%,80%{opacity:.82;clip-path:inset(58% 0 35% 0);transform:translate(-4px,1px)}
+}
+@keyframes titleGlitchBottom{
+ 0%,76%,81%,100%{opacity:0}
+ 77%,78%{opacity:.9;clip-path:inset(47% 0 43% 0);transform:translate(-6px,1px)}
+ 79%,80%{opacity:.75;clip-path:inset(10% 0 82% 0);transform:translate(4px,-1px)}
+}
+@media(max-width:760px){
+ body.console.home #dropContent{grid-row:1;padding-top:30svh}
+ body.console.home:has(#lcd:not([hidden]))::before{
+  background:linear-gradient(#070a077a,transparent 21%,#070a073b 42%,#070a07e8 71%)
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ body.console.home #drop h2::before,body.console.home #drop h2::after{animation:none!important}
+}
+body.console.home #drop.lit{background:transparent}
+#driveDialog a,.mixItem a{color:#b9ee86} #driveForm>label{margin-bottom:13px} #driveName{min-width:0;flex:1;padding:7px}.googleSignIn:not([hidden]){display:inline-flex;align-items:center;min-height:40px;padding:0 16px;background:#f7f8fa;color:#192024!important;border:1px solid #bbc2c9;font:600 14px system-ui;text-decoration:none}.googleSignIn:focus-visible{outline:2px solid #a9ff55;outline-offset:3px}
+.mixItem a:has(.uiIcon),.googleSignIn:has(.uiIcon){display:inline-flex;align-items:center;gap:6px}
+.mixItem .openMix:has(.uiIcon){justify-content:flex-start;gap:8px}
+.mixItem .openMix strong,.mixItem .openMix small{display:block}
+@media(max-width:480px){body.home header:has(.brand) button:has(.uiIcon){gap:4px;padding-inline:7px}}
+body #settings{width:min(500px,94vw)}
+#settings .themeOption{
+ display:grid;grid-template-columns:16px clamp(68px,20vw,108px) minmax(0,1fr);
+ align-items:center;gap:11px;padding:9px 10px;min-height:72px;cursor:pointer
+}
+#settings .themeOption input{margin:0}
+#settings .themeOption strong{font-weight:650}
+#settings .themeOption small{font-size:12px;line-height:1.35;margin-top:4px}
+#settings .themeOption:focus-within{outline:2px solid currentColor;outline-offset:2px}
+.themeThumb{
+ --preview-bg:#171a16;--preview-panel:#222921;--preview-line:#435046;
+ --preview-accent:#a9ff55;--preview-radius:0px;
+ position:relative;display:grid;grid-template-rows:9px 1fr;isolation:isolate;
+ aspect-ratio:1.75;background:var(--preview-bg);border:1px solid var(--preview-line);
+ border-radius:var(--preview-radius);overflow:hidden;pointer-events:none
+}
+.themeThumb .thumbHeader{
+ display:flex;justify-content:space-between;align-items:center;padding:0 5px;
+ background:#0c100be0;border-bottom:1px solid var(--preview-line)
+}
+.themeThumb .thumbHeader::before{content:"";width:12px;height:3px;background:var(--preview-accent)}
+.themeThumb .thumbHeader::after{
+ content:"";width:18px;height:2px;background:linear-gradient(to right,#e7eae7 0 40%,transparent 40% 54%,#e7eae7 54%);opacity:.65
+}
+.themeThumb .thumbBody{position:relative;display:grid;align-content:center;gap:4px;padding:4px 6px}
+.themeThumb .thumbLead{display:block;width:42%;height:4px;background:var(--preview-accent);border-radius:1px}
+.themeThumb .thumbButton{
+ display:block;width:34%;height:6px;background:var(--preview-accent);border-radius:var(--preview-radius)
+}
+.themeThumb .thumbRows{
+ display:grid;gap:2px;padding:3px;background:var(--preview-panel);border:1px solid var(--preview-line);border-radius:var(--preview-radius)
+}
+.themeThumb .thumbRows::before,.themeThumb .thumbRows::after{
+ content:"";height:2px;background:repeating-linear-gradient(to right,var(--preview-accent) 0 2px,transparent 2px 4px);opacity:.76
+}
+.themeThumb[data-theme=console] .thumbBody::after{
+ content:"";position:absolute;right:5%;top:2px;width:42%;height:48%;
+ background:radial-gradient(circle,var(--preview-accent) 0 28%,transparent 35%) 0 0/3px 3px;
+ mask-image:radial-gradient(ellipse,#000 8%,transparent 72%);opacity:.93
+}
+.themeThumb[data-theme=glass]{
+ --preview-bg:#040619;--preview-panel:#101a37a8;--preview-line:#61748a;
+ --preview-accent:#ff976f;--preview-radius:3px;
+ background:radial-gradient(ellipse at 9% 77%,#fa5116, #fa8714 8%,#51afac 24%,transparent 40%),
+ radial-gradient(ellipse at 98% 39%,#fc611b,#d9a823 9%,#53a6af 21%,transparent 47%),#090c2a
+}
+.themeThumb[data-theme=glass] .thumbBody{justify-items:center}
+.themeThumb[data-theme=glass] .thumbRows{width:74%}
+.themeThumb[data-theme=glass] .thumbLead{background:#f9f8f7}
+.themeThumb[data-theme=modern]{
+ --preview-bg:#171921;--preview-panel:#2b2e3a;--preview-line:#41475a;
+ --preview-accent:#a0aaff;--preview-radius:3px
+}
+.themeThumb[data-theme=modern] .thumbBody{padding-inline:10px}
+.themeThumb[data-theme=modern] .thumbRows{border-color:transparent}
+.themeThumb[data-theme=classic]{
+ --preview-bg:#2b2926;--preview-panel:#393630;--preview-line:#6a5947;--preview-accent:#ff8450
+}
+.themeThumb[data-theme=classic] .thumbHeader{background:#201c19;border-bottom-color:var(--preview-accent)}
+@media(max-width:390px){
+ #settings .themeOption{gap:8px;padding-inline:7px}
+ #settings .themeOption small{font-size:11px}
+}
+</style>
+<main>
+<header><button type=button class=brand onclick="goHome()" aria-label="СТЫК — на главную">СТЫК</button> <span class=tagline>Студия мэшапов</span> <small class=right>СТЕРЕО &nbsp; / &nbsp; 44,1 кГц &nbsp; / &nbsp; ЛОКАЛЬНО</small><button id=mine onclick="library()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="18" x="3" y="3" rx="1" />
+  <path d="M7 3v18" />
+  <path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z" /></svg>Мои миксы</button><button id=tour onclick="enter()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14" />
+  <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></svg>Обучение</button><button onclick="settings.showModal()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+  <circle cx="12" cy="12" r="3" /></svg>Настройки</button></header>
+<dialog id=driveDialog aria-labelledby=driveTitle>
+ <form id=driveForm>
+  <div class=line><h2 id=driveTitle>Сохранить на Google Диск</h2><button type=button class=right onclick="if(!savingToDrive)driveDialog.close()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg>Закрыть</button></div>
+  <p id=driveMessage role=status></p>
+  <p><a class=googleSignIn id=driveConnect href="#" hidden><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+  <polyline points="10 17 15 12 10 7" />
+  <line x1="15" x2="3" y1="12" y2="12" /></svg>Войти через Google</a></p>
+  <label>Название микса <input type=text id=driveName required maxlength=120></label>
+  <button id=driveSave class=primary hidden><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13v8" />
+  <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" />
+  <path d="m8 17 4-4 4 4" /></svg>Сохранить проект</button>
+ </form>
+</dialog>
+<dialog id=mixes aria-labelledby=mixTitle><div class=line><h2 id=mixTitle>Мои миксы</h2><button class=right onclick="this.closest('dialog').close()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg>Закрыть</button></div><div id=mixList></div></dialog><dialog id=settings aria-labelledby=settingsTitle><div class=line><h2 id=settingsTitle>Тема студии</h2><button class=right onclick="settings.close()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>Готово</button></div>
+<label class=themeOption>
+ <input type=radio name=look value=console onchange="setLook(this.value)">
+ <span class=themeThumb data-theme=console aria-hidden=true><span class=thumbHeader></span><span class=thumbBody><span class=thumbLead></span><span class=thumbButton></span><span class=thumbRows></span></span></span>
+ <span><strong>Пульт</strong><small>Кислотный зелёный, LED-растр и дорожки на общей шкале</small></span>
+</label>
+<label class=themeOption>
+ <input type=radio name=look value=glass onchange="setLook(this.value)">
+ <span class=themeThumb data-theme=glass aria-hidden=true><span class=thumbHeader></span><span class=thumbBody><span class=thumbLead></span><span class=thumbButton></span><span class=thumbRows></span></span></span>
+ <span><strong>Стекло</strong><small>Тепловизор на главной, спокойный тёмный редактор</small></span>
+</label>
+<label class=themeOption>
+ <input type=radio name=look value=modern onchange="setLook(this.value)">
+ <span class=themeThumb data-theme=modern aria-hidden=true><span class=thumbHeader></span><span class=thumbBody><span class=thumbLead></span><span class=thumbButton></span><span class=thumbRows></span></span></span>
+ <span><strong>Современная</strong><small>Графитовые панели и сиреневые акценты</small></span>
+</label>
+<label class=themeOption>
+ <input type=radio name=look value=classic onchange="setLook(this.value)">
+ <span class=themeThumb data-theme=classic aria-hidden=true><span class=thumbHeader></span><span class=thumbBody><span class=thumbLead></span><span class=thumbButton></span><span class=thumbRows></span></span></span>
+ <span><strong>Классическая</strong><small>Тёмная студия с оранжевыми кнопками</small></span>
+</label><label id=motionControl><input type=checkbox id=still onchange="localStorage.stykStill=this.checked?'1':'0';syncFx()">Остановить движение фона</label><button id=fxSettings onclick="settings.close();showFx(choice||4)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+  <path d="M7 12h10" /></svg>Анимация главной · Превью</button></dialog><div id=guide aria-live=polite></div>
+<input hidden type=file id=files multiple accept="audio/*,.flac,.m4a,.ogg">
+<div class=bar><button onclick="files.click()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg>Добавить песни</button><button onclick="undo()" id=back><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5" />
+  <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /></svg>Отменить</button><button onclick="swap()" id=ab>Запомнить вариант</button><button id=saveMixButton class=right onclick="saveMix()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+  <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
+  <path d="M7 3v4a1 1 0 0 0 1 1h7" /></svg>Сохранить микс</button><span id=saveStatus role=status></span><button id=toHome onclick="homePage()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" /></svg>На главную</button></div>
+<div id=drop><canvas id=lcd aria-hidden=true width=288 height=144 hidden></canvas><div id=dropContent><svg width="72" height="54" viewBox="0 0 72 54" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M4 23v8m8-16v24m8-29v34m8-24v14m8-30v46m8-34v22m8-28v34m8-25v16m8-12v8"/></svg><h2 data-title="Новый мэшап">Новый мэшап</h2><p>Перетащите сюда две или три песни. Аудио обработается в браузере.</p><button class=primary onclick="files.click()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="17 8 12 3 7 8" />
+  <line x1="12" x2="12" y1="3" y2="15" /></svg>Выбрать файлы</button><small>MP3, WAV, FLAC, M4A · от 3 секунд до 3 минут · до 100 МБ на файл</small></div></div>
+<div id=previewBar hidden><small>ПРЕВЬЮ</small><button data-fx=1 onclick="showFx(1)">1　Волны</button><button data-fx=2 onclick="showFx(2)">2　Плазма</button><button data-fx=3 onclick="showFx(3)">3　Орбиты</button><button data-fx=4 onclick="showFx(4)">4　Кинескоп</button><button data-fx=5 onclick="showFx(5)">5　Тепловизор</button><button data-fx=6 onclick="showFx(6)">6　Аура</button><button data-fx=7 onclick="showFx(7)">7　LED</button><button data-fx=0 onclick="showFx(0)">Без анимации</button><button id=pauseFx onclick="paused=!paused;syncFx()">Ⅱ Пауза</button><button class=primary onclick="endFx(true)">Выбрать</button><button onclick="endFx(false)">Отмена</button></div>
+<div id=notice role=alert></div><div id=recipes class=bar><b>Начать с</b><button onclick="preset(0)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+  <line x1="12" x2="12" y1="19" y2="22" /></svg>Голос + музыка</button><button onclick="preset(1)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11.9 12.1 4.514-4.514" />
+  <path d="M20.1 2.3a1 1 0 0 0-1.4 0l-1.114 1.114A2 2 0 0 0 17 4.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 17.828 7h1.344a2 2 0 0 0 1.414-.586L21.7 5.3a1 1 0 0 0 0-1.4z" />
+  <path d="m6 16 2 2" />
+  <path d="M8.2 9.9C8.7 8.8 9.8 8 11 8c2.8 0 5 2.2 5 5 0 1.2-.8 2.3-1.9 2.8l-.9.4A2 2 0 0 0 12 18a4 4 0 0 1-4 4c-3.3 0-6-2.7-6-6a4 4 0 0 1 4-4 2 2 0 0 0 1.8-1.2z" />
+  <circle cx="11.5" cy="12.5" r=".5" fill="currentColor" /></svg>Свой бит + гитары</button><button onclick="preset(2)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13a2 2 0 0 0 2-2V7a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0V4a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0v-4a2 2 0 0 1 2-2" /></svg>Голос + атмосфера</button><button onclick="preset(3)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 14 4 4-4 4" />
+  <path d="m18 2 4 4-4 4" />
+  <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22" />
+  <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" />
+  <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" /></svg>Поменять роли</button></div>
+<div class=workbench><div class=tracks><div id=timelineRuler class=timelineRuler></div><div id=rows></div><div id=warning></div></div><aside class=mixControls><h2>Микс</h2><div class=bpmbar><label for=tempo>Темп микса</label><button aria-label="Уменьшить темп" onclick="manualTempo(state.bpm-1)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></button><input id=tempo aria-label="Темп в BPM" type=number step=0.1 min=40 max=250 onchange="manualTempo(this.valueAsNumber)"><button aria-label="Увеличить темп" onclick="manualTempo(state.bpm+1)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg></button>BPM<input type=range id=slider min=40 max=250 step=0.1 aria-label="Ползунок темпа" oninput="tempo.value=this.value" onchange="manualTempo(+this.value)"><small>Скорость меняет и высоту звука</small></div><div id=tempoBox hidden></div>
+<div class=bar><select id=len onchange="change(()=>state.len=+this.value)"><option value=8>8 тактов</option><option value=16>16 тактов</option><option value=32>32 такта</option><option value=0>До конца самой короткой партии</option></select><button onclick="change(()=>state.ts.forEach(t=>t.a=0))"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+  <path d="M3 3v5h5" /></svg>Все с начала</button><button onclick="change(()=>state.ts.forEach(t=>pick(t)))"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+  <path d="M7 12h10" /></svg>Найти фрагменты</button></div>
+</aside></div>
+<div id=msg class=screen aria-live=polite></div>
+<footer><button class=primary id=play onclick="listen()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3" /></svg>Слушать</button><button onclick="player.pause();player.currentTime=0"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /></svg>Стоп</button><input type=range id=seek min=0 max=1000 value=0 aria-label="Позиция"><span id=clock class=thin>0:00</span><label><input type=checkbox checked onchange="player.loop=this.checked">Повтор</label><button id=save onclick="render(true)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" /></svg>Скачать WAV</button></footer>
+<details id=help><summary>Как свести первый мэшап и где хранятся файлы</summary>
+<p>BPM — число ударов в минуту. Кнопки темпа меняют скорость и сразу запускают микс. «Исходные скорости» снимает синхронизацию. Начните с 8 тактов. Нажмите на волну там, где начинается нужная фраза. Если слова запаздывают, сдвиньте начало исходного фрагмента вправо или уменьшите задержку. Для тяжёлой музыки проверьте половинный темп. Для фона без ритма отключите привязку.</p>
+<p>«Музыка» включает ударные, бас и остальные инструменты. Гитары, синтезаторы и фон попадают в общую партию «Остальное». Чтобы сохранить исходное звучание, выберите «Оригинал». При разделении иногда остаются следы других партий.</p>
+<p>При смене настроек нажмите «Слушать» снова. Запомните первый вариант, измените второй и переключайтесь между ними. WAV содержит один проход выбранного отрывка. Для целой песни выберите «Все с начала» и длину до конца.</p>
+<p>Звуковые файлы обрабатываются браузером. На Google Диск отправляются только настройки проекта. Сохранённые партии хранятся в текущем браузере.</p></details></main>
+<!-- Lucide 0.468.0
+ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+-->
+<script>
+const browserAudio=import('./audio.js')
+const iconMarkup={"plus": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\" />\n  <path d=\"M12 5v14\" /></svg>", "undo-2": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 14 4 9l5-5\" />\n  <path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\" /></svg>", "git-compare": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"18\" cy=\"18\" r=\"3\" />\n  <circle cx=\"6\" cy=\"6\" r=\"3\" />\n  <path d=\"M13 6h3a2 2 0 0 1 2 2v7\" />\n  <path d=\"M11 18H8a2 2 0 0 1-2-2V9\" /></svg>", "save": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\" />\n  <path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\" />\n  <path d=\"M7 3v4a1 1 0 0 0 1 1h7\" /></svg>", "download": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />\n  <polyline points=\"7 10 12 15 17 10\" />\n  <line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\" /></svg>", "play": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"6 3 20 12 6 21 6 3\" /></svg>", "square": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /></svg>", "volume-x": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\" />\n  <line x1=\"22\" x2=\"16\" y1=\"9\" y2=\"15\" />\n  <line x1=\"16\" x2=\"22\" y1=\"9\" y2=\"15\" /></svg>", "headphones": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3\" /></svg>", "trash-2": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 6h18\" />\n  <path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\" />\n  <path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\" />\n  <line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\" />\n  <line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\" /></svg>", "minus": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\" /></svg>", "arrow-left": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m12 19-7-7 7-7\" />\n  <path d=\"M19 12H5\" /></svg>", "arrow-up-right": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 7h10v10\" />\n  <path d=\"M7 17 17 7\" /></svg>", "pause": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"14\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\" />\n  <rect x=\"6\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\" /></svg>", "settings": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\" />\n  <circle cx=\"12\" cy=\"12\" r=\"3\" /></svg>", "volume-2": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\" />\n  <path d=\"M16 9a5 5 0 0 1 0 6\" />\n  <path d=\"M19.364 18.364a9 9 0 0 0 0-12.728\" /></svg>", "library-big": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"8\" height=\"18\" x=\"3\" y=\"3\" rx=\"1\" />\n  <path d=\"M7 3v18\" />\n  <path d=\"M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z\" /></svg>", "book-open": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 7v14\" />\n  <path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\" /></svg>", "cloud": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z\" /></svg>", "cloud-upload": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 13v8\" />\n  <path d=\"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242\" />\n  <path d=\"m8 17 4-4 4 4\" /></svg>", "log-in": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\" />\n  <polyline points=\"10 17 15 12 10 7\" />\n  <line x1=\"15\" x2=\"3\" y1=\"12\" y2=\"12\" /></svg>", "mic": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z\" />\n  <path d=\"M19 10v2a7 7 0 0 1-14 0v-2\" />\n  <line x1=\"12\" x2=\"12\" y1=\"19\" y2=\"22\" /></svg>", "guitar": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m11.9 12.1 4.514-4.514\" />\n  <path d=\"M20.1 2.3a1 1 0 0 0-1.4 0l-1.114 1.114A2 2 0 0 0 17 4.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 17.828 7h1.344a2 2 0 0 0 1.414-.586L21.7 5.3a1 1 0 0 0 0-1.4z\" />\n  <path d=\"m6 16 2 2\" />\n  <path d=\"M8.2 9.9C8.7 8.8 9.8 8 11 8c2.8 0 5 2.2 5 5 0 1.2-.8 2.3-1.9 2.8l-.9.4A2 2 0 0 0 12 18a4 4 0 0 1-4 4c-3.3 0-6-2.7-6-6a4 4 0 0 1 4-4 2 2 0 0 0 1.8-1.2z\" />\n  <circle cx=\"11.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\" /></svg>", "audio-waveform": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 13a2 2 0 0 0 2-2V7a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0V4a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0v-4a2 2 0 0 1 2-2\" /></svg>", "shuffle": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m18 14 4 4-4 4\" />\n  <path d=\"m18 2 4 4-4 4\" />\n  <path d=\"M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22\" />\n  <path d=\"M2 6h1.972a4 4 0 0 1 3.6 2.2\" />\n  <path d=\"M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45\" /></svg>", "bookmark": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z\" /></svg>", "pencil": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" />\n  <path d=\"m15 5 4 4\" /></svg>", "external-link": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 3h6v6\" />\n  <path d=\"M10 14 21 3\" />\n  <path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\" /></svg>", "folder-open": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\" /></svg>", "upload": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />\n  <polyline points=\"17 8 12 3 7 8\" />\n  <line x1=\"12\" x2=\"12\" y1=\"3\" y2=\"15\" /></svg>", "sliders-horizontal": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"21\" x2=\"14\" y1=\"4\" y2=\"4\" />\n  <line x1=\"10\" x2=\"3\" y1=\"4\" y2=\"4\" />\n  <line x1=\"21\" x2=\"12\" y1=\"12\" y2=\"12\" />\n  <line x1=\"8\" x2=\"3\" y1=\"12\" y2=\"12\" />\n  <line x1=\"21\" x2=\"16\" y1=\"20\" y2=\"20\" />\n  <line x1=\"12\" x2=\"3\" y1=\"20\" y2=\"20\" />\n  <line x1=\"14\" x2=\"14\" y1=\"2\" y2=\"6\" />\n  <line x1=\"8\" x2=\"8\" y1=\"10\" y2=\"14\" />\n  <line x1=\"16\" x2=\"16\" y1=\"18\" y2=\"22\" /></svg>", "check": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\" /></svg>", "x": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18\" />\n  <path d=\"m6 6 12 12\" /></svg>", "rotate-ccw": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />\n  <path d=\"M3 3v5h5\" /></svg>", "scan-line": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 7V5a2 2 0 0 1 2-2h2\" />\n  <path d=\"M17 3h2a2 2 0 0 1 2 2v2\" />\n  <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" />\n  <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" />\n  <path d=\"M7 12h10\" /></svg>"}
+function icon(name){return iconMarkup[name]}
+const $=id=>document.getElementById(id),parts=['vocals','drums','bass','other'],names=['Вокал','Ударные','Бас','Остальное'],limit=(x,a,b)=>Math.max(a,Math.min(x,b)),fmt=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0'),esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;'),player=new Audio()
+player.loop=true
+const lesson=location.search.includes('lesson'),demoTracks=[{"id": "e517babc1234e517babc123400112233", "name": "Полюс / синт-поп", "status": "ok", "vol": 90, "mask": 1, "bpm": 120, "key": 21, "confidence": 1, "sync": true, "pitch": 0, "delay": 0, "a": 0, "start": 0, "voice": 0, "duration": 32, "beats": [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0, 10.5, 11.0, 11.5, 12.0, 12.5, 13.0, 13.5, 14.0, 14.5, 15.0, 15.5, 16.0, 16.5, 17.0, 17.5, 18.0, 18.5, 19.0, 19.5, 20.0, 20.5, 21.0, 21.5, 22.0, 22.5, 23.0, 23.5, 24.0, 24.5, 25.0, 25.5, 26.0, 26.5, 27.0, 27.5, 28.0, 28.5, 29.0, 29.5, 30.0, 30.5, 31.0, 31.5], "wave": [0.79, 0.55, 0.4, 0.43, 0.31, 0.2, 0.95, 0.47, 0.47, 0.39, 0.35, 0.24, 0.81, 0.71, 0.45, 0.46, 0.34, 0.28, 0.93, 0.75, 0.5, 0.48, 0.4, 0.31, 0.19, 0.76, 0.58, 0.4, 0.45, 0.33, 0.19, 0.81, 0.65, 0.37, 0.54, 0.34, 0.25, 0.67, 0.72, 0.42, 0.45, 0.36, 0.27, 0.99, 0.72, 0.43, 0.43, 0.4, 0.28, 0.2, 0.76, 0.51, 0.46, 0.44, 0.32, 0.22, 1.09, 0.66, 0.53, 0.46, 0.37, 0.27, 0.73, 0.63, 0.48, 0.47, 0.37, 0.25, 1.11, 0.86, 0.55, 0.56, 0.36, 0.33, 0.2, 0.78, 0.45, 0.4, 0.44, 0.36, 0.23, 0.89, 0.63, 0.49, 0.41, 0.33, 0.22, 0.77, 0.72, 0.41, 0.39, 0.38, 0.29, 0.86, 0.62, 0.58, 0.43, 0.39, 0.31, 0.18, 0.82, 0.58, 0.42, 0.39, 0.34, 0.21, 0.89, 0.55, 0.51, 0.43, 0.36, 0.25, 0.79, 0.68, 0.44, 0.44, 0.35, 0.29, 0.82, 0.83, 0.54, 0.39, 0.39, 0.29, 0.19, 0.86, 0.57, 0.45, 0.41, 0.35, 0.2, 1.02, 0.68, 0.38, 0.44, 0.38, 0.23, 0.67, 0.66, 0.39, 0.49, 0.39, 0.25, 0.98, 0.68, 0.42, 0.46, 0.36, 0.28, 0.2, 0.76, 0.52, 0.44, 0.5, 0.34, 0.23, 1.16, 0.67, 0.49, 0.47, 0.36, 0.24, 0.67, 0.58, 0.46, 0.43, 0.36, 0.26, 0.83, 0.84, 0.52, 0.4, 0.36, 0.31, 0.17, 0.72, 0.53, 0.45, 0.46, 0.35, 0.22, 0.88, 0.52, 0.39, 0.43, 0.31, 0.23, 0.73, 0.71, 0.47, 0.43, 0.36, 0.27, 0.85, 0.69, 0.46, 0.41, 0.33, 0.28, 0.17, 0.74, 0.47, 0.44, 0.49, 0.33, 0.19, 0.84, 0.63, 0.45, 0.43, 0.32, 0.25, 0.72, 0.61, 0.43, 0.42, 0.33, 0.27, 0.89, 0.81, 0.56, 0.48, 0.41, 0.29, 0.2, 0.74, 0.54, 0.46, 0.5, 0.35, 0.23, 1.1, 0.57, 0.44, 0.4, 0.35, 0.25, 0.63, 0.62, 0.51, 0.51, 0.37, 0.28, 0.97, 0.8, 0.42, 0.45, 0.45, 0.28, 0.18, 0.76, 0.56, 0.46, 0.46, 0.31, 0.22, 0.99, 0.68, 0.45, 0.47, 0.34, 0.24, 0.81, 0.58, 0.5, 0.45, 0.35, 0.27, 0.82, 0.82, 0.51, 0.43, 0.4, 0.34, 0.19, 0.74, 0.58, 0.46, 0.45, 0.33, 0.2, 0.89, 0.36, 0.35, 0.41, 0.32, 0.24, 0.75, 0.69, 0.5, 0.45, 0.37, 0.29, 0.95, 0.82, 0.35, 0.38, 0.38, 0.31, 0.19, 0.76, 0.43, 0.46, 0.37, 0.33, 0.2, 0.84, 0.7, 0.41, 0.52, 0.33, 0.27, 0.75, 0.41, 0.48, 0.44, 0.37, 0.27, 0.88, 0.85, 0.53, 0.52, 0.39, 0.31, 0.17, 0.69, 0.47, 0.46, 0.47, 0.3, 0.2, 1.13, 0.58, 0.47, 0.44, 0.34, 0.26, 0.77, 0.56, 0.5, 0.37, 0.39, 0.3, 0.94, 0.87, 0.48, 0.53, 0.41, 0.33, 0.18, 0.68, 0.56, 0.44, 0.37, 0.32, 0.22, 1.18, 0.73, 0.47, 0.46, 0.37, 0.24, 0.78, 0.66, 0.52, 0.41, 0.36, 0.3, 0.84, 0.72, 0.55, 0.41, 0.36, 0.3, 0.17, 0.74, 0.61, 0.48, 0.5, 0.35, 0.23, 0.98, 0.45, 0.35, 0.37, 0.34, 0.24, 0.79, 0.67, 0.5, 0.5, 0.35, 0.26, 1.0, 0.86, 0.32, 0.35, 0.34, 0.3, 0.18]}, {"id": "fa18cdef4321fa18cdef432100112233", "name": "Пепел / перегруз → эмбиент", "status": "ok", "vol": 90, "mask": 0, "bpm": 120, "key": 21, "confidence": 1, "sync": true, "pitch": 0, "delay": 0, "a": 0, "start": 0, "voice": 0, "duration": 32, "beats": [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0, 10.5, 11.0, 11.5, 12.0, 12.5, 13.0, 13.5, 14.0, 14.5, 15.0, 15.5, 16.0, 16.5, 17.0, 17.5, 18.0, 18.5, 19.0, 19.5, 20.0, 20.5, 21.0, 21.5, 22.0, 22.5, 23.0, 23.5, 24.0, 24.5, 25.0, 25.5, 26.0, 26.5, 27.0, 27.5, 28.0, 28.5, 29.0, 29.5, 30.0, 30.5, 31.0, 31.5], "wave": [1.0, 0.6, 0.47, 0.52, 0.41, 0.31, 1.02, 0.57, 0.6, 0.45, 0.46, 0.34, 0.91, 0.75, 0.56, 0.58, 0.42, 0.46, 1.18, 0.8, 0.55, 0.47, 0.42, 0.5, 0.26, 0.87, 0.64, 0.49, 0.59, 0.42, 0.31, 0.86, 0.77, 0.49, 0.56, 0.43, 0.35, 0.73, 0.77, 0.56, 0.49, 0.46, 0.45, 1.06, 0.8, 0.56, 0.48, 0.51, 0.47, 0.28, 0.84, 0.61, 0.5, 0.62, 0.51, 0.3, 1.12, 0.67, 0.57, 0.51, 0.43, 0.41, 0.77, 0.71, 0.58, 0.53, 0.44, 0.39, 0.97, 0.96, 0.69, 0.6, 0.46, 0.39, 0.26, 0.87, 0.55, 0.5, 0.53, 0.43, 0.34, 0.86, 0.75, 0.58, 0.56, 0.49, 0.34, 0.86, 0.77, 0.52, 0.48, 0.42, 0.38, 0.96, 0.66, 0.67, 0.56, 0.43, 0.46, 0.24, 0.83, 0.62, 0.5, 0.54, 0.46, 0.31, 0.91, 0.67, 0.6, 0.49, 0.43, 0.38, 0.75, 0.79, 0.5, 0.47, 0.41, 0.48, 0.83, 0.89, 0.61, 0.45, 0.5, 0.37, 0.27, 0.89, 0.7, 0.57, 0.49, 0.45, 0.33, 1.06, 0.73, 0.57, 0.55, 0.44, 0.38, 0.64, 0.68, 0.47, 0.53, 0.43, 0.51, 1.08, 0.83, 0.51, 0.56, 0.5, 0.44, 0.26, 0.84, 0.67, 0.52, 0.58, 0.47, 0.32, 1.18, 0.68, 0.59, 0.53, 0.44, 0.39, 0.75, 0.64, 0.55, 0.49, 0.43, 0.35, 0.88, 0.84, 0.65, 0.53, 0.46, 0.51, 0.26, 0.8, 0.67, 0.56, 0.52, 0.46, 0.33, 0.88, 0.67, 0.55, 0.46, 0.55, 0.33, 0.81, 0.68, 0.56, 0.52, 0.45, 0.41, 0.81, 0.87, 0.74, 0.49, 0.46, 0.44, 0.26, 0.84, 0.58, 0.56, 0.47, 0.47, 0.29, 0.92, 0.75, 0.53, 0.48, 0.43, 0.38, 0.83, 0.73, 0.55, 0.53, 0.43, 0.39, 0.96, 0.92, 0.73, 0.53, 0.46, 0.38, 0.27, 0.95, 0.61, 0.53, 0.44, 0.47, 0.32, 1.08, 0.68, 0.6, 0.56, 0.44, 0.45, 0.8, 0.68, 0.65, 0.48, 0.46, 0.4, 0.95, 0.87, 0.56, 0.55, 0.47, 0.41, 0.27, 0.82, 0.66, 0.54, 0.51, 0.4, 0.3, 1.02, 0.8, 0.54, 0.65, 0.42, 0.41, 0.83, 0.69, 0.58, 0.53, 0.45, 0.45, 0.99, 0.79, 0.59, 0.51, 0.43, 0.39, 0.26, 0.77, 0.65, 0.5, 0.53, 0.45, 0.3, 1.03, 0.51, 0.42, 0.46, 0.47, 0.35, 0.77, 0.73, 0.65, 0.54, 0.44, 0.39, 1.17, 0.84, 0.48, 0.48, 0.44, 0.4, 0.26, 0.75, 0.58, 0.55, 0.49, 0.44, 0.32, 1.28, 0.68, 0.55, 0.58, 0.47, 0.37, 0.75, 0.59, 0.57, 0.48, 0.44, 0.41, 1.1, 0.95, 0.6, 0.49, 0.41, 0.39, 0.26, 0.83, 0.59, 0.51, 0.47, 0.42, 0.32, 1.05, 0.66, 0.56, 0.44, 0.47, 0.41, 0.83, 0.71, 0.59, 0.69, 0.45, 0.41, 0.95, 0.84, 0.55, 0.51, 0.51, 0.41, 0.29, 0.78, 0.8, 0.51, 0.5, 0.43, 0.3, 1.07, 0.79, 0.54, 0.5, 0.43, 0.41, 0.82, 0.7, 0.59, 0.53, 0.43, 0.44, 0.91, 0.79, 0.63, 0.52, 0.48, 0.47, 0.29, 0.78, 0.66, 0.51, 0.5, 0.43, 0.29, 1.15, 0.53, 0.44, 0.5, 0.44, 0.35, 0.69, 0.78, 0.66, 0.64, 0.44, 0.4, 1.24, 0.92, 0.47, 0.45, 0.36, 0.35, 0.26]}]
+let step=0
+function enter(){location.href=location.pathname+'?lesson'}
+function leave(){location.href=location.pathname}
+function resetDemo(){notice.textContent='';invalidate();state={ts:structuredClone(demoTracks),bpm:120,len:8};step=0;draw()}
+function guide(){
+ if(!lesson){
+ let ts=state.ts
+ if(ts.some(t=>t.muted)){ $('guide').textContent='Выключенные дорожки не попадут в WAV. Чтобы вернуть дорожку в микс, нажмите «Включить».';return }
+ $('guide').innerHTML=!ts.length?'':ts.some(t=>t.status==='error')?'Уберите файл с ошибкой и попробуйте другую запись.':ts.some(t=>t.status!=='ok')?'Разделяем звук на партии. Можно добавить следующую песню, пока идёт обработка.':ts.length===1?'Первая песня готова. Добавьте вторую кнопкой «＋ Добавить песни» или перетащите её сюда.':'<div><strong>Сравните темп и нажмите ▶ рядом с BPM.</strong> Точкой отмечены выбранные партии. «Музыка» включает всё, кроме голоса. После изменений нажмите «Слушать».</div>'
+ return
+ }
+ $('save').hidden=step<4
+ let info=[
+ ['Послушай первую партию','Нажми «Слушать» внизу. Вместо голоса здесь звучит синтезатор. Точкой отмечено всё, что слышно.'],
+ ['Добавь музыку второй песни','На дорожке 02 нажми «Музыка». Вместе зазвучат ударные, бас и остальные инструменты без второго голоса.'],
+ ['Убери ударные','Нажми «Ударные» на дорожке 02. Барабаны исчезнут, бас и перегруз останутся.'],
+ ['Смени перегруз на эмбиент','Нажми на правую половину нижней волны. Там начинается мягкая часть. Вертикальная черта показывает начало.'],
+ ['Первый мэшап готов','Теперь попробуй свои файлы. Первой добавь песню с голосом, второй — с музыкой. После обработки выбери предложенный темп и нажми ▶.']
+ ][step]
+ $('guide').innerHTML='<div style="flex:1;min-width:220px"><small>'+(step<4?'УРОК　'+(step+1)+' / 4':'ГОТОВО　✓')+'</small>　<strong>'+info[0]+'</strong><p>'+info[1]+'</p></div>'+(step===4?'<button class=primary onclick="leave()">К своим песням →</button>':'')+'<button onclick="resetDemo()">Сначала</button>'
+ let second=rows.children[1],wave=second.querySelector('canvas')
+ play.classList.toggle('target',step===0)
+ rows.querySelectorAll('.parts button,.parts input').forEach(el=>el.disabled=step<4)
+ rows.querySelectorAll('canvas').forEach(el=>{if(step<4)el.onclick=null})
+ if(step===1||step===2){
+ let el=second.querySelectorAll('.parts button')[step===1?4:1]
+ el.disabled=busy;el.classList.add('target')
+ el.onclick=()=>{state.ts[1].mask=step===1?14:12;step++;invalidate();render(false)}
+ }
+ if(step===3){
+ wave.title='Нажми справа, чтобы перейти к эмбиенту';wave.classList.add('target');wave.tabIndex=0;wave.setAttribute('role','button');wave.setAttribute('aria-label','Начать с эмбиента')
+ let go=()=>{if(busy)return;state.ts[1].a=16;step++;invalidate();render(false)}
+ wave.onclick=e=>{if(e.offsetX<wave.clientWidth/2){notice.textContent='Чуть правее, после середины волны.';return}go()}
+ wave.onkeydown=e=>{if(e.key==='Enter')go()}
+ let ctx=wave.getContext('2d');ctx.fillStyle='#ff986b44';ctx.fillRect(600,0,600,96);ctx.fillStyle='#111';ctx.fillRect(604,0,222,40);ctx.fillStyle='#fff';ctx.font='bold 26px Arial';ctx.fillText('Эмбиент →',618,29)
+ }
+}
+
+let state=JSON.parse(localStorage.styk||'null')||{ts:[],bpm:120,len:8},historyList=[],stored=null,version=0,url='',busy=false
+const prefix='styk.web.mix.'
+function remember(project){
+ if(lesson||!project.ts.some(t=>t.id))return true
+ project.uid ||= crypto.randomUUID()
+ const key=prefix+project.uid
+ const data=JSON.stringify({...project,solo:undefined,ts:project.ts.filter(t=>t.id)})
+ try{
+  let old=JSON.parse(localStorage.getItem(key)||'null')
+  if(old?.data!==data)localStorage.setItem(key,JSON.stringify({data,updated:Date.now()}))
+  return true
+ }catch{
+  notice.textContent='Не удалось сохранить проект в браузере. Освободите место в «Моих миксах».'
+  return false
+ }
+}
+function homePage(){
+ if(uploading){notice.textContent='Дождитесь загрузки файлов.';return}
+ invalidate();state={ts:[],bpm:120,len:8};stored=null;historyList=[];notice.textContent='';draw();window.scrollTo(0,0)
+}
+function library(){
+ const list=$('mixList')
+ list.replaceChildren()
+ const records=Object.keys(localStorage).filter(k=>k.startsWith(prefix)).map(k=>JSON.parse(localStorage[k])).sort((a,b)=>b.updated-a.updated)
+ if(!records.length)list.textContent='Здесь появятся ваши миксы. После сохранения на Google Диск микс появится здесь.'
+ for(let record of records){
+  let mix=JSON.parse(record.data)
+  let item=document.createElement('div')
+  item.className='mixItem'
+  item.innerHTML='<button class="openMix">'+icon('folder-open')+'<span><strong></strong><small></small></span></button><button class="rename">'+icon('pencil')+'Переименовать</button><button class="remove">'+icon('trash-2')+'Удалить</button>'
+  let title=mix.title||mix.ts.map(t=>t.name.replace(/\.[^.]+$/,'')).join(' × ')
+  item.querySelector('strong').textContent=title
+  item.querySelector('small').textContent=new Date(record.updated).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'})+' · '+mix.bpm+' BPM'
+  item.querySelector('.openMix').onclick=()=>{
+   $('mixes').close();invalidate();notice.textContent='';state=mix;stored=null;historyList=[]
+   for(let t of state.ts)if(t.status!=='ok'&&t.status!=='error')poll(t)
+   draw()
+  }
+  if(mix.driveId){
+   const link=document.createElement('a')
+   link.href='https://drive.google.com/open?id='+encodeURIComponent(mix.driveId)
+   link.target='_blank';link.rel='noopener';link.innerHTML=icon('external-link')+'На Диске'
+   item.append(link)
+  }
+  item.querySelector('.rename').onclick=()=>{
+   let name=prompt('Название микса',title)?.trim()
+   if(name){mix.title=name.slice(0,120);record.data=JSON.stringify(mix);localStorage[prefix+mix.uid]=JSON.stringify(record);library()}
+  }
+  item.querySelector('.remove').onclick=()=>{
+   if(confirm('Удалить «'+title+'» из списка? Файлы на Mac и Google Диске останутся.')){localStorage.removeItem(prefix+mix.uid);library()}
+  }
+  list.append(item)
+ }
+ if(!$('mixes').open)$('mixes').showModal()
+ syncFx()
+}
+let uploading=false
+if(!lesson&&localStorage.styk){
+ if(remember(state))localStorage.removeItem('styk')
+ state={ts:[],bpm:120,len:8}
+}
+
+const fx=$('lcd'),ctx=fx.getContext('2d'),panel=$('previewBar'),fxMotion=matchMedia('(prefers-reduced-motion: reduce)')
+let choice=+(localStorage.stykFx||0),preview=new URLSearchParams(location.search).get('preview'),pose=0,tick=0,raf=0,paused=fxMotion.matches
+if(preview!==null)choice=limit(Math.round(+preview||0),0,7)
+const field=document.createElement('canvas'),fc=field.getContext('2d')
+field.width=384;field.height=192
+const surface=fc.createImageData(384,192),grain=document.createElement('canvas')
+grain.width=grain.height=384
+const gc=grain.getContext('2d'),dust=gc.createImageData(384,384)
+for(let i=0;i<dust.data.length;i+=4){
+ let v=Math.random()*255
+ dust.data.set([v,v,v,255],i)
+}
+gc.putImageData(dust,0,0)
+const thermal=[
+ [[1,1,9],[4,9,33],[17,43,91],[50,132,173],[92,201,211],[46,163,147],[43,134,82],[184,178,66],[255,157,33],[255,65,4],[255,60,0]],
+ [[16,12,15],[24,15,18],[76,23,16],[235,57,20],[255,149,26],[243,212,52],[1,179,98],[0,162,181],[4,141,203],[53,87,165],[53,76,154]]
+]
+function analog(){
+ const {sin,cos,exp,abs}=Math,t=pose*.74,kind=choice,w=fx.width,h=fx.height
+ const pix=surface.data,pal=thermal[kind-5]
+ let blobs=kind===5?[
+ [-.94+.13*sin(t),.06+.19*cos(t),.66,.44,.34,1.18],
+ [-.9,-.54+.12*sin(t),.8,.19,.44,.73],
+ [.72+.09*cos(t),.18+.2*sin(t),.24,.69,-.26,1.11],
+ [-.25+.16*cos(t),-.91,.39,.27,.6,.49],
+ [-.55,.8,.23,.7,-.78,.26]
+ ]:[
+ [-.63,-.83,.38,.34,.45,1.04],[-.18,-.94,.34,.23,-.38,.87],
+ [.66,-.37,.24,.39,.18,1.1],[.93,.7,.32,.41,-.54,1.18],
+ [-.65,.61,.33,.35,.75,1.12],[-.37,.99,.29,.35,.32,1.1]]
+ blobs=blobs.map(([x,y,a,b,d,p],i)=>[x+.055*cos(t+i),y+.091*sin(t+i),cos(d)/a,sin(d)/a,-sin(d)/b,cos(d)/b,p])
+ for(let j=0;j<192;j++){
+ let y=j/96-1,drift=.09*sin(5*y+t)+.04*sin(11*y-t),skew=.04*sin(8*y+t)
+ let band=sin(18*y-1.8*t)+.5*sin(43*y+t)+.27*cos(83*y-2*t)
+ for(let i=0;i<384;i++){
+ let x=i/192-1,k=(j*384+i)*4
+ let dim=.055+.945*Math.min(1,(x*x*4.1+y*y*1.6)**2)
+ if(kind===4){
+ let q=x+drift+.008*sin(222*y+t),center=.83+.12*sin(t+4*y)
+ let d=(abs(q)-center)*3.6
+ let glow=exp(-d*d*.72)*(.85+.24*band)+.65*exp(-q*q*3-((abs(y)-.98)**2)*54)
+ let v=glow*dim,phase=band*2+7*q+4*y+t
+ pix[k]=5+v*(75+176*glow+85*sin(phase))
+ pix[k+1]=7+v*(166+87*glow+53*cos(phase))
+ pix[k+2]=17+v*(353-106*glow+102*cos(phase+1))
+ }else{
+ let u=x+skew*.65+.023*sin(11*x+4*y+t),v=y+.085*sin(5*x-t)+.03*sin(11*x+t*2+6*y)
+ let z=0
+ for(let l=0;l<blobs.length;l++){
+ let b=blobs[l],dx=u-b[0],dy=v-b[1],a=dx*b[2]+dy*b[3],c=dx*b[4]+dy*b[5]
+ z+=b[6]*exp(-a*a-c*c)
+ }
+ let n=Math.min(9.999,z*10),m=n|0,f=n-m
+ for(let c=0;c<3;c++)pix[k+c]=pal[0][c]+dim*(pal[m][c]*(1-f)+pal[m+1][c]*f-pal[0][c])
+ }
+ pix[k+3]=255
+ }}
+ fc.putImageData(surface,0,0)
+ ctx.save();ctx.imageSmoothingEnabled=true;ctx.drawImage(field,0,0,w,h)
+ if(kind===6){
+ ctx.strokeStyle='#fbdfca55';ctx.lineWidth=1;ctx.fillStyle='#fff3d888'
+ for(let i=0;i<9;i++){
+ ctx.save();ctx.translate(w*.53,h*.48);ctx.rotate(i*.45+.08*t)
+ let a=w*.31,b=h*(.28+.2*sin(i*3.1+t*.28))
+ ctx.beginPath();ctx.ellipse(0,0,a,b,0,0,Math.PI*2);ctx.stroke()
+ let p=t*.36+i*1.57;ctx.beginPath();ctx.arc(a*cos(p),b*sin(p),3,0,7);ctx.fill();ctx.restore()
+ }}
+ ctx.globalAlpha=kind===5?.55:kind===4?.32:.25
+ ctx.globalCompositeOperation='soft-light'
+ ctx.fillStyle=ctx.createPattern(grain,'repeat');ctx.fillRect(0,0,w,h)
+ ctx.restore()
+}
+
+function paintLed(){
+ const time=pose*.48,w=576,h=440
+ const green='#acff5b',silver='#d4f4c5',pink='#ff74bc',blue='#748bff',amber='#ff9f4a'
+ const marks=[]
+
+ function pixel(x,y,r,color,alpha){
+  marks.push([x,y,r,color,alpha])
+ }
+ ctx.clearRect(0,0,fx.width,fx.height)
+ const full=document.body.classList.contains('console')
+ if(full){
+  const pitch=6
+  for(let y=2;y<fx.height;y+=pitch){
+   for(let x=2;x<fx.width;x+=pitch){
+    const value=.5+.5*Math.sin(x*.013+y*.025+Math.sin(y*.031-time)*2-time)
+    ctx.fillStyle=value>.7?'#263d24':'#152619'
+    ctx.fillRect(x,y,value>.92?1.6:1,1)
+   }
+  }
+ }
+ const theta=.35+Math.sin(time*.6)*.12,c=Math.cos(theta),s=Math.sin(theta)
+ for(let y=9;y<h-8;y+=4){
+  for(let x=9;x<w-8;x+=4){
+   const dx=(x-w*.52)/w,dy=(y-h*.49)/h
+   const u=dx*c-dy*s,v=dx*s+dy*c
+   const scallop=.017*Math.sin(v*24+time*2)+.012*Math.sin(u*34-v*14)
+   const r=Math.hypot(u*(1.13+.13*Math.sin(time)),v*.84)+scallop
+   const cutoff=u+.48*v-.029*Math.sin(v*19-time*2)
+   const radius=cutoff<-.025?r+.014:r
+   const brightness=.5+.5*Math.sin(u*28-v*16+time*2)
+   const ring=Math.abs(Math.sin(radius*137-time*1.2))
+   const grain=((x*173+y*271+x*y*7)%449)/449
+   if(Math.abs(cutoff)<.027||r>.425||r<.062){
+    if(grain>.93)pixel(x,y,.62,green,.18)
+    continue
+   }
+   if(grain>brightness*.4+.49&&ring<.88)continue
+   const color=cutoff<0?(brightness>.73?silver:green):r>.36?pink:r>.288?blue:brightness>.58?silver:green
+   const alpha=.16+.68*ring**3+.1*brightness
+   pixel(x,y,.69+ring*.99,color,alpha)
+  }
+ }
+ for(let band=0;band<3;band++){
+  const x0=band===1?39:285,y0=[63,331,378][band]
+  const color=[pink,green,amber][band]
+  for(let i=0;i<34;i++){
+   const height=1+Math.floor(8*Math.abs(Math.sin(i*.205-time*2+band))*Math.abs(Math.cos(i*.75+time+band)))
+   for(let j=0;j<height;j++)pixel(x0+i*5,y0-j*5,1.42,color,.31+.63*j/height)
+  }
+ }
+ ctx.save()
+ if(full){
+  const portrait=innerWidth<=760
+  const scale=portrait?Math.min(fx.width*1.45/w,fx.height*.8/h):Math.min(fx.height*1.25/h,fx.width*.93/w)
+  ctx.translate(fx.width*(portrait?.53:.69)-w*scale/2,fx.height*(portrait?.32:.52)-h*scale/2)
+  ctx.scale(scale,scale)
+ }
+ for(const color of [green,silver,pink,blue,amber]){
+  ctx.fillStyle=color
+  for(const [x,y,size,ink,alpha] of marks){
+   if(ink!==color)continue
+   ctx.globalAlpha=alpha
+   ctx.fillRect(x,y,size*2,size*2)
+  }
+ }
+ ctx.restore()
+}
+
+function paint(){
+ if(choice===7){paintLed();return}
+ if(choice>=4)return analog()
+ let w=fx.width,h=fx.height,t=pose
+ let im=ctx.createImageData(w,h),pixels=im.data
+ const {sin,cos,sqrt,abs,exp,atan2}=Math
+ let colors=choice===1?[[92,101,254],[65,234,226],[202,122,255]]:choice===2?[[255,107,85],[255,182,62],[232,77,194]]:[[113,255,167],[40,177,248],[177,132,255]]
+ for(let j=0;j<h;j++){
+ let y=(j/h-.5)*2
+ for(let i=0;i<w;i++){
+ let x=(i/w-.5)*2,r=sqrt(x*x*2+y*y),a=atan2(y,x*1.45),k=(j*w+i)*4
+ let strength=0,hue=0
+ if(choice===1){
+  let q=y-.33*sin(x*4+t)-.18*cos(7*x-t*.75)
+  let spread=.27+.18*cos(4*x+t*.64)
+  let d=q/spread
+  strength=exp(-d*d*.72)*(.19+.81*Math.pow(.5+.5*cos(26*d+2*t),5))
+  hue=1+sin(d*2+x*3+t*.5)
+ }else if(choice===2){
+  let q=sin(4*x+t)+sin(6*y-t*.65)+cos(6*r-1.1*t)+.6*sin(9*x+3*y+t)
+  strength=.14+.6*Math.pow((1+sin(4*q+t))/2,5)+.23*cos(q*3)**2
+  hue=1+cos(q*1.5+t*.4)
+ }else{
+  let q=26*r+2.4*sin(5*a+2*t+3*r)+1.2*cos(8*a-t)-t*3
+  strength=(.12+.86*Math.pow(.5+.5*cos(q),7))*(.7+.3*cos(3*a-t))
+  hue=1+cos(3*a+t*.6+4*r)
+ }
+ let mask=limit((sqrt(5*x*x+1.3*y*y)-.54)*1.65,0,1)
+ let value=(.035+.68*mask)*strength
+ let n=hue<1?0:1,f=hue-n
+ for(let c=0;c<3;c++)pixels[k+c]=colors[n][c]*(1-f)+colors[n+1][c]*f
+ pixels[k+3]=255*value
+ }}
+ ctx.putImageData(im,0,0)
+}
+function loop(now){
+ if(now-tick>(document.body.classList.contains("home")?62:90)){pose+=Math.min(100,now-tick)*.00057;tick=now;paint()}
+ raf=requestAnimationFrame(loop)
+}
+function syncFx(){
+ cancelAnimationFrame(raf)
+ const home=document.body.classList.contains('home')
+ const glass=document.body.classList.contains('glass')
+ const consoleTheme=document.body.classList.contains('console')
+ const full=glass||consoleTheme
+ const target=full?document.body:$('drop')
+ if(fx.parentElement!==target)target.prepend(fx)
+ const width=choice===7?(consoleTheme?760:576):choice>=4?1536:288
+ const height=choice===7?(consoleTheme?Math.round(width*limit(innerHeight/innerWidth,.4,2.5)):440):width/2
+ if(fx.width!==width||fx.height!==height){fx.width=width;fx.height=height}
+ $('drop').dataset.style=choice
+ panel.hidden=!home||preview===null
+ fx.hidden=!home||!choice||$('mixes').open
+ $('drop').classList.toggle('lit',!!choice)
+ panel.querySelectorAll('[data-fx]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.fx===choice))
+ $('pauseFx').innerHTML=paused?icon('play')+'Пуск':icon('pause')+'Пауза'
+ $('pauseFx').disabled=!choice
+ const moving=!fx.hidden&&!document.hidden&&!paused&&!(full&&$('still').checked)
+ document.body.classList.toggle('fx-moving',moving&&consoleTheme)
+ if(fx.hidden||document.hidden)return
+ paint()
+ if(moving)raf=requestAnimationFrame(loop)
+}
+function showFx(i){
+ preview=String(i);choice=i
+ history.replaceState(null,'',location.pathname+'?preview='+i)
+ syncFx()
+}
+function endFx(saveChoice){
+ if(saveChoice)localStorage.stykFx=String(choice)
+ choice=+(localStorage.stykFx||0);preview=null
+ history.replaceState(null,'',location.pathname)
+ syncFx()
+}
+$('mixes').addEventListener('close',syncFx)
+document.addEventListener('visibilitychange',syncFx)
+window.addEventListener('resize',syncFx)
+fxMotion.addEventListener('change',()=>{paused=fxMotion.matches;syncFx()})
+document.addEventListener('keydown',e=>{
+ if(panel.hidden||document.querySelector('dialog[open]')||e.metaKey||e.ctrlKey)return
+ if(['0','1','2','3','4','5','6','7'].includes(e.key))showFx(+e.key)
+ if(e.key==='Escape')endFx(false)
+})
+
+function invalidate(){version++;player.pause();player.removeAttribute('src');if(url)URL.revokeObjectURL(url);url='';seek.value=0;rows.style.setProperty('--playhead','0%');clock.textContent='0:00'}
+function change(fn){
+ $('saveStatus').textContent=''
+historyList.push({...structuredClone(state),solo:undefined});if(historyList.length>30)historyList.shift();delete state.solo;fn();invalidate();draw()}
+function undo(){if(historyList.length){state=historyList.pop();state.ts.forEach(t=>{if(t.id&&t.status!=='ok'&&t.status!=='error')poll(t)});invalidate();draw()}}
+function swap(){let prev=stored;stored=structuredClone(state);if(prev)change(()=>state=prev);else draw()}
+function clearAll(){if(state.ts.length&&confirm('Убрать все песни из микса? Файлы останутся на диске.'))change(()=>state.ts=[])}
+function bpmText(v){return Number(v.toFixed(1)).toLocaleString('ru-RU',{maximumFractionDigits:1})}
+function steady(t){
+ if(!t.bpm)return false
+ if(t.manualBpm)return true
+ let b=t.beats||[]
+ if(b.length<9)return false
+ let good=0
+ for(let i=4;i<b.length;i++){
+ let r=(b[i]-b[i-4])*t.bpm/240
+ if(Math.min(...[.5,1,2].map(m=>Math.abs(r/m-1)))<.08)good++
+ }
+ return good/(b.length-4)>=.75
+}
+function factor(t,target){
+ let r=target/t.bpm
+ return r>=1.65&&r<=2.4?2:r>=.42&&r<=.61?.5:1
+}
+function rate(t,target){return target/(t.bpm*factor(t,target))}
+function setLook(value){
+ if(value==='glass'){
+  if(preview!==null||new URLSearchParams(location.search).has('glass')){preview=null;history.replaceState(null,'',location.pathname)}
+  choice=5
+ }else if(document.body.classList.contains('glass'))choice=+(localStorage.stykFx||0)
+ if(preview===null||localStorage.stykLook!=='glass')localStorage.stykLook=value
+ $('still').checked=localStorage.stykStill==='1'
+ document.body.classList.toggle('console',value==='console')
+ document.body.classList.toggle('glass',value==='glass')
+ document.body.classList.toggle('modern',value!=='classic')
+ document.querySelector('input[name=look][value='+value+']').checked=true
+ draw()
+}
+function remix(fn){
+ const playing=!player.paused,pos=player.currentTime
+ change(fn)
+ if(playing&&!play.disabled)render(false,pos)
+}
+function manualTempo(v){
+ if(!Number.isFinite(v)){tempo.value=state.bpm;return}
+ let target=limit(Math.round(v*10)/10,40,250)
+ if(target===state.bpm){tempo.value=target;return}
+ remix(()=>setTempo(target))
+}
+function mute(i){remix(()=>{let t=state.ts[i];t.muted=!t.muted})}
+function speed(t){return t.sync&&t.bpm?limit(rate(t,state.bpm),.5,2):1}
+function motion(r){
+ let n=bpmText(Math.abs(r-1)*100)
+ return n==='0'?'без изменений':(r>1?'ускорить':'замедлить')+' на '+n+'%'
+}
+function tempoPlan(){
+ let all=active(),tracks=all.filter(t=>steady(t)&&!t.free)
+ if(tracks.length<2)return {tracks,all}
+ let anchor=tracks.find(t=>t.mask&2||t.mask===16)||tracks.find(t=>t.mask&1)||tracks[0]
+ let vals=tracks.map(t=>t.bpm*factor(t,anchor.bpm))
+ let low=Math.min(...vals),high=Math.max(...vals)
+ let preserve=tracks.every(t=>Math.abs(rate(t,anchor.bpm)-1)<=.06)
+ let target=limit(+(preserve?anchor.bpm:Math.sqrt(low*high)).toFixed(1),40,250)
+ return {tracks,all,anchor,target,preserve}
+}
+function setTempo(target){
+ state.bpm=target
+ for(let t of state.ts)if(t.status==='ok')t.sync=!!target&&steady(t)&&!t.free
+}
+function tryTempo(target){
+ change(()=>{if(target)setTempo(target);else state.ts.forEach(t=>t.sync=false)})
+ if(!play.disabled)listen()
+}
+function tempoUI(){
+ let box=$('tempoBox')
+ box.hidden=true
+ if(lesson||state.solo!=null)return
+ let {tracks,all,anchor,target,preserve}=tempoPlan()
+ if(!all.length)return
+ box.hidden=false
+ let line=t=>'Дорожка '+(state.ts.indexOf(t)+1)
+ let notes=all.filter(t=>!tracks.includes(t)).map(t=>line(t)+(t.free?' · оставлена в исходном темпе. Включите «В темп», чтобы вернуть её.':' · ритм неясен. Проверьте исходный BPM вручную или оставьте скорость как есть.')).join('<br>')
+ if(!target){
+ box.innerHTML='<strong>Темп песен</strong>　'+(tracks.length?line(tracks[0])+' ≈ '+bpmText(tracks[0].bpm)+' BPM. ':'')+(notes||'Включите ещё одну песню, чтобы сравнить скорость.')
+ return
+ }
+ let large=tracks.some(t=>Math.abs(rate(t,target)-1)>.15)
+ let applied=tracks.every(t=>Math.abs(speed(t)-rate(t,target))<.00001)&&state.bpm===target
+ let choices=[...new Set([target,...tracks.map(t=>t.bpm)])].filter(x=>x>=40&&x<=250&&tracks.every(t=>rate(t,x)>=.5&&rate(t,x)<=2))
+ let label=applied?'Общий темп':'Предлагаю'
+ box.innerHTML='<div class=line><strong>'+label+' '+bpmText(target)+' BPM</strong><small>'+(preserve?'Сохраним темп дорожки '+(state.ts.indexOf(anchor)+1):'Разделим изменение скорости между песнями')+'</small></div>'+
+ tracks.map(t=>{
+ let f=factor(t,target)
+ return '<div class=adjust>'+line(t)+' · '+bpmText(t.bpm)+' BPM '+(f!==1?'(считаем '+(f===2?'вдвое чаще':'вдвое реже')+') ':'')+'→ <b>'+motion(rate(t,target))+'</b></div>'
+ }).join('')+(notes?'<p>'+notes+'</p>':'')+(large?'<p>Сильное изменение скорости может исказить звук. Сравните с оригиналом.</p>':'')+
+ '<div class=line>'+choices.map((x,i)=>'<button '+(busy?'disabled':'')+' class="'+(i?'':'primary')+'" onclick="tryTempo('+x+')">▶ '+(i?'':applied?'Слушать · ':'Применить · ')+bpmText(x)+' BPM</button>').join('')+'<button onclick="tryTempo(0)" '+(busy?'disabled':'')+'>Исходные скорости</button></div>'
+}
+function snap(t,x){return t.sync&&x>.1&&t.beats.length?t.beats.reduce((a,b)=>Math.abs(a-x)<Math.abs(b-x)?a:b):x}
+function pick(t){if(t.status==='ok')t.a=snap(t,t.mask===1?t.voice:t.start)}
+function preset(i){change(()=>{
+ let [a,b,c]=state.ts
+ a.mask=[1,7,1,14][i];b.mask=[c?12:14,8,8,1][i];if(c)c.mask=i===0?2:0
+ state.bpm=Math.round((i===1||i===2?a:b).bpm||120)
+ state.ts.forEach((t,j)=>{t.free=i===2&&j===1;t.sync=steady(t)&&!t.free;t.vol=i===2&&j===1?62:100;t.delay=t.pitch=0;pick(t)})
+ let plan=tempoPlan();if(plan.target)setTempo(plan.target)
+})}
+function edit(i,fn){change(()=>{let t=state.ts[i],old=t.bpm;fn(t);if(t.bpm!==old)t.manualBpm=true})}
+function active(){return state.ts.filter((t,i)=>(state.solo==null?!t.muted:state.solo===i)&&t.status==='ok'&&t.mask&&t.vol)}
+function duration(){let n=Math.min(600,...active().map(t=>(t.duration-t.a)/speed(t)+t.delay));return Math.min(n,state.len?state.len*240/state.bpm:600)}
+function tone(k){if(k==null)return '—';return 'До До♯ Ре Ми♭ Ми Фа Фа♯ Соль Ля♭ Ля Си♭ Си'.split(' ')[k%12]+(k>=12?' минор':' мажор')}
+let savingToDrive=false;
+let googleToken,googleLoading,driveClient;
+const webClientId=document.querySelector('meta[name=styk-google-client]').content;
+function saveMix(){
+ const dialog=$('driveDialog');
+ $('driveName').value=state.title||state.ts.map(t=>t.name.replace(/\.[^.]+$/,'')).join(' × ').slice(0,120);
+ $('driveConnect').hidden=!webClientId||Boolean(googleToken);
+ $('driveSave').hidden=!googleToken;
+ $('driveName').disabled=!googleToken;
+ $('driveMessage').textContent=googleToken?'На Диск попадут настройки проекта. Аудио останется в браузере.':webClientId?'Войдите через Google, чтобы сохранить проект.':'Google Диск пока доступен только в локальной версии. Готовое аудио можно скачать кнопкой «Скачать WAV».';
+ dialog.showModal();
+ if(webClientId&&!googleLoading){
+  $('driveConnect').hidden=true;
+  googleLoading=new Promise((resolve,reject)=>{
+   const script=document.createElement('script');
+   script.src='https://accounts.google.com/gsi/client';
+   script.onload=resolve;script.onerror=reject;
+   document.head.append(script);
+  }).then(()=>{
+   driveClient=google.accounts.oauth2.initTokenClient({
+    client_id:webClientId,scope:'https://www.googleapis.com/auth/drive.file',
+    callback:response=>{
+     if(response.error){$('driveMessage').textContent='Google не подтвердил доступ.';return;}
+     googleToken=response.access_token;
+     $('driveConnect').hidden=true;$('driveSave').hidden=false;$('driveName').disabled=false;
+     $('driveMessage').textContent='На Диск попадут настройки проекта. Аудио останется в браузере.';
+    },
+    error_callback:()=>{$('driveMessage').textContent='Вход через Google не завершён.';},
+   });
+   $('driveConnect').hidden=Boolean(googleToken);
+  }).catch(()=>{googleLoading=undefined;$('driveMessage').textContent='Не удалось загрузить вход Google.';});
+ }
+}
+$('driveConnect').addEventListener('click',event=>{
+ event.preventDefault();
+ if(driveClient)driveClient.requestAccessToken({prompt:'consent'});
+});
+$('driveForm').addEventListener('submit',async event=>{
+ event.preventDefault();
+ if(savingToDrive||!googleToken)return;
+ const title=$('driveName').value.trim();
+ if(!title)return;
+ savingToDrive=true;
+ $('driveSave').disabled=true;
+ const project=structuredClone({...state,title,uid:state.uid||crypto.randomUUID(),solo:undefined});
+ const fileId=project.driveId;
+ delete project.driveId;
+ try{
+  await (await browserAudio).persist(project.ts);
+  const boundary=crypto.randomUUID();
+  const metadata=JSON.stringify({name:title+'.styk.json',mimeType:'application/json'});
+  const content=JSON.stringify({format:'styk-project',version:1,project});
+  const body='--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+metadata+'\r\n--'+boundary+'\r\nContent-Type: application/json\r\n\r\n'+content+'\r\n--'+boundary+'--\r\n';
+  const base='https://www.googleapis.com/upload/drive/v3/files';
+  const query='?uploadType=multipart&fields=id';
+  const headers={Authorization:'Bearer '+googleToken,'Content-Type':'multipart/related; boundary='+boundary};
+  let response=await fetch(base+(fileId?'/'+encodeURIComponent(fileId):'')+query,{method:fileId?'PATCH':'POST',headers,body});
+  if(fileId&&response.status===404)response=await fetch(base+query,{method:'POST',headers,body});
+  if(response.status===401){
+   googleToken=undefined;$('driveConnect').hidden=false;$('driveSave').hidden=true;
+   throw Error('Авторизация истекла. Войдите через Google ещё раз.');
+  }
+  if(!response.ok)throw Error('Google Диск не принял проект.');
+  project.driveId=(await response.json()).id;
+  Object.assign(state,{uid:project.uid,title,driveId:project.driveId});
+  if(remember(project))$('saveStatus').textContent='Сохранено на Google Диске';
+  $('driveDialog').close();
+ }catch(error){$('driveMessage').textContent=error.message;}
+ finally{savingToDrive=false;$('driveSave').disabled=false;}
+});
+
+function goHome(){
+ if(lesson){leave();return}
+ if(state.ts.length)homePage()
+}
+function setTrackValue(i,key,input){
+ if(!Number.isFinite(input.valueAsNumber)){input.value=state.ts[i][key];return}
+ edit(i,t=>t[key]=limit(input.valueAsNumber,+input.min,+input.max))
+}
+function deskRow(t,i){
+ const action=(name,label,handler,pressed='')=>'<button title="'+label+'" aria-label="'+label+'" '+pressed+' onclick="'+handler+'">'+icon(name)+'</button>'
+ const remove=action('trash-2','Убрать','change(()=>state.ts.splice('+i+',1))')
+ const title='<div class=channelTop><span class=num>'+String(i+1).padStart(2,'0')+'</span><h2>'+esc(t.name)+'</h2></div>'
+ if(t.status!=='ok')return '<section class=deskTrack><div class=channel>'+title+'<div class=channelActions>'+remove+'</div></div><p role=status>'+esc(t.error||t.status)+'</p></section>'
+ const muteAction=action(t.muted?'volume-2':'volume-x',t.muted?'Включить':'Выключить','mute('+i+')','aria-pressed="'+!!t.muted+'"')
+ const soloAction=action('headphones',state.solo===i?'Вернуть микс':'Слушать отдельно','solo('+i+')','aria-pressed="'+(state.solo===i)+'"')
+ const buttons=[...names,'Музыка','Оригинал'].map((label,j)=>{
+  const bit=[1,2,4,8,14,16][j]
+  const combo=bit>=14,pressed=combo?t.mask===bit:!!(t.mask&bit)
+  const result=combo?(pressed?0:bit):(t.mask&15)^bit
+  return '<button aria-pressed="'+pressed+'" onclick="edit('+i+',t=>t.mask='+result+')">'+label+'</button>'
+ }).join('')
+ const fields=[['vol','Громкость, %',0,160,1],['bpm','Исходный BPM',30,320,.1],['a','Начало в треке, с',0,t.duration,.01],['delay','Вступление, с',0,60,.01]].map(([key,label,min,max,step])=>'<label>'+label+'<input type=number min="'+min+'" max="'+max+'" step="'+step+'" value="'+Number(t[key].toFixed(2))+'" onchange="setTrackValue('+i+',\''+key+'\',this)"></label>').join('')
+ const sync='<label><input type=checkbox '+(t.sync?'checked':'')+' onchange="edit('+i+',t=>{t.sync=this.checked;t.free=!this.checked})">В темп</label>'
+ return '<section class="deskTrack '+(t.muted?'muted':'')+'"><div class=channel>'+title+'<div class="line parts">'+buttons+'</div><div class=channelActions>'+muteAction+soloAction+remove+sync+'</div></div><div class=trackLane><div class=signal><canvas aria-label="Место дорожки в миксе" title="Перейти к этому месту микса" onclick="seekWave(event)"></canvas><span aria-hidden=true class=mixPlayhead></span></div><div class=trackFields>'+fields+'</div><div class=trackQuick>'+action('minus','Сдвинуть на удар назад','nudgeTrack('+i+',-1)')+action('plus','Сдвинуть на удар вперёд','nudgeTrack('+i+',1)')+'<button onclick="scaleTrack('+i+',.5)">½ BPM</button><button onclick="scaleTrack('+i+',2)">×2 BPM</button><small>≈ '+tone(t.key)+'</small></div></div></section>'
+}
+function nudgeTrack(i,dir){edit(i,t=>t.a=limit(t.a+dir*60/(t.sync?state.bpm:t.bpm||state.bpm)*speed(t),0,t.duration))}
+function scaleTrack(i,factor){edit(i,t=>{if(t.bpm)t.bpm=limit(t.bpm*factor,30,320)})}
+function seekWave(event){
+ const fraction=event.offsetX/event.currentTarget.clientWidth
+ if(url)player.currentTime=player.duration*fraction
+ else if(!play.disabled)render(false,duration()*fraction)
+}
+function drawDeskWave(t,i,n){
+ const canvas=rows.children[i].querySelector('canvas')
+ const w=canvas.width=1200,h=canvas.height=96,g=canvas.getContext('2d')
+ for(let j=1;j<6;j++){g.fillStyle='#39443a';g.fillRect(w*j/6,0,1,h)}
+ if(!n)return
+ const max=Math.max(...t.wave,.001),sampleWidth=w*t.duration/(t.wave.length*n*speed(t))
+ g.fillStyle=t.mask?['#a9ff55','#93dfff','#ff84bd'][i]:'#667268'
+ t.wave.forEach((v,j)=>{
+  const source=t.duration*j/t.wave.length,time=t.delay+(source-t.a)/speed(t)
+  if(source<t.a||time>=n)return
+  const height=43*v/max
+  for(let y=48-height;y<48+height;y+=5)g.fillRect(w*time/n,y,Math.max(1,Math.min(3,sampleWidth*.82)),3)
+ })
+}
+
+function row(t,i){
+ if(document.body.classList.contains('console')&&!lesson)return deskRow(t,i)
+ let head='<div class=line><span class=num>'+String(i+1).padStart(2,0)+'</span><h2>'+esc(t.name)+'</h2><button class="right mute" aria-pressed="'+!!t.muted+'" onclick="mute('+i+')">'+(t.muted?'Включить':'Выключить')+'</button><button onclick="solo('+i+')">'+(state.solo===i?'Вернуть микс':'Слушать отдельно')+'</button><button onclick="change(()=>state.ts.splice('+i+',1))">Убрать</button></div>'
+ if(t.status!=='ok')return '<section>'+head+'<p>'+esc(t.error||t.status)+'</p></section>'
+ let btn=(s,m)=>'<button aria-pressed="'+(m===14?t.mask===14:m<16?!!(t.mask&m):t.mask===16)+'" class="'+((m===14?t.mask===14:t.mask&m)?'on':'')+'" onclick="edit('+i+',t=>t.mask='+(m>=14?'t.mask==='+m+'?0:'+m:'(t.mask&15)^'+m)+')">'+s+'</button>'
+ return '<section class="'+(t.muted?'muted':'')+'">'+head+'<div class="line parts">'+names.map((s,j)=>btn(s,1<<j)).join('')+btn('Музыка',14)+btn('Оригинал',16)+'<label class=right>Громкость <input type=range min=0 max=160 value='+t.vol+' oninput="this.nextSibling.textContent=this.value+\'%\'" onchange="edit('+i+',t=>t.vol=+this.value)"><span>'+t.vol+'%</span></label></div>'+
+ '<canvas title="Нажмите, чтобы выбрать начало" onclick="edit('+i+',t=>t.a=snap(t,event.offsetX/this.clientWidth*t.duration))"></canvas>'+
+ '<div class=line>От '+fmt(t.a)+' из '+fmt(t.duration)+' <button onclick="edit('+i+',t=>t.a=Math.max(0,t.a-60/state.bpm*speed(t)))">− удар</button><button onclick="edit('+i+',t=>t.a=Math.min(t.duration-.1,t.a+60/state.bpm*speed(t)))">+ удар</button><label class=right><input type=checkbox '+(t.sync?'checked':'')+' onchange="edit('+i+',t=>{t.sync=this.checked;t.free=!this.checked})">В темп</label><small>≈ '+(t.bpm?bpmText(t.bpm):'?')+' BPM · '+(t.sync?motion(speed(t)):'исходная скорость')+' · ≈ '+tone(t.key)+'</small></div>'+
+ '<details '+(t.open?'open':'')+' ontoggle="state.ts['+i+'] && (state.ts['+i+'].open=this.open)"><summary>Точно настроить начало, ритм и тональность</summary><div class=bar>'+[['a','Откуда, с',0,t.duration,.01],['delay','Задержка, с',0,60,.01],['bpm','Исходный BPM',30,320,.1]].map(([k,l,min,max,step])=>'<label>'+l+' <input type=number step='+step+' value='+Number(t[k].toFixed(2))+' onchange="edit('+i+',t=>t.'+k+'=limit(+this.value,'+min+','+max+'))"></label>').join('')+'<button onclick="edit('+i+',t=>{t.bpm=Math.max(30,t.bpm/2);t.manualBpm=true})">½ BPM</button><button onclick="edit('+i+',t=>{t.bpm=Math.min(320,t.bpm*2);t.manualBpm=true})">×2 BPM</button></div></details></section>'
+}
+function solo(i){if(state.solo===i)delete state.solo;else state.solo=i;invalidate();draw();if(!play.disabled)listen()}
+function draw(){
+ document.body.classList.toggle('home',!lesson&&!state.ts.length);syncFx()
+ if(!state.ts.length){stored=null;historyList=[];delete state.uid;delete state.title}
+ let ts=state.ts,live=active(),n=duration(),ok=live.length&&n>=1
+ drop.hidden=!!ts.length;recipes.style.display=ts.length>=2&&ts.every(t=>t.status==='ok')?'flex':'none'
+ back.disabled=!historyList.length;ab.disabled=!stored&&!ok;ab.innerHTML=stored?icon('git-compare')+'Сравнить с сохранённым':icon('bookmark')+'Запомнить вариант'
+ slider.value=tempo.value=state.bpm;len.value=state.len;rows.innerHTML=ts.map(row).join('')
+ const desk=document.body.classList.contains('console')&&!lesson
+ $('saveMixButton').disabled=lesson||!ts.length||ts.some(t=>t.status!=='ok')
+ $('timelineRuler').innerHTML='<span>Дорожки</span><div class=ticks>'+Array.from({length:7},(_,i)=>'<span>'+fmt(n*i/6)+'</span>').join('')+'</div>'
+ ts.forEach((t,i)=>{
+ if(t.status!=='ok')return
+ if(desk){drawDeskWave(t,i,n);return}
+ let c=rows.children[i].querySelector('canvas'),w=c.width=1200,h=c.height=96,g=c.getContext('2d'),x=w*t.a/t.duration
+ let modern=document.body.classList.contains('modern');g.fillStyle=modern?'#333747':'#454c40';g.fillRect(x,0,w*Math.max(0,n-t.delay)*speed(t)/t.duration,h)
+ g.fillStyle=t.mask?(modern?['#a8adff','#77d8ce','#f4ad8d']:['#eab370','#acd3a5','#a3c6db'])[i]:'#666'
+ let max=Math.max(...t.wave,.001);t.wave.forEach((v,j)=>{let a=44*v/max;g.fillRect(w*j/t.wave.length,48-a,w/t.wave.length*.82,2*a+1)})
+ g.fillStyle=modern?'#fff':'#ff6030';g.fillRect(x,0,4,h)
+ })
+ guide();tempoUI();let warns=[]
+ if(live.filter(t=>t.mask&1||t.mask===16).length>1)warns.push('Два голоса могут перекрывать друг друга.')
+ if(live.filter(t=>t.mask&2||t.mask===16).length>1)warns.push('Слышны две партии ударных. Попробуйте оставить одну.')
+ if(live.some(t=>Math.abs(speed(t)-1)>.2))warns.push('Темп сильно меняется. Смена скорости также меняет высоту звука. Проверьте ½ или ×2 BPM.')
+ if(live.some(t=>t.delay>=n))warns.push('Задержка длиннее фрагмента.')
+ if(live.length>1&&live.some(t=>t.key!=null&&t.confidence<.45))warns.push('Тональность определена неуверенно. Проверьте на слух.')
+ let melodic=live.filter(t=>t.mask!==2&&t.key!=null),root=t=>(t.key+(t.key>=12?3:0)+t.pitch+24)%12
+ if(melodic.length>1){let [a,b]=melodic,d=(root(b)-root(a)+18)%12-6
+ if(d&&Math.abs(d)<=4&&Math.abs(a.pitch+d)<=12)warns.push('Попробуйте сдвинуть первую мелодическую партию на '+d+' полутонов. <button onclick="edit('+ts.indexOf(a)+',t=>t.pitch+='+d+');listen()">Послушать сдвиг</button>')}
+ warning.innerHTML=warns.join(' ')
+ play.disabled=busy||!ok;save.disabled=play.disabled||state.solo!=null
+ msg.textContent=ts.length&&ts.every(t=>t.muted)&&state.solo==null?'Все дорожки выключены. Нажмите «Включить» рядом с песней.':state.solo!=null?'Слушаете отдельно песню '+(state.solo+1)+'. Для экспорта всех партий верните микс.':busy?'Собираю звук…':ok?'Длина '+fmt(n)+' · '+(live.length===1?'Звучит одна песня. Добавьте вторую или включите её партии.':desk?'Нажмите на волну, чтобы перейти к этому месту микса.':'Нажмите на волну, чтобы выбрать начало. Светлая область войдёт в микс.'):(live.length?'Сдвиньте начало левее.':ts.length?'Выберите партии после обработки.':'Добавьте песни по порядку или все сразу.')
+}
+async function upload(list){if(uploading)return;uploading=true;try{await uploadBatch(list)}finally{uploading=false}}
+async function uploadBatch(list){
+ notice.textContent=''
+ for(let f of list){
+ if(lesson){notice.textContent='Сначала выйдите из урока, затем перетащите песни в редактор.';return}if(state.ts.length>=3){notice.textContent='В миксе помещаются три песни. Уберите одну, чтобы добавить другую.';break}
+ if(!f.size||f.size>100*1024**2){notice.textContent='Проверьте размер файла. Максимум 100 МБ.';continue}
+ if(state.ts.some(t=>t.name===f.name&&t.size===f.size)&&!confirm('Эта песня уже есть. Добавить ещё раз?'))continue
+ let t={name:f.name,size:f.size,status:'Открываю файл…',mask:[1,14,2][state.ts.length],vol:100,delay:0,pitch:0,a:0}
+ if(state.ts.length===2&&state.ts[1].mask===14)state.ts[1].mask=12
+ delete state.solo;state.ts.push(t);invalidate();draw()
+
+ t.id=crypto.randomUUID().replaceAll('-','')
+ try{
+  const audio=await browserAudio
+  const info=await audio.importTrack(f,t.id,message=>{t.status=message;if(state.ts.includes(t))draw()})
+  Object.assign(t,info)
+  if(state.ts.includes(t)){t.sync=steady(t);pick(t);t.sync=false;if(active().length===1&&t.bpm)state.bpm=limit(t.bpm,40,250);invalidate()}
+ }catch(e){t.status='error';t.error=e.message}
+ draw()
+ }
+}
+function poll(t){
+ if(t.status!=='ok'){t.status='error';t.error='Добавьте файл повторно.';draw()}
+}
+
+files.onchange=()=>{upload([...files.files]);files.value=''}
+document.ondragover=e=>{e.preventDefault();document.body.classList.add('over')}
+document.ondragleave=()=>document.body.classList.remove('over')
+document.ondrop=e=>{e.preventDefault();document.body.classList.remove('over');upload([...e.dataTransfer.files])}
+async function render(download,pos=0){
+ let v=version
+ if(busy)return;if(!url){
+ busy=true;draw();notice.textContent=''
+ try{
+
+ const engine=await browserAudio
+ const output=await engine.renderMix({length:duration(),tracks:active().map(t=>({...t,parts:t.mask===16?['mix']:parts.filter((_,i)=>t.mask&(1<<i)),speed:speed(t)}))})
+ if(v!==version)return
+ url=URL.createObjectURL(output);player.src=url;if(pos>0&&pos<duration())player.currentTime=pos
+ }catch(e){notice.textContent=e.message;return}finally{busy=false;draw()}
+ }
+ if(download){let a=document.createElement('a');a.href=url;a.download='Стык.wav';a.click()}
+ else player.play().catch(()=>notice.textContent='Нажмите «Слушать» ещё раз.')
+}
+function listen(){if(player.paused)render(false);else player.pause()}
+player.onplay=()=>{play.innerHTML=icon('pause')+'Пауза';if(lesson&&step===0){step++;draw()}};player.onpause=()=>play.innerHTML=icon('play')+'Слушать'
+player.ontimeupdate=()=>{seek.value=1000*player.currentTime/(player.duration||1);clock.textContent=fmt(player.currentTime);rows.style.setProperty('--playhead',seek.value/10+'%')}
+seek.oninput=()=>{if(url)player.currentTime=player.duration*seek.value/1000}
+document.onkeydown=e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();play.click()}}
+if(lesson){document.body.className='lesson';tour.innerHTML=icon('arrow-left')+'Выйти из урока';tour.onclick=leave;resetDemo()}else state.ts.forEach(t=>{if(t.id){if(!['ok','error'].includes(t.status))poll(t)}else t.status='Добавьте файл повторно.'});if(!localStorage.stykLedApplied){
+ localStorage.stykLook='console'
+ localStorage.stykFx='7'
+ if(preview===null)choice=7
+ localStorage.stykLedApplied='1'
+}
+setLook(new URLSearchParams(location.search).has('glass')?'glass':preview!==null&&localStorage.stykLook==='glass'?'modern':localStorage.stykLook||'console')
+</script></html>
