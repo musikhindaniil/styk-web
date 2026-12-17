@@ -1,0 +1,259 @@
+/* Focus shares the console's timeline layout, with its own palette and controls. */
+body:not(.focus) .focusOnly, body.focus:not(.home) #focusPrivacy,
+body.focus :is(#fxSettings,#motionControl,.legacyInfo,.tagline,header small){display:none!important}
+.themeThumb[data-theme=focus]{
+ --preview-bg:#121215;--preview-panel:#212126;--preview-line:#35353b;
+ --preview-accent:#bbb5ff;--preview-radius:7px
+}
+.themeThumb[data-theme=focus] .thumbBody{justify-items:center}
+.themeThumb[data-theme=focus] .thumbLead{background:linear-gradient(90deg,#93acff,#dea7e8);width:75%;border-radius:50%}
+.themeThumb[data-theme=focus] .thumbButton{background:#ecedf2;border-radius:4px}
+body.console.focus{
+ --ink:#ededf1;--muted:#a4a4af;--edge:#2d2d33;--surface:#19191d;
+ --signal:#b4afff;--base:#101012;--key:#26262b;--soft:#c7c7d0;
+ --ease:cubic-bezier(.22,.8,.28,1);
+ color-scheme:dark;background:var(--base);color:var(--ink);
+ font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ -webkit-font-smoothing:antialiased;letter-spacing:-.01em
+}
+body.console.focus main{width:min(1400px,100%);padding:0 clamp(18px,4vw,64px) 20px}
+body.console.focus header{min-height:82px;padding:16px 0;gap:6px;color:var(--ink);border-bottom:1px solid var(--edge)}
+body.console.focus header button.brand{
+ padding:0;min-height:38px;display:inline-flex;align-items:center;gap:9px;margin-right:auto;
+ font:750 22px/1 system-ui,sans-serif;letter-spacing:-.065em;color:var(--ink);
+ border:none;background:none;box-shadow:none
+}
+.focus .brand svg{color:var(--signal);width:26px}
+body.console.focus :is(button,select,input[type=number],input[type=text],:where(#driveName)){
+ min-height:36px;padding:8px 13px;border:1px solid #ffffff0e;border-radius:10px;
+ background:var(--key);box-shadow:0 1px 2px #0002;color:var(--ink);
+ font:500 14px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ letter-spacing:-.01em;transition:background-color .18s,border-color .18s,color .18s,transform .22s var(--ease),box-shadow .18s
+}
+body.console.focus button:enabled:hover{background:#323237;border-color:#ffffff1a;filter:none;color:#fff}
+body.console.focus button:enabled:active{transform:scale(.965)}
+body.console.focus :focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+body.console.focus input{accent-color:var(--signal)}
+body.console.focus button:is(.on,[aria-pressed=true]){background:#37344e;color:#d1ceff;border-color:#514d70}
+body.console.focus button.primary,body.console.focus #coach #coachNext:enabled{
+ color:#18181b;background:#ebebef;border-color:transparent;box-shadow:inset 0 1px #fff6,0 2px 6px #0002;font-weight:600
+}
+body.console.focus button.primary:enabled:hover{background:#fff;color:#16161a}
+body.console.focus header button:not(.brand){display:inline-flex;gap:8px;background:none;box-shadow:none;border:0;color:var(--soft);border-radius:12px}
+body.console.focus header button:not(.brand):hover{background:#ffffff09;color:#fff}
+body.console.focus header button:last-child{font-size:0;gap:0;padding:10px}
+.focus header button:last-child svg{width:19px;height:19px;flex-basis:19px;transition:transform .35s var(--ease)}
+.focus header button:last-child:hover svg{transform:rotate(35deg)}
+body.console.focus header button.brand:hover{background:none;color:white}
+body.console.focus.home header{border:0}
+body.console.focus.home #drop{
+ display:grid;place-items:center;min-height:0;padding:30px 0 50px;isolation:auto;
+ margin:0;background:none;border:none;box-shadow:none;overflow:visible
+}
+body.console.focus.home #dropContent{width:100%;position:relative;grid-row:1;grid-column:1;padding:0;text-align:center}
+body.console.focus.home #drop #focusWave{
+ display:block;width:min(100%,920px);height:clamp(104px,min(18vw,24svh),205px);
+ margin:0 auto clamp(20px,4vh,46px);overflow:visible;pointer-events:none;
+ transition:transform .5s var(--ease),filter .4s
+}
+body.console.focus.home #drop h2{
+ color:var(--ink);font:650 clamp(40px,5.4vw,78px)/1.06 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ text-transform:none;letter-spacing:-.048em;max-width:none;text-shadow:none;margin:0 auto 18px
+}
+body.console.focus.home #drop h2::before,body.console.focus.home #drop h2::after{content:none}
+body.console.focus.home #drop p{
+ margin:0 auto 30px;max-width:39ch;text-wrap:balance;text-shadow:none;
+ color:var(--muted);font:400 clamp(16px,1.45vw,19px)/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.018em
+}
+body.console.focus.home #drop button{
+ border-color:#ffffff0f; display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:15px;
+ font-size:15px;min-height:49px;padding:12px 21px;margin:4px;vertical-align:middle
+}
+body.console.focus.home #drop button.primary{border-color:transparent}
+body.console.focus.home #drop button[hidden]{display:none}
+body.console.focus.home #drop button svg{width:18px;height:18px;flex-basis:18px}
+body.console.focus.home #drop small{
+ display:block;margin:18px auto 0;max-width:none;line-height:1.55;
+ font-family:inherit;font-size:13px;color:#93939e;text-wrap:balance
+}
+body.focus.home #focusPrivacy{
+ display:flex;justify-content:center;align-items:center;gap:6px;color:#90909b;
+ padding:16px 0 10px;font-size:12px;text-align:center
+}
+body.focus.home.over #drop #focusWave,body.focus.home #drop:has(button.primary:hover) #focusWave{transform:scale(1.025);filter:brightness(1.13)}
+body.console.focus.home.over #drop{border-radius:24px;box-shadow:inset 0 0 0 2px var(--signal)}
+body.focus :is(summary,small,.thin,.num,.screen,#saveStatus,.trackFields label,.mixControls label){font-family:inherit;color:var(--muted)}
+body.focus summary{cursor:pointer;text-decoration:none}
+body.focus summary:hover{color:var(--ink)}
+body.console.focus :is(dialog,#coach,#coachWait,#help,#autoMix,#quality,#guide){
+ background:var(--surface);color:var(--ink);border:1px solid var(--edge);border-radius:18px
+}
+body.console.focus :is(dialog,#coach){padding:20px;box-shadow:0 16px 72px #0006;max-height:92dvh;overscroll-behavior:contain}
+body.focus dialog::backdrop{background:#05050899;backdrop-filter:blur(9px)}
+body.focus :is(h2,dialog h2,.mixControls h2){font-size:17px;font-weight:600;line-height:1.35;font-family:inherit;letter-spacing:-.025em;color:var(--ink)}
+body.console.focus dialog label{background:transparent;color:var(--soft);border-radius:12px}
+body.console.focus dialog label:has(:checked){outline:none}
+body.focus #settings .themeOption{border:1px solid transparent;transition:background-color .18s;min-height:70px}
+body.focus #settings .themeOption:hover{background:var(--key)}
+body.focus #settings .themeOption:has(:checked){background:#272635;border-color:#504e67}
+body.focus #settings .themeOption strong{color:var(--ink)}
+body.focus :is(#practiceStep,#coachStep,#guide small,#tempoRecommendation,.mixItem a,#driveDialog a){color:var(--signal)}
+body.focus #coachRing{border-color:var(--signal);box-shadow:0 0 0 150vmax #07070b99}
+body.focus #coach{border-radius:16px}
+body.console.focus :is(#notice:not(:empty),#warning:not(:empty),.trackError){background:#342529;color:#f8b0b4;border-radius:12px}
+body.focus .trackError p{color:#f8b0b4!important}
+body.focus .line{row-gap:8px}
+body.focus main>.bar{border:0;padding:12px 0;margin:0;gap:8px}
+body.console.focus :is(#autoMix,#quality){padding:18px 22px;margin:10px 0}
+body.focus :is(#autoMix,#quality) p{color:var(--muted);font-size:14px;margin:5px 0 0}
+body.focus #autoMix .line{margin-top:14px}
+body.focus #autoMix label{color:var(--muted);margin-right:6px}
+body.focus #autoMix select{margin-left:4px}
+body.focus #autoMessage:not(:empty){margin-top:12px;font-size:13px}
+body.focus #qualityTitle{display:flex;align-items:center;gap:9px;font-size:16px}
+body.focus #qualityTitle:before{content:"";width:8px;height:8px;background:var(--signal);border-radius:50%}
+body.focus #quality.working #qualityTitle:before{background:transparent;border:2px solid #474659;border-top-color:var(--signal);width:11px;height:11px}
+body.focus #quality #qualityStatus{color:var(--signal);opacity:1}
+body.focus #recipes{color:var(--muted)}
+body.focus #recipes b{font-weight:500}
+body.focus #recipes button{background:none;border-color:transparent;box-shadow:none;color:var(--soft)}
+body.focus #recipes button:hover{background:var(--key)}
+body.focus #recipes button:last-child{margin-left:auto}
+body.focus #autoMix .line button:is(#autoOriginalA,#autoOriginalB){background:none;border-color:transparent;box-shadow:none;color:var(--soft)}
+body.focus #autoMix .line button:is(#autoOriginalA,#autoOriginalB):hover{background:var(--key)}
+body.focus #autoMix #autoOriginalA{margin-left:auto}
+@media(min-width:721px) and (max-width:915px){
+ body.focus #autoMix .line{gap:5px}
+ body.focus #autoMix .line button,body.focus #recipes button{padding-inline:6px;font-size:12px}
+ body.focus #autoMix .line label{margin-right:0}
+ body.focus #recipes{gap:4px}
+}
+body.focus #autoMix:has(#autoListen:not([hidden]))>p:first-of-type{display:none}
+body.focus #autoMix :is(#autoBars,#autoBuild,#autoListen){font-size:13px}
+body.focus .trackFields .fieldControl{min-width:0}
+body.focus .trackFields .fieldControl button{padding:5px}
+body.focus .trackFields .fieldControl input{padding-inline:6px}
+body.focus .studioAdvanced[open] .trackFields{grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr))}
+body.focus #focusPrivacy span span:before{content:" · "}
+body.focus #settings .line .right{margin-left:auto}
+body.console.focus .workbench{background:none;gap:16px;align-items:start;margin-top:12px}
+body.console.focus :is(.tracks,.mixControls){border-radius:18px;background:var(--surface);border:1px solid var(--edge)}
+body.console.focus .mixControls{padding:16px}
+body.focus .mixControls h2{margin:0 0 12px;padding:0 0 12px;font-size:17px}
+body.focus .mixControls :is(.bar,.bpmbar){padding:0;margin:10px 0;border:none;gap:8px}
+body.focus .mixControls :is(.bar label,.bpmbar label){font-size:13px}
+body.focus .mixControls #len{width:100%;min-width:0}
+body.focus .mixControls .bpmbar input[type=number]{width:82px;text-align:center}
+body.focus .mixControls #tempoBox{background:none;border:none}
+body.focus .timelineRuler{border-radius:18px 18px 0 0;background:none;font-weight:500;font-size:12px;font-family:inherit;color:var(--muted);min-height:41px;font-variant-numeric:tabular-nums}
+body.focus :is(.timelineRuler,.deskTrack){grid-template-columns:232px minmax(0,1fr)}
+body.focus .timelineRuler>span,body.focus .ticks{padding-inline:16px}
+body.console.focus #rows .deskTrack{border-radius:0;background:none;border-bottom:1px solid var(--edge);align-items:stretch}
+body.console.focus #rows .deskTrack:last-child{border-bottom:0}
+body.focus .channel{padding:16px}
+body.focus .channel h2{font-size:15px;font-weight:600;flex:1;min-width:0}
+body.focus .channel .num{font:500 12px system-ui;color:var(--signal)}
+body.focus .deskTrack:nth-child(2) .num{color:#e3a5cf}
+body.focus .deskTrack:nth-child(3) .num{color:#8bc9db}
+body.focus .deskTrack .parts{gap:5px;margin:12px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+body.focus .deskTrack .parts button{min-width:0;justify-content:center}
+body.focus .channelActions{gap:4px}
+body.focus .channelActions button{min-width:30px}
+body.focus .deskTrack:nth-child(2) .parts button[aria-pressed=true]{background:#463244;color:#efc2db;border-color:#61455c}
+body.focus .deskTrack:nth-child(3) .parts button[aria-pressed=true]{background:#253d45;color:#b1e1ea;border-color:#365864}
+body.focus .deskTrack .parts button,body.focus .channelActions button{font-size:12px;padding:6px 9px;border-radius:9px;min-height:32px}
+body.console.focus .channelActions button:not([aria-pressed=true]){background:none;padding:6px;box-shadow:none;border-color:transparent;color:var(--muted)}
+body.focus .channelActions button{padding:6px}
+body.focus .channelActions label{margin-left:auto;color:var(--muted);display:inline-flex;align-items:center;gap:4px}
+body.focus .trackLane{padding:12px 16px}
+body.focus .deskTrack .signal{border-radius:10px;overflow:hidden}
+body.focus .deskTrack .signal canvas{height:82px;background:#121215}
+body.focus .signal canvas.unplayedWave{opacity:.66}
+body.focus .signal .mixPlayhead{background:var(--ink)}
+body.focus .trackMain{padding:8px 0 0}
+body.focus .trackMain .trackField{display:flex;max-width:none;gap:10px;align-items:center;color:var(--muted)}
+body.focus .trackMain .trackField input{width:80px}
+body.focus .trackFields :is(.trackField,label){font-size:12px}
+body.focus .trackFields .trackField{display:grid;gap:4px}
+body.focus .trackFields .trackField input{width:100%}
+body.focus .studioAdvanced{margin:4px 0 0}
+body.focus .trackFields{padding:10px 0}
+body.focus .trackStatus{padding:12px 16px}
+body.focus progress{accent-color:var(--signal);height:6px;margin:6px 0}
+body.console.focus #msg{background:transparent;color:var(--muted);font:400 13px/1.5 system-ui;padding:12px 0}
+body.console.focus #saveStatus + footer{background:#1b1b20f7;border:1px solid #36363c;box-shadow:0 8px 42px #0004;backdrop-filter:blur(20px);border-radius:18px;padding:12px;gap:12px;bottom:12px}
+body.focus footer #clock{font-variant-numeric:tabular-nums}
+body.console.focus #save{color:#dedcff;background:#37344e;border:1px solid #514d70}
+body.console.focus #save:hover{background:#45415e}
+body.focus footer label{color:var(--soft)}
+@keyframes focusEnter{from{opacity:0;transform:translateY(6px)}}
+@keyframes focusTurn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:no-preference){
+ .focus dialog[open],.focus.home #dropContent,.focus details[open]>:not(summary){animation:focusEnter .32s var(--ease)}
+ .focus #quality.working #qualityTitle:before{animation:focusTurn 1.1s linear infinite}
+}
+@media(prefers-reduced-motion:reduce){body.focus *{transition:none!important}}
+@media(max-width:1050px){
+ body.focus .workbench{grid-template-columns:minmax(0,1fr)}
+ body.focus .trackFields{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+ body.console.focus header{min-height:66px;gap:3px;padding:12px 0}
+ body.console.focus header button:not(.brand){padding:10px}
+ body.console.focus header #tour{font-size:0;gap:0}
+ body.console.focus header button:last-child{padding-inline:8px}
+ body.console.focus main{padding-inline:14px}
+ body.console.focus.home #drop{padding:24px 0 44px}
+ body.focus.home #focusPrivacy span span{display:block}
+ body.focus.home #focusPrivacy span span:before{content:none}
+ body.focus #autoMix .line{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ body.focus #autoMix .line label{margin:0;display:flex;align-items:center;justify-content:space-between;grid-column:1/-1}
+ body.focus #autoMix .line button{padding:7px 4px;font-size:13px}
+ body.focus #autoMix #autoOriginalA{margin-left:0}
+ body.focus #autoMix #autoOriginalA,body.focus #autoMix #autoOriginalB{min-height:32px}
+ body.focus #recipes{gap:0;padding:0}
+ body.focus #recipes button{flex:0 0 50%;padding-inline:3px;font-size:12px;min-width:0}
+ body.focus #recipes b{display:none}
+ body.focus .channelActions button{min-height:38px;padding:8px}
+ body.focus #autoMix .line #autoListen[hidden]+#autoBuild{grid-column:1/-1}
+ body.focus #quality .line{align-items:flex-start}
+ body.focus #quality .line button{width:100%}
+ body.focus.home #focusPrivacy svg{display:none}
+ body.focus .timelineRuler{display:none}
+ body.console.focus .deskTrack{grid-template-columns:1fr}
+ body.focus .channel{border:0;padding:14px 14px 4px}
+ body.focus .trackLane{padding:10px 14px}
+ body.focus .deskTrack .parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-bottom:4px;margin:8px 0 0}
+ body.console.focus .deskTrack .parts button{padding-inline:3px;min-height:36px}
+ body.console.focus :is(#autoMix,#quality){padding:15px}
+ body.console.focus #saveStatus + footer{gap:8px;bottom:6px;padding:10px}
+ body.focus footer #seek{order:4;flex:1 1 100%}
+ body.focus footer #save{margin-left:auto}
+ body.console.focus :is(button,input[type=number],select){min-height:40px}
+ body.focus .trackFields{grid-template-columns:1fr}
+}
+@media(max-width:490px){
+ body.console.focus.home #drop button{display:flex;width:min(100%,305px);margin:10px auto}
+ body.console.focus.home #drop button[hidden]{display:none}
+ body.console.focus.home #drop h2{font-size:clamp(34px,10vw,46px)}
+ body.console.focus.home #drop small{max-width:32ch}
+ body.console.focus.home #drop p{margin-bottom:23px}
+ body.console.focus #saveStatus + footer{display:grid;grid-template-columns:minmax(0,1fr) 38px 36px minmax(0,1fr);gap:6px;padding:8px}
+ body.focus footer #play{padding-inline:4px;min-width:0;font-size:13px}
+ body.focus footer #seek{width:100%;margin:0;grid-row:2;grid-column:1/4}
+ body.focus footer #clock{justify-self:center;grid-column:3;grid-row:1;font-size:12px}
+ body.focus footer label{grid-row:2;grid-column:4;justify-self:center}
+ body.console.focus footer button:nth-child(2){font-size:0;gap:0;padding:8px 12px}
+ body.console.focus footer #save{grid-row:1;grid-column:4;padding:8px 2px;margin:0;font-size:12px;gap:4px}
+ body.focus footer label{font-size:12px}
+ body.focus .trackMain .fieldControl input{font-size:16px}
+}
+
+@media(max-width:365px){
+ body.console.focus.home header #mine{font-size:0;gap:0}
+ body.console.focus footer #save{font-size:0;gap:0}
+ body.console.focus footer #play{font-size:0;gap:0}
+ body.focus #recipes button svg{display:none}
+
+ body.console.focus .deskTrack .parts button{font-size:11px}
+}
