@@ -401,6 +401,9 @@ body.awaitingTracks .mixControls :is(.bpmbar,.mixLength,.mixExtras){display:none
 body #tutorialDialog{padding:0;border:1px solid #3a3c48;border-radius:15px;background:#1b1c22;width:min(1120px,calc(100% - 22px));max-height:calc(100dvh - 22px);overflow:hidden}
 #tutorialDialog::backdrop{background:#08090dc4}
 #tutorialFrame{display:block;width:100%;height:min(var(--tutorial-height, 640px),calc(100dvh - 26px));border:0;background:#1b1c22}
+body.importingTracks main .workbench{display:block;grid-template-columns:minmax(0,1fr)}
+body.importingTracks .workbench .mixControls{display:none!important}
+body.importingTracks .workbench .tracks{width:100%;min-width:0}
 </style>
 <link rel=stylesheet href="./onboarding.css">
 <main>
@@ -628,7 +631,7 @@ $('tutorialDialog').addEventListener('close',()=>{
 })
 function guide(){
  const pending=state.ts.some(track=>!['ok','error','source'].includes(track.status))
- $('guide').textContent=pending?'Можно добавить следующую песню, пока идёт обработка.':''
+ $('guide').textContent=pending&&!document.body.classList.contains('importingTracks')?'Можно добавить следующую песню, пока идёт обработка.':''
 }
 
 let state=JSON.parse(localStorage.styk||'null')||{ts:[],bpm:120,len:0},historyList=[],stored=null,version=0,url='',busy=false,dirty=false
@@ -1277,21 +1280,27 @@ function trackProgress(t){
  return ''
 }
 function trackActions(t,i){
- const disabled=separating||busy?' disabled':''
- const full='<button'+disabled+' title="Обработать всю песню. Это может занять несколько минут." onclick="splitFull('+i+')">Вся песня · '+fmt(t.fullDuration||t.duration||0)+'</button>'
- if(t.status==='source')return '<div class=line><button onclick="listenOriginal(state.ts['+i+'].id)">Оригинал</button><button class=primary'+disabled+' onclick="splitFull('+i+',false)">Фрагмент для микса</button>'+full+'</div>'
- if(t.fullDuration>t.duration+.05&&t.sourceAvailable)return full
- return ''
+ if(t.status!=='ok'||t.processing||!t.sourceAvailable||!(t.fullDuration>t.duration+.05))return ''
+ const disabled=separating||busy||uploading?' disabled':''
+ return '<button'+disabled+' title="Обработать всю песню. Это может занять несколько минут." onclick="splitFull('+i+')">Вся песня · '+fmt(t.fullDuration)+'</button>'
+}
+function retryTrack(i){
+ const track=state.ts[i]
+ if(track?.status!=='error'||!track.sourceAvailable)return
+ delete track.error
+ track.status='source'
+ draw()
 }
 function trackStatus(t,i){
- const message=t.processing||(t.status==='source'?'Выберите, сколько аудио разделить.':t.error||t.status)
- return '<div class=trackStatus><p role="'+(t.status==='error'?'alert':'status')+'">'+esc(message)+'</p>'+trackProgress(t)+trackActions(t,i)+'</div>'
+ const message=t.processing||(t.status==='source'?'В очереди на разделение':t.error||t.status)
+ const retry=t.status==='error'&&t.sourceAvailable?'<button onclick="retryTrack('+i+')">Повторить разделение</button>':''
+ return '<div class=trackStatus><p role="'+(t.status==='error'?'alert':'status')+'">'+esc(message)+'</p>'+trackProgress(t)+retry+'</div>'
 }
 function deskRow(t,i){
  const action=(name,label,handler,pressed='')=>'<button title="'+label+'" aria-label="'+label+'" '+pressed+' onclick="'+handler+'">'+icon(name)+'</button>'
  const remove=action('trash-2','Убрать','change(()=>state.ts.splice('+i+',1))')
  const title='<div class=channelTop><span class=num>'+String(i+1).padStart(2,'0')+'</span><h2>'+esc(t.name)+'</h2></div>'
- if(t.status!=='ok')return '<section class="deskTrack '+(t.status==='error'?'trackError':'')+'"><div class=channel>'+title+'<div class=channelActions>'+remove+'</div></div>'+trackStatus(t,i)+'</section>'
+ if(t.status!=='ok')return '<section class="deskTrack '+(t.status==='error'?'trackError':'')+'"><div class=channel>'+title+(t.status==='error'?'<div class=channelActions>'+remove+'</div>':'')+'</div>'+trackStatus(t,i)+'</section>'
  const muteAction=action(t.muted?'volume-2':'volume-x',t.muted?'Включить':'Выключить','mute('+i+')','aria-pressed="'+!!t.muted+'"')
  const soloAction=action('headphones',state.solo===i?'Вернуть все дорожки':'Слушать только эту песню','solo('+i+')','aria-pressed="'+(state.solo===i)+'"').replace('<button ','<button data-coach=solo ')
  const buttons=[...names,'Музыка','Оригинал'].map((label,j)=>{
@@ -1353,7 +1362,7 @@ function drawDeskWave(t,i,n){
 function row(t,i){
  if(document.body.classList.contains('console'))return deskRow(t,i)
  let head='<div class=line><span class=num>'+String(i+1).padStart(2,0)+'</span><h2>'+esc(t.name)+'</h2><button class="right mute" aria-pressed="'+!!t.muted+'" onclick="mute('+i+')">'+(t.muted?'Включить':'Выключить')+'</button><button onclick="solo('+i+')">'+(state.solo===i?'Вернуть все дорожки':'Слушать только эту песню')+'</button><button onclick="change(()=>state.ts.splice('+i+',1))">Убрать</button></div>'
- if(t.status!=='ok')return '<section class="'+(t.status==='error'?'trackError':'')+'"><div class=line><h2>'+esc(t.name)+'</h2><button onclick="change(()=>state.ts.splice('+i+',1))">Убрать</button></div>'+trackStatus(t,i)+'</section>'
+ if(t.status!=='ok')return '<section class="'+(t.status==='error'?'trackError':'')+'"><div class=line><h2>'+esc(t.name)+'</h2>'+(t.status==='error'?'<button onclick="change(()=>state.ts.splice('+i+',1))">Убрать</button>':'')+'</div>'+trackStatus(t,i)+'</section>'
  let btn=(s,m)=>'<button aria-pressed="'+(m===14?t.mask===14:m<16?!!(t.mask&m):t.mask===16)+'" class="'+((m===14?t.mask===14:t.mask&m)?'on':'')+'" onclick="edit('+i+',t=>t.mask='+(m>=14?'t.mask==='+m+'?0:'+m:'(t.mask&15)^'+m)+')">'+s+'</button>'
  return '<section class="'+(t.muted?'muted':'')+'">'+head+'<div class="line parts">'+names.map((s,j)=>btn(s,1<<j)).join('')+btn('Музыка',14)+btn('Оригинал',16)+'<label class=right>Громкость <input type=range min=0 max=160 value='+t.vol+' oninput="this.nextSibling.textContent=this.value+\'%\'" onchange="edit('+i+',t=>t.vol=+this.value)"><span>'+t.vol+'%</span></label></div>'+
  '<canvas title="Нажмите, чтобы выбрать начало" onclick="edit('+i+',t=>t.a=snap(t,event.offsetX/this.clientWidth*t.duration))"></canvas>'+
@@ -1362,6 +1371,9 @@ function row(t,i){
 }
 function solo(i){if(state.solo===i)delete state.solo;else state.solo=i;invalidate();draw();if(!play.disabled)listen()}
 function draw(){
+ const importing=state.ts.some(t=>!['ok','error'].includes(t.status))
+ document.body.classList.toggle('importingTracks',importing)
+ if(importing&&!uploading&&!separating&&!busy&&state.ts.some(t=>t.status==='source'))queueMicrotask(preparePendingTracks)
  document.body.classList.toggle('home',!state.ts.length);document.body.classList.toggle('awaitingTracks',!state.ts.some(t=>t.status==='ok'));syncFx()
  $('restoreTracks').hidden=Boolean(state.ts.length)||!historyList.length
  let ts=state.ts,live=active(),n=duration(),ok=live.length&&n>=1
@@ -1485,21 +1497,18 @@ function playAutoMix(){
  if(player.paused)render(false)
  else {player.currentTime=0;player.play().catch(()=>{})}
 }
-async function splitFull(i,whole=true){
+async function splitFull(i){
  const t=state.ts[i]
- if(!t?.sourceAvailable||separating||busy)return
+ if(t?.status!=='ok'||!t.sourceAvailable||separating||busy||uploading)return
  separating=true
  notice.textContent=''
- const previous=t.status==='ok'
  try{
   const engine=await browserAudio
   const info=engine.originalInfo(t.sourceId)
   if(!info)throw new Error('Добавьте исходный файл снова.')
   const sourcePosition=(t.sourceStart||0)+t.a
-  const currentLength=duration()
-  const seconds=Math.max(30,currentLength||(requestedMixSeconds()<maxMixSeconds?requestedMixSeconds():30))
-  const range=whole?{start:0,end:info.duration}:proposeFragment(info,state.bpm,Math.min(seconds,maxMixSeconds))
-  t.processing=t.processingLabel=whole?'Вся песня · '+fmt(info.duration):'Фрагмент · '+fmt(range.end-range.start)
+  const range={start:0,end:info.duration}
+  t.processing=t.processingLabel='Вся песня · '+fmt(info.duration)
   draw()
   const result=await splitFragment(engine,t,range)
   if(!state.ts.includes(t))return
@@ -1508,16 +1517,7 @@ async function splitFull(i,whole=true){
   change(()=>{
    if(state.autoIds)state.autoIds=state.autoIds.map(id=>id===t.id?result.id:id)
    Object.assign(t,result)
-   if(!whole){
-    t.a=Math.max(0,range.at-result.sourceStart)
-    t.sync=range.sync
-    t.free=!range.sync
-    if(!t.mask)t.mask=14
-   }else if(previous)t.a=limit(sourcePosition,0,Math.max(0,t.duration-1))
-   else {
-    if(state.ts.filter(track=>track.status==='ok').length===1&&t.bpm)state.bpm=limit(t.bpm,40,250)
-    pick(t)
-   }
+   t.a=limit(sourcePosition,0,Math.max(0,t.duration-1))
   })
  }catch(error){notice.textContent=error.message}
  finally{
@@ -1556,11 +1556,63 @@ async function processUploads(){
   }
  }finally{
   uploading=false
-  const inputs=autoTracks()
-  if(inputs.length===2&&state.ts.every(t=>t.status==='source'||t.status==='error')){
-   $('autoBars').value='30'
-   void buildAutoMix(false)
+  draw()
+ }
+}
+async function preparePendingTracks(){
+ if(uploading||separating||busy||!state.ts.some(t=>t.status==='source'))return
+ separating=true
+ try{
+  const engine=await browserAudio
+  const firstBatch=!state.ts.some(t=>t.status==='ok')
+  const firstTwo=state.ts.filter(t=>t.status==='source').slice(0,2)
+  const tempoTrack=firstTwo.slice().reverse().find(track=>steady(track))
+  const bpm=firstBatch&&tempoTrack?limit(tempoTrack.bpm,40,250):state.bpm
+  const seconds=30
+  const completed=[]
+  while(!uploading){
+   const track=state.ts.find(t=>t.status==='source')
+   if(!track)break
+   try{
+    track.processing='Готовлю фрагмент для микса…'
+    draw()
+    const info=engine.originalInfo(track.sourceId)
+    if(!info)throw Error('Добавьте исходный файл снова.')
+    const range=proposeFragment(info,bpm,seconds)
+    const result=await splitFragment(engine,track,range)
+    if(!state.ts.includes(track))continue
+    Object.assign(track,result,{
+     a:Math.max(0,range.at-result.sourceStart),
+     sync:range.sync,free:!range.sync
+    })
+    if(firstBatch){
+     if(!completed.length){
+      state.bpm=bpm
+      state.len=0
+      state.mixSeconds=seconds
+     }
+     if(firstTwo.includes(track))completed.push(result.id)
+     if(completed.length===2)state.autoIds=completed
+    }
+    dirty=true
+    invalidate()
+   }catch(error){
+    if(state.ts.includes(track)){
+     track.status='error'
+     track.error=error.message||'Не удалось разделить песню.'
+    }
+   }finally{
+    delete track.processing
+    draw()
+   }
   }
+ }catch(error){
+  for(const track of state.ts.filter(t=>t.status==='source')){
+   track.status='error'
+   track.error='Не удалось запустить обработку. Попробуйте ещё раз.'
+  }
+ }finally{
+  separating=false
   draw()
  }
 }
