@@ -350,6 +350,19 @@ body.console #drop h2::before,body.console #drop h2::after{content:attr(data-tit
 }
 .lesson .lessonFocus:focus-visible{outline:3px solid #a9ff55}
 #driveMessage:empty,#saveStatus:empty,#driveConnectRow[hidden]{display:none}
+
+body .mixControls #tempoBox.tempoRecommendation {
+ margin:0 0 10px;
+ padding:0;
+ border:0;
+ background:transparent;
+ box-shadow:none;
+}
+#tempoBox.tempoRecommendation strong {display:block;font-size:14px}
+#tempoBox.tempoRecommendation #tempoApply {margin-top:7px;text-align:left}
+.mixExtras {margin:2px 0 8px}
+.mixExtras summary {padding:5px 0;text-decoration:none}
+.mixExtras .line {padding-top:6px}
 </style>
 <link rel=stylesheet href="./onboarding.css">
 <main>
@@ -422,13 +435,17 @@ body.console #drop h2::before,body.console #drop h2::after{content:attr(data-tit
   <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" />
   <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" /></svg>Поменять роли</button></div>
 <div class=workbench><div class=tracks><div id=timelineRuler class=timelineRuler></div><div id=rows></div><div id=warning></div></div><aside class=mixControls><h2>Микс</h2><div class=bpmbar><label for=tempo>BPM микса</label><button aria-label="Уменьшить темп" onclick="manualTempo(state.bpm-1)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></button><input id=tempo aria-label="BPM микса" type=number step=0.1 min=40 max=250 onchange="manualTempo(this.valueAsNumber)"><button aria-label="Увеличить темп" onclick="manualTempo(state.bpm+1)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
-  <path d="M12 5v14" /></svg></button>BPM<input type=range id=slider min=40 max=250 step=0.1 aria-label="Ползунок темпа" oninput="tempo.value=this.value" onchange="manualTempo(+this.value)"><small>Скорость меняет и высоту звука</small></div><div id=tempoBox hidden></div>
-<div class=bar><select id=len aria-label="Длительность микса" onchange="change(()=>state.len=+this.value)"><option value=8>8 тактов</option><option value=16>16 тактов</option><option value=32>32 такта</option><option value=0>До конца короткой песни</option></select><button onclick="change(()=>state.ts.forEach(t=>t.a=0))"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+  <path d="M12 5v14" /></svg></button><input type=range id=slider min=40 max=250 step=0.1 aria-label="Ползунок темпа" oninput="tempo.value=this.value" onchange="manualTempo(+this.value)"><small>Скорость меняет и высоту звука</small></div><div id=tempoBox class=tempoRecommendation hidden>
+ <strong id=tempoRecommendation aria-live=polite></strong>
+ <button id=tempoApply class=primary type=button onclick="applyRecommendedTempo()">Применить к дорожкам</button>
+</div>
+<div class=bar><select id=len aria-label="Длительность микса" onchange="change(()=>state.len=+this.value)"><option value=8>8 тактов</option><option value=16>16 тактов</option><option value=32>32 такта</option><option value=0>До конца короткой песни</option></select></div>
+<details id=tempoDetails class=mixExtras><summary>Дополнительно</summary><div class=line><button onclick="change(()=>state.ts.forEach(t=>t.a=0))"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
   <path d="M3 3v5h5" /></svg>Все с начала</button><button onclick="change(()=>state.ts.forEach(t=>pick(t)))"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2" />
   <path d="M17 3h2a2 2 0 0 1 2 2v2" />
   <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
   <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
-  <path d="M7 12h10" /></svg>Подобрать начало</button></div>
+  <path d="M7 12h10" /></svg>Подобрать начало</button><button type=button onclick="resetTempoSync()">Исходные скорости</button></div></details>
 </aside></div>
 <div id=msg class=screen aria-live=polite></div><p id=saveStatus role=status></p>
 <footer><button class=primary id=play onclick="listen()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3" /></svg>Слушать</button><button onclick="player.pause();player.currentTime=0"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /></svg>Стоп</button><input type=range id=seek min=0 max=1000 value=0 aria-label="Позиция"><span id=clock class=thin>0:00</span><label><input type=checkbox checked onchange="player.loop=this.checked">Повтор</label><button id=save onclick="saveMix()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -839,45 +856,41 @@ function motion(r){
 }
 function tempoPlan(){
  let all=active(),tracks=all.filter(t=>steady(t)&&!t.free)
- if(tracks.length<2)return {tracks,all}
+ if(tracks.length<2)return {tracks}
  let anchor=tracks.find(t=>t.mask&2||t.mask===16)||tracks.find(t=>t.mask&1)||tracks[0]
  let vals=tracks.map(t=>t.bpm*factor(t,anchor.bpm))
  let low=Math.min(...vals),high=Math.max(...vals)
  let preserve=tracks.every(t=>Math.abs(rate(t,anchor.bpm)-1)<=.06)
  let target=limit(+(preserve?anchor.bpm:Math.sqrt(low*high)).toFixed(1),40,250)
- return {tracks,all,anchor,target,preserve}
+ const compatible=tracks.filter(t=>{const ratio=rate(t,target);return ratio>=.5&&ratio<=2})
+ return compatible.length>=2?{tracks:compatible,target}:{tracks:compatible}
 }
 function setTempo(target){
  state.bpm=target
  for(let t of state.ts)if(t.status==='ok')t.sync=!!target&&steady(t)&&!t.free
 }
-function tryTempo(target){
- change(()=>{if(target)setTempo(target);else state.ts.forEach(t=>t.sync=false)})
- if(!play.disabled)listen()
+function applyRecommendedTempo(){
+ const {tracks,target}=tempoPlan()
+ if(!target||busy||state.solo!=null)return
+ remix(()=>{
+  state.bpm=target
+  for(const track of tracks)track.sync=true
+ })
+}
+function resetTempoSync(){
+ remix(()=>state.ts.forEach(track=>{track.sync=false}))
 }
 function tempoUI(){
- let box=$('tempoBox')
- box.hidden=true
- if(state.solo!=null)return
- let {tracks,all,anchor,target,preserve}=tempoPlan()
- if(!all.length)return
- box.hidden=false
- let line=t=>'Дорожка '+(state.ts.indexOf(t)+1)
- let notes=all.filter(t=>!tracks.includes(t)).map(t=>line(t)+(t.free?' · оставлена в исходном темпе. Включите «В темп», чтобы вернуть её.':' · ритм неясен. Проверьте исходный BPM вручную или оставьте скорость как есть.')).join('<br>')
- if(!target){
- box.innerHTML='<strong>Темп песен</strong>　'+(tracks.length?line(tracks[0])+' ≈ '+bpmText(tracks[0].bpm)+' BPM. ':'')+(notes||'Включите ещё одну песню, чтобы сравнить скорость.')
- return
- }
- let large=tracks.some(t=>Math.abs(rate(t,target)-1)>.15)
- let applied=tracks.every(t=>Math.abs(speed(t)-rate(t,target))<.00001)&&state.bpm===target
- let choices=[...new Set([target,...tracks.map(t=>t.bpm)])].filter(x=>x>=40&&x<=250&&tracks.every(t=>rate(t,x)>=.5&&rate(t,x)<=2))
- let label=applied?'Общий темп':'Предлагаю'
- box.innerHTML='<div class=line><strong>'+label+' '+bpmText(target)+' BPM</strong><small>'+(preserve?'Сохраним темп дорожки '+(state.ts.indexOf(anchor)+1):'Разделим изменение скорости между песнями')+'</small></div>'+
- tracks.map(t=>{
- let f=factor(t,target)
- return '<div class=adjust>'+line(t)+' · '+bpmText(t.bpm)+' BPM '+(f!==1?'(считаем '+(f===2?'вдвое чаще':'вдвое реже')+') ':'')+'→ <b>'+motion(rate(t,target))+'</b></div>'
- }).join('')+(notes?'<p>'+notes+'</p>':'')+(large?'<p>Сильное изменение скорости может исказить звук. Сравните с оригиналом.</p>':'')+
- '<div class=line>'+choices.map((x,i)=>'<button '+(busy?'disabled':'')+' class="'+(i?'':'primary')+'" onclick="tryTempo('+x+')">▶ '+(i?'':applied?'Слушать · ':'Применить · ')+bpmText(x)+' BPM</button>').join('')+'<button onclick="tryTempo(0)" '+(busy?'disabled':'')+'>Исходные скорости</button></div>'
+ const {tracks,target}=tempoPlan()
+ const box=$('tempoBox')
+ box.hidden=state.solo!=null||!target
+ if(box.hidden)return
+ const label=$('tempoRecommendation')
+ const recommendation='Рекомендуем: '+bpmText(target)+' BPM'
+ if(label.textContent!==recommendation)label.textContent=recommendation
+ const apply=$('tempoApply')
+ apply.hidden=state.bpm===target&&tracks.every(track=>track.sync)
+ apply.disabled=busy
 }
 function snap(t,x){return t.sync&&x>.1&&t.beats.length?t.beats.reduce((a,b)=>Math.abs(a-x)<Math.abs(b-x)?a:b):x}
 function pick(t){if(t.status==='ok')t.a=snap(t,t.mask===1?t.voice:t.start)}
@@ -886,7 +899,7 @@ function preset(i){change(()=>{
  a.mask=[1,7,1,14][i];b.mask=[c?12:14,8,8,1][i];if(c)c.mask=i===0?2:0
  state.bpm=Math.round((i===1||i===2?a:b).bpm||120)
  state.ts.forEach((t,j)=>{t.free=i===2&&j===1;t.sync=steady(t)&&!t.free;t.vol=i===2&&j===1?62:100;t.delay=t.pitch=0;pick(t)})
- let plan=tempoPlan();if(plan.target)setTempo(plan.target)
+ const plan=tempoPlan();if(plan.target){state.bpm=plan.target;for(const track of plan.tracks)track.sync=true}
 })}
 function edit(i,fn){remix(()=>{let t=state.ts[i],old=t.bpm;fn(t);if(t.bpm!==old)t.manualBpm=true})}
 function active(){return state.ts.filter((t,i)=>(state.solo==null?!t.muted:state.solo===i)&&t.status==='ok'&&t.mask&&t.vol)}
