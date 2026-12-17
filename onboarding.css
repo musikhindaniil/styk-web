@@ -1,0 +1,40 @@
+body.coach-active #guide { display: none !important; }
+#coach[hidden], #coachRing[hidden], #coachLocate[hidden], #coachModalSkip[hidden] {
+  display: none !important;
+}
+#coachRing {
+  position: fixed;
+  z-index: 100;
+  pointer-events: none;
+  border: 2px solid #a9ff55;
+  border-radius: 7px;
+  box-shadow: 0 0 0 150vmax #02050291, inset 0 0 0 1px #0b110b;
+}
+#coach {
+  position: fixed;
+  z-index: 101;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #f2f6ee;
+  background: #152016;
+  border: 1px solid #7ca666;
+  border-radius: 8px;
+  padding: 13px 15px;
+  box-shadow: 0 10px 35px #0008;
+}
+#coach h2 {
+  font: 650 17px/1.25 system-ui, sans-serif;
+  margin: 4px 0;
+}
+#coach h2:focus { outline: none; }
+#coachStep {
+  color: #b8ee8b;
+  font: 650 11px/1.3 ui-monospace, monospace;
+  text-transform: uppercase;
+}
+#coach p { margin: 4px 0 10px; font-size: 14px; }
+#coachNav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+#coach #coachSkip { margin-inline-end: auto; }
+#coach button { min-height: 36px; padding: 6px 9px; }
+#coach button:focus-visible { outline: 2px solid #a9ff55; outline-offset: 2px; }
+#coach #coachNext:not(:disabled) { background: #a9ff55; color: #101810; }

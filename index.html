@@ -351,6 +351,7 @@ body.console #drop h2::before,body.console #drop h2::after{content:attr(data-tit
 .lesson .lessonFocus:focus-visible{outline:3px solid #a9ff55}
 #driveMessage:empty,#saveStatus:empty,#driveConnectRow[hidden]{display:none}
 </style>
+<link rel=stylesheet href="./onboarding.css">
 <main>
 <header><button type=button class=brand onclick="goHome()" aria-label="СТЫК — на главную">СТЫК</button> <span class=tagline>Студия<br>мэшапов</span> <small class=right>СТЕРЕО &nbsp; / &nbsp; 44,1 кГц &nbsp; / &nbsp; ЛОКАЛЬНО</small><button id=mine onclick="library()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="18" x="3" y="3" rx="1" />
   <path d="M7 3v18" />
@@ -361,7 +362,7 @@ body.console #drop h2::before,body.console #drop h2::after{content:attr(data-tit
  <form id=driveForm>
   <div class=line><h2 id=driveTitle>Сохранить микс</h2><button type=button class=right onclick="if(!savingToDrive)driveDialog.close()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" />
   <path d="m6 6 12 12" /></svg>Закрыть</button></div>
-  <p>Выберите, куда сохранить готовый WAV.</p><button id=localWav type=button onclick="downloadMix()">Скачать WAV на устройство</button>
+  <p>Выберите, куда сохранить готовый WAV.</p><button type=button id=coachModalSkip hidden>Пропустить обучение</button><button id=localWav type=button onclick="downloadMix()">Скачать WAV на устройство</button>
   <p id=driveMessage role=status></p>
   <p id=driveConnectRow><a class=googleSignIn id=driveConnect href="#" hidden><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
   <polyline points="10 17 15 12 10 7" />
@@ -399,13 +400,13 @@ body.console #drop h2::before,body.console #drop h2::after{content:attr(data-tit
   <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
   <path d="M7 12h10" /></svg>Анимация главной · Превью</button></dialog><div id=guide aria-live=polite></div>
 <input hidden type=file id=files multiple accept="audio/*,.flac,.m4a,.ogg">
-<div class=bar><button onclick="files.click()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+<div class=bar><button data-coach=add onclick="files.click()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
   <path d="M12 5v14" /></svg>Добавить песни</button><button onclick="undo()" id=back title="Отменить" aria-label="Отменить"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5" />
   <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /></svg></button><button onclick="swap()" id=ab>Запомнить вариант</button><button id=saveMixButton class=right onclick="saveMix()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
   <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
   <path d="M7 3v4a1 1 0 0 0 1 1h7" /></svg>Сохранить микс</button><button id=toHome onclick="homePage()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7" />
   <path d="M19 12H5" /></svg>На главную</button></div>
-<div id=drop><canvas id=lcd aria-hidden=true width=288 height=144 hidden></canvas><div id=dropContent><svg width="72" height="54" viewBox="0 0 72 54" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M4 23v8m8-16v24m8-29v34m8-24v14m8-30v46m8-34v22m8-28v34m8-25v16m8-12v8"/></svg><h2 aria-label="Новый мэшап" data-title="Новый мэшап">Новый мэшап</h2><p>Добавьте две песни. Оставьте голос из одной и музыку из другой.</p><button class=primary onclick="files.click()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+<div id=drop><canvas id=lcd aria-hidden=true width=288 height=144 hidden></canvas><div id=dropContent><svg width="72" height="54" viewBox="0 0 72 54" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M4 23v8m8-16v24m8-29v34m8-24v14m8-30v46m8-34v22m8-28v34m8-25v16m8-12v8"/></svg><h2 aria-label="Новый мэшап" data-title="Новый мэшап">Новый мэшап</h2><p>Добавьте две песни. Оставьте голос из одной и музыку из другой.</p><button class=primary data-coach=choose onclick="files.click()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
   <polyline points="17 8 12 3 7 8" />
   <line x1="12" x2="12" y1="3" y2="15" /></svg>Выбрать песни</button><small>MP3, WAV, FLAC, M4A · от 1 секунды до 8 минут · до 15 МБ на файл. При первом запуске потребуется скачать модель (~166 МБ).</small><button type=button id=restoreTracks hidden onclick="undo()">Вернуть дорожку</button></div></div>
 <div id=previewBar hidden><small>ПРЕВЬЮ</small><button data-fx=1 onclick="showFx(1)">1　Волны</button><button data-fx=2 onclick="showFx(2)">2　Плазма</button><button data-fx=3 onclick="showFx(3)">3　Орбиты</button><button data-fx=4 onclick="showFx(4)">4　Кинескоп</button><button data-fx=5 onclick="showFx(5)">5　Тепловизор</button><button data-fx=6 onclick="showFx(6)">6　Аура</button><button data-fx=7 onclick="showFx(7)">7　LED</button><button data-fx=0 onclick="showFx(0)">Без анимации</button><button id=pauseFx onclick="paused=!paused;syncFx()">Ⅱ Пауза</button><button class=primary onclick="endFx(true)">Выбрать</button><button onclick="endFx(false)">Отмена</button></div>
@@ -456,56 +457,36 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 -->
+<div id=coachRing aria-hidden=true hidden></div>
+<aside id=coach aria-labelledby=coachTitle hidden>
+ <div id=coachStep></div>
+ <h2 id=coachTitle tabindex=-1 aria-live=polite></h2>
+ <p id=coachText></p>
+ <div id=coachNav>
+  <button type=button id=coachSkip>Пропустить</button>
+  <button type=button id=coachLocate hidden>Показать элемент</button>
+  <button type=button id=coachBack>Назад</button>
+  <button type=button id=coachNext>Далее</button>
+ </div>
+</aside>
+<script src="./onboarding.js"></script>
 <script>
 const browserAudio=import('./audio.js')
 const iconMarkup={"plus": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\" />\n  <path d=\"M12 5v14\" /></svg>", "undo-2": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 14 4 9l5-5\" />\n  <path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\" /></svg>", "git-compare": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"18\" cy=\"18\" r=\"3\" />\n  <circle cx=\"6\" cy=\"6\" r=\"3\" />\n  <path d=\"M13 6h3a2 2 0 0 1 2 2v7\" />\n  <path d=\"M11 18H8a2 2 0 0 1-2-2V9\" /></svg>", "save": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\" />\n  <path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\" />\n  <path d=\"M7 3v4a1 1 0 0 0 1 1h7\" /></svg>", "download": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />\n  <polyline points=\"7 10 12 15 17 10\" />\n  <line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\" /></svg>", "play": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"6 3 20 12 6 21 6 3\" /></svg>", "square": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /></svg>", "volume-x": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\" />\n  <line x1=\"22\" x2=\"16\" y1=\"9\" y2=\"15\" />\n  <line x1=\"16\" x2=\"22\" y1=\"9\" y2=\"15\" /></svg>", "headphones": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3\" /></svg>", "trash-2": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 6h18\" />\n  <path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\" />\n  <path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\" />\n  <line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\" />\n  <line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\" /></svg>", "minus": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\" /></svg>", "arrow-left": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m12 19-7-7 7-7\" />\n  <path d=\"M19 12H5\" /></svg>", "arrow-up-right": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 7h10v10\" />\n  <path d=\"M7 17 17 7\" /></svg>", "pause": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"14\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\" />\n  <rect x=\"6\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\" /></svg>", "settings": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\" />\n  <circle cx=\"12\" cy=\"12\" r=\"3\" /></svg>", "volume-2": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\" />\n  <path d=\"M16 9a5 5 0 0 1 0 6\" />\n  <path d=\"M19.364 18.364a9 9 0 0 0 0-12.728\" /></svg>", "library-big": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"8\" height=\"18\" x=\"3\" y=\"3\" rx=\"1\" />\n  <path d=\"M7 3v18\" />\n  <path d=\"M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z\" /></svg>", "book-open": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 7v14\" />\n  <path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\" /></svg>", "cloud": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z\" /></svg>", "cloud-upload": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 13v8\" />\n  <path d=\"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242\" />\n  <path d=\"m8 17 4-4 4 4\" /></svg>", "log-in": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\" />\n  <polyline points=\"10 17 15 12 10 7\" />\n  <line x1=\"15\" x2=\"3\" y1=\"12\" y2=\"12\" /></svg>", "mic": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z\" />\n  <path d=\"M19 10v2a7 7 0 0 1-14 0v-2\" />\n  <line x1=\"12\" x2=\"12\" y1=\"19\" y2=\"22\" /></svg>", "guitar": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m11.9 12.1 4.514-4.514\" />\n  <path d=\"M20.1 2.3a1 1 0 0 0-1.4 0l-1.114 1.114A2 2 0 0 0 17 4.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 17.828 7h1.344a2 2 0 0 0 1.414-.586L21.7 5.3a1 1 0 0 0 0-1.4z\" />\n  <path d=\"m6 16 2 2\" />\n  <path d=\"M8.2 9.9C8.7 8.8 9.8 8 11 8c2.8 0 5 2.2 5 5 0 1.2-.8 2.3-1.9 2.8l-.9.4A2 2 0 0 0 12 18a4 4 0 0 1-4 4c-3.3 0-6-2.7-6-6a4 4 0 0 1 4-4 2 2 0 0 0 1.8-1.2z\" />\n  <circle cx=\"11.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\" /></svg>", "audio-waveform": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 13a2 2 0 0 0 2-2V7a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0V4a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0v-4a2 2 0 0 1 2-2\" /></svg>", "shuffle": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m18 14 4 4-4 4\" />\n  <path d=\"m18 2 4 4-4 4\" />\n  <path d=\"M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22\" />\n  <path d=\"M2 6h1.972a4 4 0 0 1 3.6 2.2\" />\n  <path d=\"M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45\" /></svg>", "bookmark": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z\" /></svg>", "pencil": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" />\n  <path d=\"m15 5 4 4\" /></svg>", "external-link": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 3h6v6\" />\n  <path d=\"M10 14 21 3\" />\n  <path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\" /></svg>", "folder-open": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\" /></svg>", "upload": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />\n  <polyline points=\"17 8 12 3 7 8\" />\n  <line x1=\"12\" x2=\"12\" y1=\"3\" y2=\"15\" /></svg>", "sliders-horizontal": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"21\" x2=\"14\" y1=\"4\" y2=\"4\" />\n  <line x1=\"10\" x2=\"3\" y1=\"4\" y2=\"4\" />\n  <line x1=\"21\" x2=\"12\" y1=\"12\" y2=\"12\" />\n  <line x1=\"8\" x2=\"3\" y1=\"12\" y2=\"12\" />\n  <line x1=\"21\" x2=\"16\" y1=\"20\" y2=\"20\" />\n  <line x1=\"12\" x2=\"3\" y1=\"20\" y2=\"20\" />\n  <line x1=\"14\" x2=\"14\" y1=\"2\" y2=\"6\" />\n  <line x1=\"8\" x2=\"8\" y1=\"10\" y2=\"14\" />\n  <line x1=\"16\" x2=\"16\" y1=\"18\" y2=\"22\" /></svg>", "check": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\" /></svg>", "x": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18\" />\n  <path d=\"m6 6 12 12\" /></svg>", "rotate-ccw": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />\n  <path d=\"M3 3v5h5\" /></svg>", "scan-line": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 7V5a2 2 0 0 1 2-2h2\" />\n  <path d=\"M17 3h2a2 2 0 0 1 2 2v2\" />\n  <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" />\n  <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" />\n  <path d=\"M7 12h10\" /></svg>"}
 function icon(name){return iconMarkup[name]}
 const $=id=>document.getElementById(id),parts=['vocals','drums','bass','other'],names=['Вокал','Ударные','Бас','Остальное'],limit=(x,a,b)=>Math.max(a,Math.min(x,b)),fmt=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0'),esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;'),player=new Audio()
 player.loop=true
-const lesson=location.search.includes('lesson'),demoTracks=[{"id": "e517babc1234e517babc123400112233", "name": "Полюс / синт-поп", "status": "ok", "vol": 90, "mask": 1, "bpm": 120, "key": 21, "confidence": 1, "sync": true, "pitch": 0, "delay": 0, "a": 0, "start": 0, "voice": 0, "duration": 32, "beats": [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0, 10.5, 11.0, 11.5, 12.0, 12.5, 13.0, 13.5, 14.0, 14.5, 15.0, 15.5, 16.0, 16.5, 17.0, 17.5, 18.0, 18.5, 19.0, 19.5, 20.0, 20.5, 21.0, 21.5, 22.0, 22.5, 23.0, 23.5, 24.0, 24.5, 25.0, 25.5, 26.0, 26.5, 27.0, 27.5, 28.0, 28.5, 29.0, 29.5, 30.0, 30.5, 31.0, 31.5], "wave": [0.79, 0.55, 0.4, 0.43, 0.31, 0.2, 0.95, 0.47, 0.47, 0.39, 0.35, 0.24, 0.81, 0.71, 0.45, 0.46, 0.34, 0.28, 0.93, 0.75, 0.5, 0.48, 0.4, 0.31, 0.19, 0.76, 0.58, 0.4, 0.45, 0.33, 0.19, 0.81, 0.65, 0.37, 0.54, 0.34, 0.25, 0.67, 0.72, 0.42, 0.45, 0.36, 0.27, 0.99, 0.72, 0.43, 0.43, 0.4, 0.28, 0.2, 0.76, 0.51, 0.46, 0.44, 0.32, 0.22, 1.09, 0.66, 0.53, 0.46, 0.37, 0.27, 0.73, 0.63, 0.48, 0.47, 0.37, 0.25, 1.11, 0.86, 0.55, 0.56, 0.36, 0.33, 0.2, 0.78, 0.45, 0.4, 0.44, 0.36, 0.23, 0.89, 0.63, 0.49, 0.41, 0.33, 0.22, 0.77, 0.72, 0.41, 0.39, 0.38, 0.29, 0.86, 0.62, 0.58, 0.43, 0.39, 0.31, 0.18, 0.82, 0.58, 0.42, 0.39, 0.34, 0.21, 0.89, 0.55, 0.51, 0.43, 0.36, 0.25, 0.79, 0.68, 0.44, 0.44, 0.35, 0.29, 0.82, 0.83, 0.54, 0.39, 0.39, 0.29, 0.19, 0.86, 0.57, 0.45, 0.41, 0.35, 0.2, 1.02, 0.68, 0.38, 0.44, 0.38, 0.23, 0.67, 0.66, 0.39, 0.49, 0.39, 0.25, 0.98, 0.68, 0.42, 0.46, 0.36, 0.28, 0.2, 0.76, 0.52, 0.44, 0.5, 0.34, 0.23, 1.16, 0.67, 0.49, 0.47, 0.36, 0.24, 0.67, 0.58, 0.46, 0.43, 0.36, 0.26, 0.83, 0.84, 0.52, 0.4, 0.36, 0.31, 0.17, 0.72, 0.53, 0.45, 0.46, 0.35, 0.22, 0.88, 0.52, 0.39, 0.43, 0.31, 0.23, 0.73, 0.71, 0.47, 0.43, 0.36, 0.27, 0.85, 0.69, 0.46, 0.41, 0.33, 0.28, 0.17, 0.74, 0.47, 0.44, 0.49, 0.33, 0.19, 0.84, 0.63, 0.45, 0.43, 0.32, 0.25, 0.72, 0.61, 0.43, 0.42, 0.33, 0.27, 0.89, 0.81, 0.56, 0.48, 0.41, 0.29, 0.2, 0.74, 0.54, 0.46, 0.5, 0.35, 0.23, 1.1, 0.57, 0.44, 0.4, 0.35, 0.25, 0.63, 0.62, 0.51, 0.51, 0.37, 0.28, 0.97, 0.8, 0.42, 0.45, 0.45, 0.28, 0.18, 0.76, 0.56, 0.46, 0.46, 0.31, 0.22, 0.99, 0.68, 0.45, 0.47, 0.34, 0.24, 0.81, 0.58, 0.5, 0.45, 0.35, 0.27, 0.82, 0.82, 0.51, 0.43, 0.4, 0.34, 0.19, 0.74, 0.58, 0.46, 0.45, 0.33, 0.2, 0.89, 0.36, 0.35, 0.41, 0.32, 0.24, 0.75, 0.69, 0.5, 0.45, 0.37, 0.29, 0.95, 0.82, 0.35, 0.38, 0.38, 0.31, 0.19, 0.76, 0.43, 0.46, 0.37, 0.33, 0.2, 0.84, 0.7, 0.41, 0.52, 0.33, 0.27, 0.75, 0.41, 0.48, 0.44, 0.37, 0.27, 0.88, 0.85, 0.53, 0.52, 0.39, 0.31, 0.17, 0.69, 0.47, 0.46, 0.47, 0.3, 0.2, 1.13, 0.58, 0.47, 0.44, 0.34, 0.26, 0.77, 0.56, 0.5, 0.37, 0.39, 0.3, 0.94, 0.87, 0.48, 0.53, 0.41, 0.33, 0.18, 0.68, 0.56, 0.44, 0.37, 0.32, 0.22, 1.18, 0.73, 0.47, 0.46, 0.37, 0.24, 0.78, 0.66, 0.52, 0.41, 0.36, 0.3, 0.84, 0.72, 0.55, 0.41, 0.36, 0.3, 0.17, 0.74, 0.61, 0.48, 0.5, 0.35, 0.23, 0.98, 0.45, 0.35, 0.37, 0.34, 0.24, 0.79, 0.67, 0.5, 0.5, 0.35, 0.26, 1.0, 0.86, 0.32, 0.35, 0.34, 0.3, 0.18]}, {"id": "fa18cdef4321fa18cdef432100112233", "name": "Пепел / перегруз → эмбиент", "status": "ok", "vol": 90, "mask": 0, "bpm": 120, "key": 21, "confidence": 1, "sync": true, "pitch": 0, "delay": 0, "a": 0, "start": 0, "voice": 0, "duration": 32, "beats": [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0, 10.5, 11.0, 11.5, 12.0, 12.5, 13.0, 13.5, 14.0, 14.5, 15.0, 15.5, 16.0, 16.5, 17.0, 17.5, 18.0, 18.5, 19.0, 19.5, 20.0, 20.5, 21.0, 21.5, 22.0, 22.5, 23.0, 23.5, 24.0, 24.5, 25.0, 25.5, 26.0, 26.5, 27.0, 27.5, 28.0, 28.5, 29.0, 29.5, 30.0, 30.5, 31.0, 31.5], "wave": [1.0, 0.6, 0.47, 0.52, 0.41, 0.31, 1.02, 0.57, 0.6, 0.45, 0.46, 0.34, 0.91, 0.75, 0.56, 0.58, 0.42, 0.46, 1.18, 0.8, 0.55, 0.47, 0.42, 0.5, 0.26, 0.87, 0.64, 0.49, 0.59, 0.42, 0.31, 0.86, 0.77, 0.49, 0.56, 0.43, 0.35, 0.73, 0.77, 0.56, 0.49, 0.46, 0.45, 1.06, 0.8, 0.56, 0.48, 0.51, 0.47, 0.28, 0.84, 0.61, 0.5, 0.62, 0.51, 0.3, 1.12, 0.67, 0.57, 0.51, 0.43, 0.41, 0.77, 0.71, 0.58, 0.53, 0.44, 0.39, 0.97, 0.96, 0.69, 0.6, 0.46, 0.39, 0.26, 0.87, 0.55, 0.5, 0.53, 0.43, 0.34, 0.86, 0.75, 0.58, 0.56, 0.49, 0.34, 0.86, 0.77, 0.52, 0.48, 0.42, 0.38, 0.96, 0.66, 0.67, 0.56, 0.43, 0.46, 0.24, 0.83, 0.62, 0.5, 0.54, 0.46, 0.31, 0.91, 0.67, 0.6, 0.49, 0.43, 0.38, 0.75, 0.79, 0.5, 0.47, 0.41, 0.48, 0.83, 0.89, 0.61, 0.45, 0.5, 0.37, 0.27, 0.89, 0.7, 0.57, 0.49, 0.45, 0.33, 1.06, 0.73, 0.57, 0.55, 0.44, 0.38, 0.64, 0.68, 0.47, 0.53, 0.43, 0.51, 1.08, 0.83, 0.51, 0.56, 0.5, 0.44, 0.26, 0.84, 0.67, 0.52, 0.58, 0.47, 0.32, 1.18, 0.68, 0.59, 0.53, 0.44, 0.39, 0.75, 0.64, 0.55, 0.49, 0.43, 0.35, 0.88, 0.84, 0.65, 0.53, 0.46, 0.51, 0.26, 0.8, 0.67, 0.56, 0.52, 0.46, 0.33, 0.88, 0.67, 0.55, 0.46, 0.55, 0.33, 0.81, 0.68, 0.56, 0.52, 0.45, 0.41, 0.81, 0.87, 0.74, 0.49, 0.46, 0.44, 0.26, 0.84, 0.58, 0.56, 0.47, 0.47, 0.29, 0.92, 0.75, 0.53, 0.48, 0.43, 0.38, 0.83, 0.73, 0.55, 0.53, 0.43, 0.39, 0.96, 0.92, 0.73, 0.53, 0.46, 0.38, 0.27, 0.95, 0.61, 0.53, 0.44, 0.47, 0.32, 1.08, 0.68, 0.6, 0.56, 0.44, 0.45, 0.8, 0.68, 0.65, 0.48, 0.46, 0.4, 0.95, 0.87, 0.56, 0.55, 0.47, 0.41, 0.27, 0.82, 0.66, 0.54, 0.51, 0.4, 0.3, 1.02, 0.8, 0.54, 0.65, 0.42, 0.41, 0.83, 0.69, 0.58, 0.53, 0.45, 0.45, 0.99, 0.79, 0.59, 0.51, 0.43, 0.39, 0.26, 0.77, 0.65, 0.5, 0.53, 0.45, 0.3, 1.03, 0.51, 0.42, 0.46, 0.47, 0.35, 0.77, 0.73, 0.65, 0.54, 0.44, 0.39, 1.17, 0.84, 0.48, 0.48, 0.44, 0.4, 0.26, 0.75, 0.58, 0.55, 0.49, 0.44, 0.32, 1.28, 0.68, 0.55, 0.58, 0.47, 0.37, 0.75, 0.59, 0.57, 0.48, 0.44, 0.41, 1.1, 0.95, 0.6, 0.49, 0.41, 0.39, 0.26, 0.83, 0.59, 0.51, 0.47, 0.42, 0.32, 1.05, 0.66, 0.56, 0.44, 0.47, 0.41, 0.83, 0.71, 0.59, 0.69, 0.45, 0.41, 0.95, 0.84, 0.55, 0.51, 0.51, 0.41, 0.29, 0.78, 0.8, 0.51, 0.5, 0.43, 0.3, 1.07, 0.79, 0.54, 0.5, 0.43, 0.41, 0.82, 0.7, 0.59, 0.53, 0.43, 0.44, 0.91, 0.79, 0.63, 0.52, 0.48, 0.47, 0.29, 0.78, 0.66, 0.51, 0.5, 0.43, 0.29, 1.15, 0.53, 0.44, 0.5, 0.44, 0.35, 0.69, 0.78, 0.66, 0.64, 0.44, 0.4, 1.24, 0.92, 0.47, 0.45, 0.36, 0.35, 0.26]}]
-let step=0
-function enter(){
- if(!canLeaveEditor())return
- location.href=location.pathname+'?lesson'
-}
-function lessonStep(delta){
- step=limit(step+delta,0,5)
- draw()
- const target=document.querySelector('.lessonFocus')
- if(target)target.scrollIntoView({block:'nearest'})
- $('lessonHeading').focus({preventScroll:true})
-}
-function leave(){location.href=location.pathname}
-function resetDemo(){notice.textContent='';invalidate();state={ts:structuredClone(demoTracks),bpm:120,len:8};step=0;draw()}
+function enter(){ onboarding?.start() }
 function guide(){
- if(!lesson){
-  const tracks=state.ts
-  const ready=tracks.filter(track=>track.status==='ok').length
-  const pending=tracks.some(track=>!['ok','error'].includes(track.status))
-  $('guide').textContent=pending?'Можно добавить следующую песню, пока идёт обработка.':
-    ready===1&&tracks.length===1?'Первая песня готова. Добавьте вторую, чтобы собрать мэшап.':''
-  return
- }
- const lessons=[
-  ['Послушайте первую песню','Нажмите «Слушать», чтобы запустить учебный микс.','play'],
-  ['Выберите партии','Попробуйте включить или выключить вокал, ударные, бас и остальные инструменты.','parts'],
-  ['Настройте темп','BPM — число ударов в минуту. Попробуйте изменить число. Скорость песен с отметкой «В темп» изменится.','tempo'],
-  ['Выберите фрагмент','Нажмите на волну, чтобы выбрать начало. Длительность можно изменить рядом с темпом.','wave'],
-  ['Сохраните результат','Нажмите «Сохранить микс»: WAV можно скачать или загрузить на Google Диск.','save'],
-  ['Всё готово','Попробуйте собрать мэшап из своих песен.','finish']
- ];
- document.querySelectorAll('.lessonFocus').forEach(el=>el.classList.remove('lessonFocus','target'));
- const [title,description,target]=lessons[step];
- $('guide').innerHTML='<div style="flex:1;min-width:220px"><small>ШАГ '+(step+1)+' / '+lessons.length+'</small><strong id=lessonHeading tabindex=-1>　'+title+'</strong><p>'+description+'</p></div><button onclick="lessonStep(-1)" '+(!step?'disabled':'')+'>Назад</button>'+(step<lessons.length-1?'<button class=primary onclick="lessonStep(1)">Далее</button>':'<button class=primary onclick="leave()">К своим песням</button>');
- let focus=target==='parts'?rows.children[1]?.querySelector('.parts'):target==='wave'?rows.children[1]?.querySelector('canvas'):$(target);
- if(focus)focus.classList.add('target','lessonFocus');
-
+ const pending=state.ts.some(track=>!['ok','error','source'].includes(track.status))
+ $('guide').textContent=pending?'Можно добавить следующую песню, пока идёт обработка.':''
 }
 
 let state=JSON.parse(localStorage.styk||'null')||{ts:[],bpm:120,len:8},historyList=[],stored=null,version=0,url='',busy=false,dirty=false
 const prefix='styk.web.mix.'
+const onboarding = typeof createOnboarding === 'function' ? createOnboarding(()=>state.ts) : null
 function remember(project){
- if(lesson||!project.ts.some(t=>t.id))return true
+ if(!project.ts.some(t=>t.id))return true
  project.uid ||= crypto.randomUUID()
  const key=prefix+project.uid
  const data=JSON.stringify({...project,solo:undefined,ts:project.ts.filter(t=>t.id)})
@@ -564,7 +545,7 @@ function library(){
  syncFx()
 }
 let uploading=false, uploadQueue=[]
-if(!lesson&&localStorage.styk){
+if(localStorage.styk){
  if(remember(state))localStorage.removeItem('styk')
  state={ts:[],bpm:120,len:8}
 }
@@ -797,7 +778,7 @@ document.addEventListener('keydown',e=>{
 function invalidate(){version++;player.pause();player.removeAttribute('src');if(url)URL.revokeObjectURL(url);url='';seek.value=0;rows.style.setProperty('--playhead','0%');clock.textContent='0:00'}
 function change(fn){
  $('saveStatus').textContent=''
- dirty=!lesson
+ dirty=true
  historyList.push({...structuredClone(state),solo:undefined});if(historyList.length>30)historyList.shift();delete state.solo;fn();invalidate();draw()}
 function undo(){if(historyList.length){const latest=new Map(state.ts.map(t=>[t.id,t]))
  state=historyList.pop()
@@ -805,7 +786,7 @@ function undo(){if(historyList.length){const latest=new Map(state.ts.map(t=>[t.i
   if(!t.id||t.status==='ok'||t.status==='error')return t
   return latest.get(t.id)||{...t,status:'error',error:'Добавьте файл повторно.'}
  })
- dirty=!lesson;invalidate();draw()}}
+ dirty=true;invalidate();draw()}}
 function swap(){let prev=stored;stored=structuredClone(state);if(prev)change(()=>state=prev);else draw()}
 function clearAll(){if(state.ts.length&&confirm('Убрать все песни из микса? Файлы останутся на диске.'))change(()=>state.ts=[])}
 function bpmText(v){return Number(v.toFixed(1)).toLocaleString('ru-RU',{maximumFractionDigits:1})}
@@ -877,7 +858,7 @@ function tryTempo(target){
 function tempoUI(){
  let box=$('tempoBox')
  box.hidden=true
- if(lesson||state.solo!=null)return
+ if(state.solo!=null)return
  let {tracks,all,anchor,target,preserve}=tempoPlan()
  if(!all.length)return
  box.hidden=false
@@ -916,7 +897,6 @@ let googleToken,googleLoading,driveClient;
 const webClientId=document.querySelector('meta[name=styk-google-client]').content;
 async function rememberCurrentProject(){
  try{
-  if(lesson)return
   const owner=state, savedVersion=version
   owner.uid ||= crypto.randomUUID()
   const project=structuredClone({...owner,solo:undefined,ts:owner.ts.filter(t=>t.status==='ok')});
@@ -997,7 +977,6 @@ $('driveForm').addEventListener('submit',async event=>{
 });
 
 function goHome(){
- if(lesson){leave();return}
  if(state.ts.length)homePage()
 }
 function setTrackValue(i,key,input){
@@ -1018,14 +997,14 @@ function deskRow(t,i){
  const title='<div class=channelTop><span class=num>'+String(i+1).padStart(2,'0')+'</span><h2>'+esc(t.name)+'</h2></div>'
  if(t.status!=='ok')return '<section class="deskTrack '+(t.status==='error'?'trackError':'')+'"><div class=channel>'+title+'<div class=channelActions>'+remove+'</div></div><div class=trackStatus><p role="'+(t.status==='error'?'alert':'status')+'">'+esc(t.error||t.status)+'</p>'+trackProgress(t)+'</div></section>'
  const muteAction=action(t.muted?'volume-2':'volume-x',t.muted?'Включить':'Выключить','mute('+i+')','aria-pressed="'+!!t.muted+'"')
- const soloAction=action('headphones',state.solo===i?'Вернуть все дорожки':'Слушать только эту песню','solo('+i+')','aria-pressed="'+(state.solo===i)+'"')
+ const soloAction=action('headphones',state.solo===i?'Вернуть все дорожки':'Слушать только эту песню','solo('+i+')','aria-pressed="'+(state.solo===i)+'"').replace('<button ','<button data-coach=solo ')
  const buttons=[...names,'Музыка','Оригинал'].map((label,j)=>{
   const bit=[1,2,4,8,14,16][j]
   const combo=bit>=14,pressed=combo?t.mask===bit:!!(t.mask&bit)
   const result=combo?(pressed?0:bit):(t.mask&15)^bit
   return '<button aria-pressed="'+pressed+'" onclick="edit('+i+',t=>t.mask='+result+')">'+label+'</button>'
  }).join('')
- const field=(key,label,min,max,step,extra='')=>'<div class=trackField><span>'+label+'</span><span class=fieldControl><input aria-label="'+label+'" type=number min="'+min+'" max="'+max+'" step="'+step+'" value="'+Number(t[key].toFixed(2))+'" onchange="setTrackValue('+i+',\''+key+'\',this)">'+extra+'</span></div>'
+ const field=(key,label,min,max,step,extra='')=>'<div class=trackField data-coach-field="'+key+'"><span>'+label+'</span><span class=fieldControl><input aria-label="'+label+'" type=number min="'+min+'" max="'+max+'" step="'+step+'" value="'+Number(t[key].toFixed(2))+'" onchange="setTrackValue('+i+',\''+key+'\',this)">'+extra+'</span></div>'
  const fields=field('vol','🔊 Громкость, %',0,160,1)+field('bpm','BPM дорожки',30,320,.1,'<button title="Разделить BPM пополам" onclick="scaleTrack('+i+',.5)">½</button><button title="Удвоить BPM" onclick="scaleTrack('+i+',2)">×2</button>')+field('a','Начало в песне, с',0,t.duration,.01,action('minus','Сдвинуть на удар назад','nudgeTrack('+i+',-1)')+action('plus','Сдвинуть на удар вперёд','nudgeTrack('+i+',1)'))+field('delay','Пауза перед дорожкой, с',0,60,.01)
 
  const sync='<label><input type=checkbox '+(t.sync?'checked':'')+' onchange="edit('+i+',t=>{t.sync=this.checked;t.free=!this.checked})">В темп</label>'
@@ -1055,7 +1034,7 @@ function drawDeskWave(t,i,n){
 }
 
 function row(t,i){
- if(document.body.classList.contains('console')&&!lesson)return deskRow(t,i)
+ if(document.body.classList.contains('console'))return deskRow(t,i)
  let head='<div class=line><span class=num>'+String(i+1).padStart(2,0)+'</span><h2>'+esc(t.name)+'</h2><button class="right mute" aria-pressed="'+!!t.muted+'" onclick="mute('+i+')">'+(t.muted?'Включить':'Выключить')+'</button><button onclick="solo('+i+')">'+(state.solo===i?'Вернуть все дорожки':'Слушать только эту песню')+'</button><button onclick="change(()=>state.ts.splice('+i+',1))">Убрать</button></div>'
  if(t.status!=='ok')return '<section class="'+(t.status==='error'?'trackError':'')+'">'+head+'<p role="'+(t.status==='error'?'alert':'status')+'">'+esc(t.error||t.status)+'</p>'+trackProgress(t)+'</section>'
  let btn=(s,m)=>'<button aria-pressed="'+(m===14?t.mask===14:m<16?!!(t.mask&m):t.mask===16)+'" class="'+((m===14?t.mask===14:t.mask&m)?'on':'')+'" onclick="edit('+i+',t=>t.mask='+(m>=14?'t.mask==='+m+'?0:'+m:'(t.mask&15)^'+m)+')">'+s+'</button>'
@@ -1066,14 +1045,14 @@ function row(t,i){
 }
 function solo(i){if(state.solo===i)delete state.solo;else state.solo=i;invalidate();draw();if(!play.disabled)listen()}
 function draw(){
- document.body.classList.toggle('home',!lesson&&!state.ts.length);document.body.classList.toggle('awaitingTracks',!lesson&&!state.ts.some(t=>t.status==='ok'));syncFx()
+ document.body.classList.toggle('home',!state.ts.length);document.body.classList.toggle('awaitingTracks',!state.ts.some(t=>t.status==='ok'));syncFx()
  $('restoreTracks').hidden=Boolean(state.ts.length)||!historyList.length
  let ts=state.ts,live=active(),n=duration(),ok=live.length&&n>=1
  drop.hidden=!!ts.length;recipes.style.display=ts.length>=2&&ts.every(t=>t.status==='ok')?'flex':'none'
  back.disabled=!historyList.length;ab.disabled=!stored&&!ok;ab.innerHTML=stored?icon('git-compare')+'Сравнить с сохранённым':icon('bookmark')+'Запомнить вариант'
  slider.value=tempo.value=state.bpm;len.value=state.len;rows.innerHTML=ts.map(row).join('')
- const desk=document.body.classList.contains('console')&&!lesson
- $('saveMixButton').disabled=lesson||!ts.length||ts.some(t=>t.status!=='ok')
+ const desk=document.body.classList.contains('console')
+ $('saveMixButton').disabled=!ts.length||ts.some(t=>t.status!=='ok')
  $('timelineRuler').innerHTML='<span>Дорожки</span><div class=ticks>'+Array.from({length:7},(_,i)=>'<span>'+fmt(n*i/6)+'</span>').join('')+'</div>'
  ts.forEach((t,i)=>{
  if(t.status!=='ok')return
@@ -1096,18 +1075,20 @@ function draw(){
  warning.innerHTML=warns.join(' ')
  play.disabled=busy||!ok;save.disabled=play.disabled||state.solo!=null||ts.some(t=>t.status!=='ok')
  msg.textContent=ts.length&&ts.every(t=>t.muted)&&state.solo==null?'Все дорожки выключены. Нажмите «Включить» рядом с песней.':state.solo!=null?'Слушаете отдельно песню '+(state.solo+1)+'. Для экспорта всех партий верните микс.':busy?'Собираю звук…':ok?'Длина '+fmt(n)+' · '+(ts.length===1?'Звучит одна песня. Добавьте вторую.':live.length===1?'Звучит одна песня. Включите партии второй дорожки.':desk?'Нажмите на волну, чтобы перейти к этому месту микса.':'Нажмите на волну, чтобы выбрать начало. Светлая область войдёт в микс.'):(live.length?'Сдвиньте начало левее.':ts.length?'Выберите партии после обработки.':'Добавьте песни по порядку или все сразу.')
+ onboarding?.refresh()
 }
 function upload(list){
  notice.textContent=''
- if(lesson){notice.textContent='Сначала выйдите из урока, затем добавьте песни в редактор.';return}
+ const firstFiles=!state.ts.some(track=>track.id&&track.status!=='error')
+ let accepted=false
  for(const f of list){
   if(state.ts.length>=3){notice.textContent='В миксе помещаются три песни. Уберите одну, чтобы добавить другую.';break}
   const t={name:f.name,size:f.size,status:'В очереди на обработку',mask:[1,14,0][state.ts.length],vol:100,delay:0,pitch:0,a:0}
   delete state.solo;state.ts.push(t);dirty=true;invalidate()
   if(!f.size||f.size>15*1024**2){t.status='error';t.error=!f.size?'Файл пустой. Выберите другую запись.':'Файл больше 15 МБ. Выберите файл меньшего размера.'}
-  else {t.id=crypto.randomUUID().replaceAll('-','');uploadQueue.push({f,t})}
+  else {t.id=crypto.randomUUID().replaceAll('-','');uploadQueue.push({f,t});accepted=true}
  }
- draw();processUploads()
+ draw();if(firstFiles&&accepted)onboarding?.start(false);processUploads()
 }
 async function processUploads(){
  if(uploading)return
@@ -1164,11 +1145,17 @@ player.onplay=()=>{play.innerHTML=icon('pause')+'Пауза'};player.onpause=()=
 player.ontimeupdate=()=>{seek.value=1000*player.currentTime/(player.duration||1);clock.textContent=fmt(player.currentTime);rows.style.setProperty('--playhead',seek.value/10+'%')}
 seek.oninput=()=>{if(url)player.currentTime=player.duration*seek.value/1000}
 document.onkeydown=e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();play.click()}}
-if(lesson){document.body.className='lesson';tour.innerHTML=icon('arrow-left')+'Выйти из урока';tour.onclick=leave;resetDemo()}else state.ts.forEach(t=>{if(t.id){if(!['ok','error'].includes(t.status))poll(t)}else t.status='Добавьте файл повторно.'});if(!localStorage.stykLedApplied){
+state.ts.forEach(t=>{if(t.id){if(!['ok','error'].includes(t.status))poll(t)}else t.status='Добавьте файл повторно.'});if(!localStorage.stykLedApplied){
  localStorage.stykLook='console'
  localStorage.stykFx='7'
  if(preview===null)choice=7
  localStorage.stykLedApplied='1'
 }
 setLook(new URLSearchParams(location.search).has('glass')?'glass':preview!==null&&localStorage.stykLook==='glass'?'modern':localStorage.stykLook||'console')
+if(new URLSearchParams(location.search).has('lesson')){
+ const address=new URL(location.href)
+ address.searchParams.delete('lesson')
+ history.replaceState(null,'',address)
+ enter()
+}
 </script></html>
