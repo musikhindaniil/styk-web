@@ -363,6 +363,15 @@ body .mixControls #tempoBox.tempoRecommendation {
 .mixExtras {margin:2px 0 8px}
 .mixExtras summary {padding:5px 0;text-decoration:none}
 .mixExtras .line {padding-top:6px}
+
+.console .deskTrack .trackFields:not(.studioAdvanced .trackFields){grid-template-columns:repeat(3,minmax(0,1fr))}
+.trackEntry{margin:2px 8px 7px}
+.trackEntry summary{text-decoration:none;padding:4px 0}
+.trackEntryControl{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:5px 0}
+.trackEntryControl input{width:72px}
+.trackEntryControl small{flex-basis:100%;color:var(--muted,#b8c0c4)}
+.trackKey{display:block;margin:4px 0}
+@media(max-width:540px){.console .deskTrack .trackFields:not(.studioAdvanced .trackFields){grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <link rel=stylesheet href="./onboarding.css">
 <main>
@@ -904,7 +913,23 @@ function preset(i){change(()=>{
 function edit(i,fn){remix(()=>{let t=state.ts[i],old=t.bpm;fn(t);if(t.bpm!==old)t.manualBpm=true})}
 function active(){return state.ts.filter((t,i)=>(state.solo==null?!t.muted:state.solo===i)&&t.status==='ok'&&t.mask&&t.vol)}
 function duration(){const tracks=active();if(!tracks.length)return 0;const n=Math.min(600,...tracks.map(t=>(t.duration-t.a)/speed(t)+t.delay));return Math.min(n,state.len?state.len*240/state.bpm:600)}
-function tone(k){if(k==null)return '—';return 'До До♯ Ре Ми♭ Ми Фа Фа♯ Соль Ля♭ Ля Си♭ Си'.split(' ')[k%12]+(k>=12?' минор':' мажор')}
+function trackKeyLabel(track){
+ const key=track.key
+ if(!Number.isInteger(key)||key<0||key>23||(track.confidence??1)<.45)return ''
+ const note='До До♯ Ре Ми♭ Ми Фа Фа♯ Соль Ля♭ Ля Си♭ Си'.split(' ')[key%12]
+ return '<small class=trackKey>Тональность: '+note+(key>=12?' минор':' мажор')+'</small>'
+}
+function trackEntryControl(track,i){
+ const label='Задержка входа, с'
+ const delay=Number.isFinite(track.delay)?track.delay:0
+ return '<div class=trackEntryControl><label for="track-entry-'+i+'">'+label+'</label>'+
+  '<input type=number id="track-entry-'+i+'" min=0 max=60 step=.01 value="'+delay+'" aria-describedby="track-entry-tip-'+i+
+  '" onchange="setTrackValue('+i+',&#39;delay&#39;,this)">'+
+  '<small id="track-entry-tip-'+i+'">0 — звучит сразу. 2 — вступает через 2 секунды от начала микса.</small></div>'
+}
+function trackEntrySummary(track){
+ return track.delay>0?' · вход через '+track.delay.toLocaleString('ru-RU',{maximumFractionDigits:2})+' с':''
+}
 let savingToDrive=false;
 let googleToken,googleLoading,driveClient;
 const webClientId=document.querySelector('meta[name=styk-google-client]').content;
@@ -1018,10 +1043,10 @@ function deskRow(t,i){
   return '<button aria-pressed="'+pressed+'" onclick="edit('+i+',t=>t.mask='+result+')">'+label+'</button>'
  }).join('')
  const field=(key,label,min,max,step,extra='')=>'<div class=trackField data-coach-field="'+key+'"><span>'+label+'</span><span class=fieldControl><input aria-label="'+label+'" type=number min="'+min+'" max="'+max+'" step="'+step+'" value="'+Number(t[key].toFixed(2))+'" onchange="setTrackValue('+i+',\''+key+'\',this)">'+extra+'</span></div>'
- const fields=field('vol','🔊 Громкость, %',0,160,1)+field('bpm','BPM дорожки',30,320,.1,'<button title="Разделить BPM пополам" onclick="scaleTrack('+i+',.5)">½</button><button title="Удвоить BPM" onclick="scaleTrack('+i+',2)">×2</button>')+field('a','Начало в песне, с',0,t.duration,.01,action('minus','Сдвинуть на удар назад','nudgeTrack('+i+',-1)')+action('plus','Сдвинуть на удар вперёд','nudgeTrack('+i+',1)'))+field('delay','Пауза перед дорожкой, с',0,60,.01)
+ const fields=field('vol','🔊 Громкость, %',0,160,1)+field('bpm','BPM дорожки',30,320,.1,'<button title="Разделить BPM пополам" onclick="scaleTrack('+i+',.5)">½</button><button title="Удвоить BPM" onclick="scaleTrack('+i+',2)">×2</button>')+field('a','Начало в песне, с',0,t.duration,.01,action('minus','Сдвинуть на удар назад','nudgeTrack('+i+',-1)')+action('plus','Сдвинуть на удар вперёд','nudgeTrack('+i+',1)'))
 
  const sync='<label><input type=checkbox '+(t.sync?'checked':'')+' onchange="edit('+i+',t=>{t.sync=this.checked;t.free=!this.checked})">В темп</label>'
- return '<section class="deskTrack '+(t.muted?'muted':'')+'"><div class=channel>'+title+'<div class="line parts">'+buttons+'</div><div class=channelActions>'+muteAction+soloAction+remove+sync+'</div></div><div class=trackLane><div class=signal><canvas aria-label="Место дорожки в миксе" title="Перейти к этому месту микса" onclick="seekWave(event)"></canvas><span aria-hidden=true class=mixPlayhead></span></div><div class=trackFields>'+fields+'</div><div class=trackQuick><small>Тональность: '+tone(t.key)+'</small></div></div></section>'
+ return '<section class="deskTrack '+(t.muted?'muted':'')+'"><div class=channel>'+title+'<div class="line parts">'+buttons+'</div><div class=channelActions>'+muteAction+soloAction+remove+sync+'</div></div><div class=trackLane><div class=signal><canvas aria-label="Место дорожки в миксе" title="Перейти к этому месту микса" onclick="seekWave(event)"></canvas><span aria-hidden=true class=mixPlayhead></span></div><div class=trackFields>'+fields+'</div><details class=trackEntry '+(t.open?'open':'')+' ontoggle="if(this.isConnected)state.ts['+i+'].open=this.open"><summary>Настройки дорожки'+trackEntrySummary(t)+'</summary>'+trackEntryControl(t,i)+trackKeyLabel(t)+'</details></div></section>'
 }
 function nudgeTrack(i,dir){edit(i,t=>t.a=limit(t.a+dir*60/(t.sync?state.bpm:t.bpm||state.bpm)*speed(t),0,t.duration))}
 function scaleTrack(i,factor){edit(i,t=>{if(t.bpm)t.bpm=limit(t.bpm*factor,30,320)})}
@@ -1053,8 +1078,8 @@ function row(t,i){
  let btn=(s,m)=>'<button aria-pressed="'+(m===14?t.mask===14:m<16?!!(t.mask&m):t.mask===16)+'" class="'+((m===14?t.mask===14:t.mask&m)?'on':'')+'" onclick="edit('+i+',t=>t.mask='+(m>=14?'t.mask==='+m+'?0:'+m:'(t.mask&15)^'+m)+')">'+s+'</button>'
  return '<section class="'+(t.muted?'muted':'')+'">'+head+'<div class="line parts">'+names.map((s,j)=>btn(s,1<<j)).join('')+btn('Музыка',14)+btn('Оригинал',16)+'<label class=right>Громкость <input type=range min=0 max=160 value='+t.vol+' oninput="this.nextSibling.textContent=this.value+\'%\'" onchange="edit('+i+',t=>t.vol=+this.value)"><span>'+t.vol+'%</span></label></div>'+
  '<canvas title="Нажмите, чтобы выбрать начало" onclick="edit('+i+',t=>t.a=snap(t,event.offsetX/this.clientWidth*t.duration))"></canvas>'+
- '<div class=line>От '+fmt(t.a)+' из '+fmt(t.duration)+' <button onclick="edit('+i+',t=>t.a=Math.max(0,t.a-60/state.bpm*speed(t)))">− удар</button><button onclick="edit('+i+',t=>t.a=Math.min(t.duration-.1,t.a+60/state.bpm*speed(t)))">+ удар</button><label class=right><input type=checkbox '+(t.sync?'checked':'')+' onchange="edit('+i+',t=>{t.sync=this.checked;t.free=!this.checked})">В темп</label><small>≈ '+(t.bpm?bpmText(t.bpm):'?')+' BPM · '+(t.sync?motion(speed(t)):'исходная скорость')+' · ≈ '+tone(t.key)+'</small></div>'+
- '<details '+(t.open?'open':'')+' ontoggle="state.ts['+i+'] && (state.ts['+i+'].open=this.open)"><summary>Точно настроить начало, ритм и тональность</summary><div class=bar>'+[['a','Откуда, с',0,t.duration,.01],['delay','Задержка, с',0,60,.01],['bpm','BPM дорожки',30,320,.1]].map(([k,l,min,max,step])=>'<label>'+l+' <input type=number step='+step+' value='+Number(t[k].toFixed(2))+' onchange="edit('+i+',t=>t.'+k+'=limit(+this.value,'+min+','+max+'))"></label>').join('')+'<button onclick="edit('+i+',t=>{t.bpm=Math.max(30,t.bpm/2);t.manualBpm=true})">½ BPM</button><button onclick="edit('+i+',t=>{t.bpm=Math.min(320,t.bpm*2);t.manualBpm=true})">×2 BPM</button></div></details></section>'
+ '<div class=line>От '+fmt(t.a)+' из '+fmt(t.duration)+' <button onclick="edit('+i+',t=>t.a=Math.max(0,t.a-60/state.bpm*speed(t)))">− удар</button><button onclick="edit('+i+',t=>t.a=Math.min(t.duration-.1,t.a+60/state.bpm*speed(t)))">+ удар</button><label class=right><input type=checkbox '+(t.sync?'checked':'')+' onchange="edit('+i+',t=>{t.sync=this.checked;t.free=!this.checked})">В темп</label><small>≈ '+(t.bpm?bpmText(t.bpm):'?')+' BPM · '+(t.sync?motion(speed(t)):'исходная скорость')+'</small></div>'+
+ '<details '+(t.open?'open':'')+' ontoggle="state.ts['+i+'] && (state.ts['+i+'].open=this.open)"><summary>Настройки дорожки'+trackEntrySummary(t)+'</summary><div class=bar>'+[['a','Начало в песне, с',0,t.duration,.01],['bpm','BPM дорожки',30,320,.1]].map(([k,l,min,max,step])=>'<label>'+l+' <input type=number step='+step+' value='+Number(t[k].toFixed(2))+' onchange="edit('+i+',t=>t.'+k+'=limit(+this.value,'+min+','+max+'))"></label>').join('')+'<button onclick="edit('+i+',t=>{t.bpm=Math.max(30,t.bpm/2);t.manualBpm=true})">½ BPM</button><button onclick="edit('+i+',t=>{t.bpm=Math.min(320,t.bpm*2);t.manualBpm=true})">×2 BPM</button></div>'+trackEntryControl(t,i)+trackKeyLabel(t)+'</details></section>'
 }
 function solo(i){if(state.solo===i)delete state.solo;else state.solo=i;invalidate();draw();if(!play.disabled)listen()}
 function draw(){
@@ -1080,11 +1105,7 @@ function draw(){
  if(live.filter(t=>t.mask&1||t.mask===16).length>1)warns.push('Два голоса могут перекрывать друг друга.')
  if(live.filter(t=>t.mask&2||t.mask===16).length>1)warns.push('Слышны две партии ударных. Попробуйте оставить одну.')
  if(live.some(t=>Math.abs(speed(t)-1)>.2))warns.push('Темп сильно меняется. Смена скорости также меняет высоту звука. Проверьте ½ или ×2 BPM.')
- if(live.some(t=>t.delay>=n))warns.push('Задержка длиннее фрагмента.')
- if(live.length>1&&live.some(t=>t.key!=null&&t.confidence<.45))warns.push('Тональность определена неуверенно. Проверьте на слух.')
- let melodic=live.filter(t=>t.mask!==2&&t.key!=null),root=t=>(t.key+(t.key>=12?3:0)+t.pitch+24)%12
- if(melodic.length>1){let [a,b]=melodic,d=(root(b)-root(a)+18)%12-6
- if(d&&Math.abs(d)<=4&&Math.abs(a.pitch+d)<=12)warns.push('Попробуйте сдвинуть первую мелодическую партию на '+d+' полутонов. <button onclick="edit('+ts.indexOf(a)+',t=>t.pitch+='+d+');listen()">Послушать сдвиг</button>')}
+ if(live.some(t=>t.delay>=n))warns.push('Одна из дорожек вступает после конца микса. Уменьшите задержку или увеличьте длительность.')
  warning.innerHTML=warns.join(' ')
  play.disabled=busy||!ok;save.disabled=play.disabled||state.solo!=null||ts.some(t=>t.status!=='ok')
  msg.textContent=ts.length&&ts.every(t=>t.muted)&&state.solo==null?'Все дорожки выключены. Нажмите «Включить» рядом с песней.':state.solo!=null?'Слушаете отдельно песню '+(state.solo+1)+'. Для экспорта всех партий верните микс.':busy?'Собираю звук…':ok?'Длина '+fmt(n)+' · '+(ts.length===1?'Звучит одна песня. Добавьте вторую.':live.length===1?'Звучит одна песня. Включите партии второй дорожки.':desk?'Нажмите на волну, чтобы перейти к этому месту микса.':'Нажмите на волну, чтобы выбрать начало. Светлая область войдёт в микс.'):(live.length?'Сдвиньте начало левее.':ts.length?'Выберите партии после обработки.':'Добавьте песни по порядку или все сразу.')
