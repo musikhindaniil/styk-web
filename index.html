@@ -384,6 +384,11 @@ body .mixControls #tempoBox.tempoRecommendation {
 .trackEntryControl small{flex-basis:100%;color:var(--muted,#b8c0c4)}
 .trackKey{display:block;margin:4px 0}
 @media(max-width:540px){.console .deskTrack .trackFields:not(.studioAdvanced .trackFields){grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mixLength #len,.mixLength #customLength,.mixLength #mixLengthStatus{width:100%;min-width:0}
+.mixLength #customLength:not([hidden]){display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.mixLength #mixSeconds{width:72px}
+.mixLength #mixLengthStatus{font-size:12px;margin:0;color:var(--muted,#aeb7c2)}
+.mixLength #mixLengthStatus:empty{display:none}
 </style>
 <link rel=stylesheet href="./onboarding.css">
 <main>
@@ -465,7 +470,7 @@ body .mixControls #tempoBox.tempoRecommendation {
  <h2 id=autoTitle>Автомэшап</h2>
  <p>Голос первой песни поверх музыки второй.</p>
  <div class=line>
-  <label>Длина <select id=autoBars><option value=2>2 такта</option><option value=8>8 тактов</option><option value=16>16 тактов</option></select></label>
+  <label>Длина <select id=autoBars><option value="30">30 секунд</option><option value="60">1 минута</option><option value="120">2 минуты</option><option value="0">Полные песни</option></select></label>
   <button class=primary id=autoListen hidden onclick="playAutoMix()">Слушать мэшап</button>
   <button class=primary id=autoBuild onclick="buildAutoMix()">Собрать автоматически</button>
   <button id=autoOriginalA hidden onclick="listenOriginal(state.autoIds[0])">Оригинал 1</button>
@@ -489,7 +494,20 @@ body .mixControls #tempoBox.tempoRecommendation {
  <strong id=tempoRecommendation aria-live=polite></strong>
  <button id=tempoApply class=primary type=button onclick="applyRecommendedTempo()">Применить к дорожкам</button>
 </div>
-<div class=bar><label class=focusOnly for=len>Длина микса</label><select id=len aria-label="Длительность микса" onchange="change(()=>state.len=+this.value)"><option value=2>2 такта</option><option value=8>8 тактов</option><option value=16>16 тактов</option><option value=32>32 такта</option><option value=0>До конца короткой песни</option></select></div>
+<div class="bar mixLength">
+ <label for="len">Длина микса</label>
+ <select id="len" onchange="selectMixLength(this.value)">
+  <option value="30">30 секунд</option><option value="60">1 минута</option><option value="120">2 минуты</option>
+  <option value="bars32">32 такта (от 30 с)</option><option value="full">До конца дорожек</option><option value="custom">Задать в секундах</option>
+  <option value="saved" hidden>Длина сохранённого микса</option>
+ </select>
+ <form id="customLength" hidden onsubmit="event.preventDefault();void setMixLength({seconds:this.elements.seconds.valueAsNumber})">
+  <label for="mixSeconds">Секунды</label>
+  <input id="mixSeconds" name="seconds" type="number" min="30" max="600" step="1" value="30" required>
+  <button type="submit">Применить</button>
+ </form>
+ <p id="mixLengthStatus" role="status"></p>
+</div>
 <details id=tempoDetails class=mixExtras ontoggle="if(this.isConnected)draw()"><summary>Дополнительно</summary><div class=line><button onclick="change(()=>state.ts.forEach(t=>t.a=0))"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
   <path d="M3 3v5h5" /></svg>Все с начала</button><button onclick="change(()=>state.ts.forEach(t=>pick(t)))"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2" />
   <path d="M17 3h2a2 2 0 0 1 2 2v2" />
@@ -502,9 +520,9 @@ body .mixControls #tempoBox.tempoRecommendation {
   <polyline points="7 10 12 15 17 10" />
   <line x1="12" x2="12" y1="15" y2="3" /></svg>Сохранить микс</button></footer>
 <details id=help><summary>Как свести первый мэшап и где хранятся файлы</summary>
-<p>BPM — число ударов в минуту. Кнопки темпа меняют скорость и сразу запускают микс. «Исходные скорости» снимает синхронизацию. Начните с 8 тактов. Нажмите на волну там, где начинается нужная фраза. Если слова запаздывают, сдвиньте начало исходного фрагмента вправо или уменьшите задержку. Для тяжёлой музыки проверьте половинный темп. Для фона без ритма отключите привязку.</p>
+<p>BPM — число ударов в минуту. Кнопки темпа меняют скорость и сразу запускают микс. «Исходные скорости» снимает синхронизацию. Начните с 30 секунд. Нажмите на волну там, где начинается нужная фраза. Если слова запаздывают, сдвиньте начало исходного фрагмента вправо или уменьшите задержку. Для тяжёлой музыки проверьте половинный темп. Для фона без ритма отключите привязку.</p>
 <p>«Музыка» включает ударные, бас и остальные инструменты. Гитары, синтезаторы и фон попадают в общую партию «Остальное». Чтобы сохранить исходное звучание, выберите «Оригинал». При разделении иногда остаются следы других партий.</p>
-<p>При смене настроек нажмите «Слушать» снова. Запомните первый вариант, измените второй и переключайтесь между ними. WAV содержит один проход выбранного отрывка. Для целой песни выберите «Все с начала» и длину до конца.</p>
+<p>При смене настроек нажмите «Слушать» снова. Запомните первый вариант, измените второй и переключайтесь между ними. WAV содержит один проход выбранного отрывка. Для целой песни выберите «Полные песни» в автомэшапе. Длину готового микса можно задать в секундах.</p>
 <p>Звуковые файлы обрабатываются браузером. На Google Диск можно загрузить готовый WAV. Сохранённые партии хранятся в текущем браузере.</p></details></main>
 <!-- Lucide 0.468.0
 ISC License
@@ -579,7 +597,7 @@ function guide(){
  $('guide').textContent=pending?'Можно добавить следующую песню, пока идёт обработка.':''
 }
 
-let state=JSON.parse(localStorage.styk||'null')||{ts:[],bpm:120,len:8},historyList=[],stored=null,version=0,url='',busy=false,dirty=false
+let state=JSON.parse(localStorage.styk||'null')||{ts:[],bpm:120,len:0},historyList=[],stored=null,version=0,url='',busy=false,dirty=false
 const prefix='styk.web.mix.'
 const onboarding = typeof createOnboarding === 'function' ? createOnboarding(()=>state.ts,()=>{player.pause();if(typeof stopOriginal==='function')stopOriginal()}) : null
 function remember(project){
@@ -602,7 +620,7 @@ function canLeaveEditor(){
 }
 function homePage(){
  if(!canLeaveEditor())return
- invalidate();state={ts:[],bpm:120,len:8};stored=null;historyList=[];dirty=false;autoFeedback=''
+ invalidate();state={ts:[],bpm:120,len:0};stored=null;historyList=[];dirty=false;autoFeedback=''
  notice.textContent='';$('saveStatus').textContent='';draw();window.scrollTo(0,0)
 }
 function library(){
@@ -647,7 +665,7 @@ let originalUrl='', originalRequest=0, originalTrackId=''
 originalPlayer.onended=()=>stopOriginal()
 if(localStorage.styk){
  if(remember(state))localStorage.removeItem('styk')
- state={ts:[],bpm:120,len:8}
+ state={ts:[],bpm:120,len:0}
 }
 
 const fx=$('lcd'),ctx=fx.getContext('2d'),panel=$('previewBar'),fxMotion=matchMedia('(prefers-reduced-motion: reduce)')
@@ -1011,7 +1029,103 @@ function preset(i){change(()=>{
 })}
 function edit(i,fn){remix(()=>{let t=state.ts[i],old=t.bpm;fn(t);if(t.bpm!==old)t.manualBpm=true})}
 function active(){return state.ts.filter((t,i)=>(state.solo==null?!t.muted:state.solo===i)&&t.status==='ok'&&t.mask&&t.vol)}
-function duration(){const tracks=active();if(!tracks.length)return 0;const n=Math.min(600,...tracks.map(t=>(t.duration-t.a)/speed(t)+t.delay));return Math.min(n,state.len?state.len*240/state.bpm:600)}
+const maxMixSeconds=600
+function requestedMixSeconds(selection=state){
+ if(selection.mixSeconds!=null)return selection.mixSeconds||maxMixSeconds
+ if(selection.len===32)return Math.max(30,32*240/state.bpm)
+ return selection.len?selection.len*240/state.bpm:maxMixSeconds
+}
+function trackEnd(t){
+ return Math.max(0,(t.duration-t.a)/speed(t))+t.delay
+}
+function duration(){
+ return Math.min(requestedMixSeconds(),Math.max(0,...active().map(trackEnd)))
+}
+let lengthJob=null
+function selectMixLength(value){
+ if(value==='custom'){
+  const input=$('mixSeconds')
+  input.value=limit(Math.ceil(duration()),30,maxMixSeconds)
+  $('customLength').hidden=false
+  input.focus()
+  return
+ }
+ const selection=value==='bars32'?{len:32}:{seconds:value==='full'?0:Number(value)}
+ void setMixLength(selection)
+}
+function drawMixLength(){
+ const selection=state.mixSeconds
+ const value=selection===0||(!state.len&&selection==null)?'full':selection!=null?([30,60,120].includes(selection)?String(selection):'custom'):state.len===32?'bars32':'saved'
+ const chooser=$('len')
+ chooser.disabled=uploading||separating||busy
+ if(chooser.value!=='custom'||chooser.disabled)chooser.value=value
+ if(value==='custom'&&document.activeElement!==$('mixSeconds'))$('mixSeconds').value=selection
+ $('customLength').hidden=chooser.value!=='custom'
+ $('mixSeconds').disabled=chooser.disabled
+ $('customLength').querySelector('button').disabled=chooser.disabled
+ const tracks=active()
+ const pending=tracks.find(t=>t.processing)
+ const incomplete=tracks.filter(t=>t.duration+0.05<t.fullDuration)
+ const chosen=requestedMixSeconds()
+ const full=value==='full'
+ const actual=duration()
+ $('mixLengthStatus').textContent=lengthJob
+  ?(pending?.processing||'Подготавливаю дорожки для новой длины…')
+  :(!tracks.length?'':(!full&&actual+0.05<chosen)||(full&&incomplete.length)
+   ?'Доступно '+fmt(actual)+'. '+(incomplete.some(t=>!t.sourceAvailable)?'Чтобы расширить сохранённый фрагмент, добавьте исходный файл заново.':incomplete.length?'Чтобы подготовить больше аудио, выберите длину ещё раз.':'Исходные дорожки заканчиваются раньше.')
+   :'Длительность микса · '+fmt(actual))
+}
+async function setMixLength(selection){
+ if(uploading||separating||busy)return
+ if(selection.seconds&&(!Number.isFinite(selection.seconds)||selection.seconds<30||selection.seconds>maxMixSeconds))return
+ const tracks=state.ts.filter(t=>t.status==='ok'&&t.sourceAvailable&&t.mask&&t.duration+0.05<t.fullDuration)
+ const goal={mixSeconds:selection.seconds,len:selection.len}
+ const target=requestedMixSeconds(goal)
+ const updates=[]
+ const initialVersion=version
+ const complete=selection.seconds===0
+ separating=true
+ lengthJob=true
+ notice.textContent=''
+ draw()
+ try{
+  const engine=await browserAudio
+  for(const track of tracks){
+   if(version!==initialVersion||!state.ts.includes(track))return
+   const position=(track.sourceStart||0)+track.a
+   const padding=1
+   const start=complete?0:Math.max(0,position-padding)
+   const end=complete?track.fullDuration:Math.min(track.fullDuration,position+Math.max(0,target-track.delay)*speed(track)+padding)
+   if(!complete&&end<=(track.sourceStart||0)+track.duration+0.05)continue
+   if(end<=start)continue
+   track.processing='Подготавливаю дорожку…'
+   draw()
+   updates.push({track,position,result:await splitFragment(engine,track,{start,end})})
+   delete track.processing
+  }
+  if(version!==initialVersion)return
+  change(()=>{
+   for(const {track,position,result} of updates){
+    if(state.autoIds)state.autoIds=state.autoIds.map(id=>id===track.id?result.id:id)
+    const {id,sourceStart,wave,duration,voice,start,beats,downbeatPhase,status,draft}=result
+    Object.assign(track,{id,sourceStart,wave,duration,voice,start,beats,downbeatPhase,status,draft,a:Math.max(0,position-sourceStart)})
+   }
+   state.mixSeconds=selection.seconds
+   state.len=selection.len??0
+   delete state.autoHint
+  })
+  $('len').value=selection.seconds!=null&&[30,60,120].includes(selection.seconds)?String(selection.seconds):selection.seconds===0?'full':selection.len===32?'bars32':'custom'
+  if($('len').value==='custom')$('mixSeconds').value=selection.seconds
+ }catch(error){
+  notice.textContent=error.message
+  $('len').value=''
+ }finally{
+  for(const track of tracks)delete track.processing
+  separating=false
+  lengthJob=null
+  draw()
+ }
+}
 function trackKeyLabel(track){
  const key=track.key
  if(!Number.isInteger(key)||key<0||key>23||(track.confidence??1)<.45)return ''
@@ -1219,7 +1333,7 @@ function draw(){
  drawAuto()
  drop.hidden=!!ts.length;recipes.style.display=ts.length>=2&&ts.every(t=>t.status==='ok')?'flex':'none'
  back.disabled=!historyList.length;ab.disabled=!stored&&!ok;ab.innerHTML=stored?icon('git-compare')+'Сравнить с сохранённым':icon('bookmark')+'Запомнить вариант'
- slider.value=tempo.value=state.bpm;len.value=state.len;rows.innerHTML=ts.map(row).join('')
+ slider.value=tempo.value=state.bpm;drawMixLength();rows.innerHTML=ts.map(row).join('')
  const desk=document.body.classList.contains('console')
  $('saveMixButton').disabled=!ts.length||ts.some(t=>t.status!=='ok')
  $('timelineRuler').innerHTML='<span>Дорожки</span><div class=ticks>'+Array.from({length:7},(_,i)=>'<span>'+fmt(n*i/6)+'</span>').join('')+'</div>'
@@ -1256,19 +1370,19 @@ function drawAuto(){
  for(const id of ['autoListen','autoOriginalA','autoOriginalB'])$(id).hidden=!result
  $('autoMessage').textContent=separating&&autoFeedback?autoFeedback:result?(state.autoHint||'Мэшап готов к прослушиванию.'):autoFeedback
 }
-function proposeFragment(info,target,bars){
+function proposeFragment(info,target,seconds){
  const steadyBeat=steady(info)
  const tempoRatio=steadyBeat?rate(info,target):1
  const sync=steadyBeat&&Math.abs(tempoRatio-1)<=.22
- const required=bars*240/target*(sync?tempoRatio:1)
+ if(seconds===0)return {start:0,end:info.duration,at:0,sync,uncertain:!sync}
+ const required=seconds*(sync?tempoRatio:1)
  const latest=Math.max(0,info.duration-required)
  const canUseDownbeat=steadyBeat&&info.downbeatConfidence>=.1
  const candidates=steadyBeat?info.beats.filter((time,i)=>time<=latest&&(canUseDownbeat?i%4===info.downbeatPhase:true)):[]
  const preferred=Math.min(latest,info.start)
  const beat=candidates.reduce((best,time)=>best==null||Math.abs(time-preferred)<Math.abs(best-preferred)?time:best,null)
  const at=beat??preferred
- // Leave some audio around the cut while fitting a short preview into one 7.8-second model window.
- const padding=bars===2?limit((7.79-required)/2,0,1):1
+ const padding=1
  const start=Math.max(0,at-padding)
  return {start,end:Math.min(info.duration,at+required+padding),at,sync,uncertain:!sync||!canUseDownbeat||beat==null}
 }
@@ -1293,8 +1407,8 @@ async function buildAutoMix(playWhenReady=true){
   const originals=tracks.map(t=>engine.originalInfo(t.sourceId))
   if(originals.some(info=>!info))throw new Error('Добавьте исходные песни снова.')
   const bpm=limit((steady(originals[1])?originals[1].bpm:steady(originals[0])?originals[0].bpm:120),40,250)
-  const bars=+$('autoBars').value
-  const ranges=originals.map(info=>proposeFragment(info,bpm,bars))
+  const seconds=+$('autoBars').value
+  const ranges=originals.map(info=>proposeFragment(info,bpm,seconds))
   const results=[]
   for(let i=0;i<tracks.length;i++){
    if(!tracks.every(t=>state.ts.includes(t)))return
@@ -1311,11 +1425,12 @@ async function buildAutoMix(playWhenReady=true){
    })
    state.ts.filter(t=>!tracks.includes(t)).forEach(t=>t.mask=0)
    state.bpm=bpm
-   state.len=bars
+   state.len=0
+   state.mixSeconds=seconds
    state.autoIds=tracks.map(t=>t.id)
-   const short=duration()+.15<bars*240/bpm
+   const short=seconds>0&&duration()+.15<seconds
    state.autoHint=(uncertain?'Начало подобрано приблизительно. Первую долю можно поправить в настройках дорожки.':'Фрагменты совмещены по предполагаемым сильным долям.')+
-    (short?' Микс короче выбранной длины: одна из песен заканчивается раньше.':'')
+    (short?' В исходных записях меньше звука, чем нужно для выбранной длины.':'')
 
   })
   prepared=true
@@ -1400,7 +1515,7 @@ async function processUploads(){
   uploading=false
   const inputs=autoTracks()
   if(inputs.length===2&&state.ts.every(t=>t.status==='source'||t.status==='error')){
-   $('autoBars').value='2'
+   $('autoBars').value='30'
    void buildAutoMix(false)
   }
   draw()
