@@ -394,6 +394,7 @@ body .mixControls #tempoBox.tempoRecommendation {
   <circle cx="12" cy="12" r="3" /></svg>Тема студии</button></header>
 <dialog id=driveDialog aria-labelledby=driveTitle>
 <link rel=stylesheet href="./focus.css">
+<link rel=stylesheet href="./studio-mobile.css">
  <form id=driveForm>
   <div class=line><h2 id=driveTitle>Сохранить микс</h2><button type=button class=right onclick="if(!savingToDrive)driveDialog.close()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" />
   <path d="m6 6 12 12" /></svg>Закрыть</button></div>
@@ -417,13 +418,13 @@ body .mixControls #tempoBox.tempoRecommendation {
 </label>
 <label class=themeOption>
  <input type=radio name=look value=glass onchange="setLook(this.value)">
+ <span class=themeThumb data-theme=glass aria-hidden=true><span class=thumbHeader></span><span class=thumbBody><span class=thumbLead></span><span class=thumbButton></span><span class=thumbRows></span></span></span>
+ <span><strong>Стекло</strong><small>Тепловизор на главной, спокойный тёмный редактор</small></span>
+</label>
 <label class=themeOption>
  <input type=radio name=look value=focus onchange="setLook(this.value)">
  <span class=themeThumb data-theme=focus aria-hidden=true><span class=thumbHeader></span><span class=thumbBody><span class=thumbLead></span><span class=thumbButton></span><span class=thumbRows></span></span></span>
  <span><strong>Фокус</strong><small>Тёмный графит, мягкий контраст и плавные переходы</small></span>
-</label>
- <span class=themeThumb data-theme=glass aria-hidden=true><span class=thumbHeader></span><span class=thumbBody><span class=thumbLead></span><span class=thumbButton></span><span class=thumbRows></span></span></span>
- <span><strong>Стекло</strong><small>Тепловизор на главной, спокойный тёмный редактор</small></span>
 </label>
 <label class=themeOption>
  <input type=radio name=look value=modern onchange="setLook(this.value)">
