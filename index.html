@@ -350,6 +350,18 @@ body.console #drop h2::before,body.console #drop h2::after{content:attr(data-tit
 }
 .lesson .lessonFocus:focus-visible{outline:3px solid #a9ff55}
 #driveMessage:empty,#saveStatus:empty,#driveConnectRow[hidden]{display:none}
+#autoMix{margin:12px 0 18px;padding:14px 16px;border:1px solid var(--edge,#50565a);background:var(--surface,#24282b)}
+#autoMix h2{margin:0 0 5px}
+#autoMix p{margin:0 0 10px}
+#autoMix .line{gap:8px}
+#autoMessage:empty{display:none}
+.studioAdvanced{margin:8px 0}
+.studioAdvanced summary{padding:5px 0}
+.studioAdvanced .trackFields{padding-inline:0}
+.trackMain{padding:8px}
+.console .trackMain .trackField{max-width:180px;display:grid;gap:4px;font-size:12px}
+.console .trackMain input{width:100%}
+body:not(.lesson) #tempoBox{margin-top:12px}
 
 body .mixControls #tempoBox.tempoRecommendation {
  margin:0 0 10px;
@@ -437,6 +449,19 @@ body .mixControls #tempoBox.tempoRecommendation {
  <p id=coachWaitStatus role=status></p>
  <div class=coachWaitActions><button type=button id=coachTry>Попробовать на примере</button><button type=button id=coachDismissWait>Пропустить</button></div>
 </aside>
+
+<section id=autoMix hidden aria-labelledby=autoTitle>
+ <h2 id=autoTitle>Автомэшап</h2>
+ <p>Голос первой песни поверх музыки второй.</p>
+ <div class=line>
+  <label>Длина <select id=autoBars><option value=2>2 такта</option><option value=8>8 тактов</option><option value=16>16 тактов</option></select></label>
+  <button class=primary id=autoListen hidden onclick="playAutoMix()">Слушать мэшап</button>
+  <button class=primary id=autoBuild onclick="buildAutoMix()">Собрать автоматически</button>
+  <button id=autoOriginalA hidden onclick="listenOriginal(state.autoIds[0])">Оригинал 1</button>
+  <button id=autoOriginalB hidden onclick="listenOriginal(state.autoIds[1])">Оригинал 2</button>
+ </div>
+ <p id=autoMessage role=status></p>
+</section>
 <div id=recipes class=bar><b>Начать с</b><button onclick="preset(0)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
   <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
   <line x1="12" x2="12" y1="19" y2="22" /></svg>Голос + музыка</button><button onclick="preset(1)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11.9 12.1 4.514-4.514" />
@@ -449,12 +474,12 @@ body .mixControls #tempoBox.tempoRecommendation {
   <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" />
   <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" /></svg>Поменять роли</button></div>
 <div class=workbench><div class=tracks><div id=timelineRuler class=timelineRuler></div><div id=rows></div><div id=warning></div></div><aside class=mixControls><h2>Микс</h2><div class=bpmbar><label for=tempo>BPM микса</label><button aria-label="Уменьшить темп" onclick="manualTempo(state.bpm-1)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></button><input id=tempo aria-label="BPM микса" type=number step=0.1 min=40 max=250 onchange="manualTempo(this.valueAsNumber)"><button aria-label="Увеличить темп" onclick="manualTempo(state.bpm+1)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
-  <path d="M12 5v14" /></svg></button><input type=range id=slider min=40 max=250 step=0.1 aria-label="Ползунок темпа" oninput="tempo.value=this.value" onchange="manualTempo(+this.value)"><small>Скорость меняет и высоту звука</small></div><div id=tempoBox class=tempoRecommendation hidden>
+  <path d="M12 5v14" /></svg></button><input type=range id=slider min=40 max=250 step=0.1 aria-label="Ползунок темпа" oninput="tempo.value=this.value" onchange="manualTempo(+this.value)"><small>Темп меняется с сохранением высоты звука</small></div><div id=tempoBox class=tempoRecommendation hidden>
  <strong id=tempoRecommendation aria-live=polite></strong>
  <button id=tempoApply class=primary type=button onclick="applyRecommendedTempo()">Применить к дорожкам</button>
 </div>
-<div class=bar><select id=len aria-label="Длительность микса" onchange="change(()=>state.len=+this.value)"><option value=8>8 тактов</option><option value=16>16 тактов</option><option value=32>32 такта</option><option value=0>До конца короткой песни</option></select></div>
-<details id=tempoDetails class=mixExtras><summary>Дополнительно</summary><div class=line><button onclick="change(()=>state.ts.forEach(t=>t.a=0))"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+<div class=bar><select id=len aria-label="Длительность микса" onchange="change(()=>state.len=+this.value)"><option value=2>2 такта</option><option value=8>8 тактов</option><option value=16>16 тактов</option><option value=32>32 такта</option><option value=0>До конца короткой песни</option></select></div>
+<details id=tempoDetails class=mixExtras ontoggle="if(this.isConnected)draw()"><summary>Дополнительно</summary><div class=line><button onclick="change(()=>state.ts.forEach(t=>t.a=0))"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
   <path d="M3 3v5h5" /></svg>Все с начала</button><button onclick="change(()=>state.ts.forEach(t=>pick(t)))"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2" />
   <path d="M17 3h2a2 2 0 0 1 2 2v2" />
   <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
@@ -462,7 +487,7 @@ body .mixControls #tempoBox.tempoRecommendation {
   <path d="M7 12h10" /></svg>Подобрать начало</button><button type=button onclick="resetTempoSync()">Исходные скорости</button></div></details>
 </aside></div>
 <div id=msg class=screen aria-live=polite></div><p id=saveStatus role=status></p>
-<footer><button class=primary id=play onclick="listen()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3" /></svg>Слушать</button><button onclick="player.pause();player.currentTime=0"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /></svg>Стоп</button><input type=range id=seek min=0 max=1000 value=0 aria-label="Позиция"><span id=clock class=thin>0:00</span><label><input type=checkbox checked onchange="player.loop=this.checked">Повтор</label><button id=save onclick="saveMix()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+<footer><button class=primary id=play onclick="listen()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3" /></svg>Слушать</button><button onclick="stopOriginal();player.pause();player.currentTime=0"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /></svg>Стоп</button><input type=range id=seek min=0 max=1000 value=0 aria-label="Позиция"><span id=clock class=thin>0:00</span><label><input type=checkbox checked onchange="player.loop=this.checked">Повтор</label><button id=save onclick="saveMix()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
   <polyline points="7 10 12 15 17 10" />
   <line x1="12" x2="12" y1="15" y2="3" /></svg>Сохранить микс</button></footer>
 <details id=help><summary>Как свести первый мэшап и где хранятся файлы</summary>
@@ -561,12 +586,12 @@ function remember(project){
  }
 }
 function canLeaveEditor(){
- if(uploading){notice.textContent='Дождитесь обработки песен.';return false}
+ if(uploading||separating){notice.textContent='Дождитесь обработки песен.';return false}
  return !dirty||!state.ts.some(t=>t.status==='ok')||confirm('Выйти из редактора? Несохранённые изменения пропадут.')
 }
 function homePage(){
  if(!canLeaveEditor())return
- invalidate();state={ts:[],bpm:120,len:8};stored=null;historyList=[];dirty=false
+ invalidate();state={ts:[],bpm:120,len:8};stored=null;historyList=[];dirty=false;autoFeedback=''
  notice.textContent='';$('saveStatus').textContent='';draw();window.scrollTo(0,0)
 }
 function library(){
@@ -583,7 +608,7 @@ function library(){
   item.querySelector('strong').textContent=title
   item.querySelector('small').textContent=new Date(record.updated).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'})+' · '+mix.bpm+' BPM'
   item.querySelector('.openMix').onclick=()=>{
-   $('mixes').close();invalidate();notice.textContent='';state=mix;stored=null;historyList=[];dirty=false
+   $('mixes').close();invalidate();notice.textContent='';state=mix;state.ts.forEach(t=>{t.sourceAvailable=false});stored=null;historyList=[];dirty=false;autoFeedback=''
    for(let t of state.ts)if(t.status!=='ok'&&t.status!=='error')poll(t)
    draw()
   }
@@ -605,7 +630,10 @@ function library(){
  if(!$('mixes').open)$('mixes').showModal()
  syncFx()
 }
-let uploading=false, uploadQueue=[]
+let uploading=false, uploadQueue=[], separating=false, autoFeedback=''
+const originalPlayer=new Audio()
+let originalUrl='', originalRequest=0, originalTrackId=''
+originalPlayer.onended=()=>stopOriginal()
 if(localStorage.styk){
  if(remember(state))localStorage.removeItem('styk')
  state={ts:[],bpm:120,len:8}
@@ -836,7 +864,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape')endFx(false)
 })
 
-function invalidate(){version++;player.pause();player.removeAttribute('src');if(url)URL.revokeObjectURL(url);url='';seek.value=0;rows.style.setProperty('--playhead','0%');clock.textContent='0:00'}
+function invalidate(){version++;stopOriginal();player.pause();player.removeAttribute('src');if(url)URL.revokeObjectURL(url);url='';seek.value=0;rows.style.setProperty('--playhead','0%');clock.textContent='0:00'}
 function change(fn){
  $('saveStatus').textContent=''
  dirty=true
@@ -844,7 +872,7 @@ function change(fn){
 function undo(){if(historyList.length){const latest=new Map(state.ts.map(t=>[t.id,t]))
  state=historyList.pop()
  state.ts=state.ts.map(t=>{
-  if(!t.id||t.status==='ok'||t.status==='error')return t
+  if(!t.id||['ok','error','source'].includes(t.status))return t
   return latest.get(t.id)||{...t,status:'error',error:'Добавьте файл повторно.'}
  })
  dirty=true;invalidate();draw()}}
@@ -854,6 +882,7 @@ function bpmText(v){return Number(v.toFixed(1)).toLocaleString('ru-RU',{maximumF
 function steady(t){
  if(!t.bpm)return false
  if(t.manualBpm)return true
+ if(t.beatConfidence!=null&&t.beatConfidence<.36)return false
  let b=t.beats||[]
  if(b.length<9)return false
  let good=0
@@ -1057,18 +1086,28 @@ function setTrackValue(i,key,input){
  edit(i,t=>t[key]=limit(input.valueAsNumber,+input.min,+input.max))
 }
 function trackProgress(t){
- const status=t.status
+ const status=t.processing||t.status
  if(typeof status!=='string')return ''
  const percent=status.match(/(?:Загружаю модель|Разделяю партии) · (\d+)%/)
  if(percent)return '<progress max=100 value="'+percent[1]+'" aria-label="Прогресс обработки">'+percent[1]+'%</progress>'
  if(/^(Открываю|Готовлю|Подготавливаю|Загружаю)/.test(status))return '<progress aria-label="Идёт обработка"></progress>'
  return ''
 }
+function trackActions(t,i){
+ const disabled=separating?' disabled':''
+ if(t.status==='source')return '<div class=line><button onclick="listenOriginal(state.ts['+i+'].id)">Слушать оригинал</button><button'+disabled+' onclick="splitFull('+i+')">Разделить целиком</button></div>'
+ if(t.fullDuration>t.duration+.05&&t.sourceAvailable)return '<button'+disabled+' onclick="splitFull('+i+')">Разделить целиком</button>'
+ return ''
+}
+function trackStatus(t,i){
+ const message=t.processing||(t.status==='source'?'Песня добавлена.':t.error||t.status)
+ return '<div class=trackStatus><p role="'+(t.status==='error'?'alert':'status')+'">'+esc(message)+'</p>'+trackProgress(t)+trackActions(t,i)+'</div>'
+}
 function deskRow(t,i){
  const action=(name,label,handler,pressed='')=>'<button title="'+label+'" aria-label="'+label+'" '+pressed+' onclick="'+handler+'">'+icon(name)+'</button>'
  const remove=action('trash-2','Убрать','change(()=>state.ts.splice('+i+',1))')
  const title='<div class=channelTop><span class=num>'+String(i+1).padStart(2,'0')+'</span><h2>'+esc(t.name)+'</h2></div>'
- if(t.status!=='ok')return '<section class="deskTrack '+(t.status==='error'?'trackError':'')+'"><div class=channel>'+title+'<div class=channelActions>'+remove+'</div></div><div class=trackStatus><p role="'+(t.status==='error'?'alert':'status')+'">'+esc(t.error||t.status)+'</p>'+trackProgress(t)+'</div></section>'
+ if(t.status!=='ok')return '<section class="deskTrack '+(t.status==='error'?'trackError':'')+'"><div class=channel>'+title+'<div class=channelActions>'+remove+'</div></div>'+trackStatus(t,i)+'</section>'
  const muteAction=action(t.muted?'volume-2':'volume-x',t.muted?'Включить':'Выключить','mute('+i+')','aria-pressed="'+!!t.muted+'"')
  const soloAction=action('headphones',state.solo===i?'Вернуть все дорожки':'Слушать только эту песню','solo('+i+')','aria-pressed="'+(state.solo===i)+'"').replace('<button ','<button data-coach=solo ')
  const buttons=[...names,'Музыка','Оригинал'].map((label,j)=>{
@@ -1078,10 +1117,22 @@ function deskRow(t,i){
   return '<button aria-pressed="'+pressed+'" onclick="edit('+i+',t=>t.mask='+result+')">'+label+'</button>'
  }).join('')
  const field=(key,label,min,max,step,extra='')=>'<div class=trackField data-coach-field="'+key+'"><span>'+label+'</span><span class=fieldControl><input aria-label="'+label+'" type=number min="'+min+'" max="'+max+'" step="'+step+'" value="'+Number(t[key].toFixed(2))+'" onchange="setTrackValue('+i+',\''+key+'\',this)">'+extra+'</span></div>'
- const fields=field('vol','🔊 Громкость, %',0,160,1)+field('bpm','BPM дорожки',30,320,.1,'<button title="Разделить BPM пополам" onclick="scaleTrack('+i+',.5)">½</button><button title="Удвоить BPM" onclick="scaleTrack('+i+',2)">×2</button>')+field('a','Начало в песне, с',0,t.duration,.01,action('minus','Сдвинуть на удар назад','nudgeTrack('+i+',-1)')+action('plus','Сдвинуть на удар вперёд','nudgeTrack('+i+',1)'))
+ const volume=field('vol','Громкость, %',0,160,1)
+ const fields=field('bpm','BPM дорожки',30,320,.1,'<button title="Разделить BPM пополам" onclick="scaleTrack('+i+',.5)">½</button><button title="Удвоить BPM" onclick="scaleTrack('+i+',2)">×2</button>')+field('a','Начало во фрагменте, с',0,Math.max(0,t.duration-1),.01,action('minus','Сдвинуть на удар назад','nudgeTrack('+i+',-1)')+action('plus','Сдвинуть на удар вперёд','nudgeTrack('+i+',1)'))
 
  const sync='<label><input type=checkbox '+(t.sync?'checked':'')+' onchange="edit('+i+',t=>{t.sync=this.checked;t.free=!this.checked})">В темп</label>'
- return '<section class="deskTrack '+(t.muted?'muted':'')+'"><div class=channel>'+title+'<div class="line parts">'+buttons+'</div><div class=channelActions>'+muteAction+soloAction+remove+sync+'</div></div><div class=trackLane><div class=signal><canvas aria-label="Место дорожки в миксе" title="Перейти к этому месту микса" onclick="seekWave(event)"></canvas><span aria-hidden=true class=mixPlayhead></span></div><div class=trackFields>'+fields+'</div><details class=trackEntry '+(t.open?'open':'')+' ontoggle="if(this.isConnected)state.ts['+i+'].open=this.open"><summary>Настройки дорожки'+trackEntrySummary(t)+'</summary>'+trackEntryControl(t,i)+trackKeyLabel(t)+'</details></div></section>'
+ const detail='<details class=studioAdvanced '+(t.open?'open':'')+' ontoggle="if(this.isConnected)state.ts['+i+'].open=this.open"><summary>Настройки дорожки'+trackEntrySummary(t)+'</summary><div class=trackFields>'+fields+eqFields(t,i)+'</div>'+trackEntryControl(t,i)+trackKeyLabel(t)+'<small>Фрагмент: '+fmt(t.sourceStart||0)+'–'+fmt((t.sourceStart||0)+t.duration)+'</small> '+trackActions(t,i)+'</details>'
+ return '<section class="deskTrack '+(t.muted?'muted':'')+'"><div class=channel>'+title+'<div class="line parts">'+buttons+'</div><div class=channelActions>'+muteAction+soloAction+remove+sync+'</div></div><div class=trackLane><div class=signal><canvas aria-label="Место дорожки в миксе" title="Перейти к этому месту микса" onclick="seekWave(event)"></canvas><span aria-hidden=true class=mixPlayhead></span></div><div class=trackMain>'+volume+detail+(t.processing?'<p role=status>'+esc(t.processing)+'</p>'+trackProgress(t):'')+'</div></div></section>'
+
+}
+function eqFields(t,i){
+ return [['low','Низкие'],['mid','Средние'],['high','Высокие']].map(([key,label])=>
+  '<label>'+label+', дБ <input type=number min=-12 max=12 step=1 value="'+(t.eq?.[key]??0)+'" onchange="setEQ('+i+',\''+key+'\',this)"></label>'
+ ).join('')
+}
+function setEQ(i,band,input){
+ if(!Number.isFinite(input.valueAsNumber)){input.value=state.ts[i].eq?.[band]??0;return}
+ edit(i,t=>{t.eq={...t.eq,[band]:limit(input.valueAsNumber,-12,12)}})
 }
 function nudgeTrack(i,dir){edit(i,t=>t.a=limit(t.a+dir*60/(t.sync?state.bpm:t.bpm||state.bpm)*speed(t),0,t.duration))}
 function scaleTrack(i,factor){edit(i,t=>{if(t.bpm)t.bpm=limit(t.bpm*factor,30,320)})}
@@ -1095,6 +1146,13 @@ function drawDeskWave(t,i,n){
  const w=canvas.width=1200,h=canvas.height=96,g=canvas.getContext('2d')
  for(let j=1;j<6;j++){g.fillStyle='#39443a';g.fillRect(w*j/6,0,1,h)}
  if(!n)return
+ if($('tempoDetails').open&&steady(t)){
+  const beatLength=60/t.bpm/speed(t)
+  for(let beat=0;beat*beatLength+t.delay<n;beat++){
+   g.fillStyle=beat%4===0?'#9cca68':'#50644c'
+   g.fillRect(w*(t.delay+beat*beatLength)/n,0,1,h)
+  }
+ }
  const max=Math.max(...t.wave,.001),sampleWidth=w*t.duration/(t.wave.length*n*speed(t))
  g.fillStyle=t.mask?['#a9ff55','#93dfff','#ff84bd'][i]:'#667268'
  t.wave.forEach((v,j)=>{
@@ -1109,18 +1167,19 @@ function drawDeskWave(t,i,n){
 function row(t,i){
  if(document.body.classList.contains('console'))return deskRow(t,i)
  let head='<div class=line><span class=num>'+String(i+1).padStart(2,0)+'</span><h2>'+esc(t.name)+'</h2><button class="right mute" aria-pressed="'+!!t.muted+'" onclick="mute('+i+')">'+(t.muted?'Включить':'Выключить')+'</button><button onclick="solo('+i+')">'+(state.solo===i?'Вернуть все дорожки':'Слушать только эту песню')+'</button><button onclick="change(()=>state.ts.splice('+i+',1))">Убрать</button></div>'
- if(t.status!=='ok')return '<section class="'+(t.status==='error'?'trackError':'')+'">'+head+'<p role="'+(t.status==='error'?'alert':'status')+'">'+esc(t.error||t.status)+'</p>'+trackProgress(t)+'</section>'
+ if(t.status!=='ok')return '<section class="'+(t.status==='error'?'trackError':'')+'"><div class=line><h2>'+esc(t.name)+'</h2><button onclick="change(()=>state.ts.splice('+i+',1))">Убрать</button></div>'+trackStatus(t,i)+'</section>'
  let btn=(s,m)=>'<button aria-pressed="'+(m===14?t.mask===14:m<16?!!(t.mask&m):t.mask===16)+'" class="'+((m===14?t.mask===14:t.mask&m)?'on':'')+'" onclick="edit('+i+',t=>t.mask='+(m>=14?'t.mask==='+m+'?0:'+m:'(t.mask&15)^'+m)+')">'+s+'</button>'
  return '<section class="'+(t.muted?'muted':'')+'">'+head+'<div class="line parts">'+names.map((s,j)=>btn(s,1<<j)).join('')+btn('Музыка',14)+btn('Оригинал',16)+'<label class=right>Громкость <input type=range min=0 max=160 value='+t.vol+' oninput="this.nextSibling.textContent=this.value+\'%\'" onchange="edit('+i+',t=>t.vol=+this.value)"><span>'+t.vol+'%</span></label></div>'+
  '<canvas title="Нажмите, чтобы выбрать начало" onclick="edit('+i+',t=>t.a=snap(t,event.offsetX/this.clientWidth*t.duration))"></canvas>'+
  '<div class=line>От '+fmt(t.a)+' из '+fmt(t.duration)+' <button onclick="edit('+i+',t=>t.a=Math.max(0,t.a-60/state.bpm*speed(t)))">− удар</button><button onclick="edit('+i+',t=>t.a=Math.min(t.duration-.1,t.a+60/state.bpm*speed(t)))">+ удар</button><label class=right><input type=checkbox '+(t.sync?'checked':'')+' onchange="edit('+i+',t=>{t.sync=this.checked;t.free=!this.checked})">В темп</label><small>≈ '+(t.bpm?bpmText(t.bpm):'?')+' BPM · '+(t.sync?motion(speed(t)):'исходная скорость')+'</small></div>'+
- '<details '+(t.open?'open':'')+' ontoggle="state.ts['+i+'] && (state.ts['+i+'].open=this.open)"><summary>Настройки дорожки'+trackEntrySummary(t)+'</summary><div class=bar>'+[['a','Начало в песне, с',0,t.duration,.01],['bpm','BPM дорожки',30,320,.1]].map(([k,l,min,max,step])=>'<label>'+l+' <input type=number step='+step+' value='+Number(t[k].toFixed(2))+' onchange="edit('+i+',t=>t.'+k+'=limit(+this.value,'+min+','+max+'))"></label>').join('')+'<button onclick="edit('+i+',t=>{t.bpm=Math.max(30,t.bpm/2);t.manualBpm=true})">½ BPM</button><button onclick="edit('+i+',t=>{t.bpm=Math.min(320,t.bpm*2);t.manualBpm=true})">×2 BPM</button></div>'+trackEntryControl(t,i)+trackKeyLabel(t)+'</details></section>'
+ '<details '+(t.open?'open':'')+' ontoggle="state.ts['+i+'] && (state.ts['+i+'].open=this.open)"><summary>Настройки дорожки'+trackEntrySummary(t)+'</summary><div class=bar>'+[['a','Начало в песне, с',0,t.duration,.01],['bpm','BPM дорожки',30,320,.1]].map(([k,l,min,max,step])=>'<label>'+l+' <input type=number step='+step+' value='+Number(t[k].toFixed(2))+' onchange="edit('+i+',t=>t.'+k+'=limit(+this.value,'+min+','+max+'))"></label>').join('')+'<button onclick="edit('+i+',t=>{t.bpm=Math.max(30,t.bpm/2);t.manualBpm=true})">½ BPM</button><button onclick="edit('+i+',t=>{t.bpm=Math.min(320,t.bpm*2);t.manualBpm=true})">×2 BPM</button>'+eqFields(t,i)+trackActions(t,i)+'</div>'+trackEntryControl(t,i)+trackKeyLabel(t)+'</details></section>'
 }
 function solo(i){if(state.solo===i)delete state.solo;else state.solo=i;invalidate();draw();if(!play.disabled)listen()}
 function draw(){
  document.body.classList.toggle('home',!state.ts.length);document.body.classList.toggle('awaitingTracks',!state.ts.some(t=>t.status==='ok'));syncFx()
  $('restoreTracks').hidden=Boolean(state.ts.length)||!historyList.length
  let ts=state.ts,live=active(),n=duration(),ok=live.length&&n>=1
+ drawAuto()
  drop.hidden=!!ts.length;recipes.style.display=ts.length>=2&&ts.every(t=>t.status==='ok')?'flex':'none'
  back.disabled=!historyList.length;ab.disabled=!stored&&!ok;ab.innerHTML=stored?icon('git-compare')+'Сравнить с сохранённым':icon('bookmark')+'Запомнить вариант'
  slider.value=tempo.value=state.bpm;len.value=state.len;rows.innerHTML=ts.map(row).join('')
@@ -1139,12 +1198,137 @@ function draw(){
  guide();tempoUI();let warns=[]
  if(live.filter(t=>t.mask&1||t.mask===16).length>1)warns.push('Два голоса могут перекрывать друг друга.')
  if(live.filter(t=>t.mask&2||t.mask===16).length>1)warns.push('Слышны две партии ударных. Попробуйте оставить одну.')
- if(live.some(t=>Math.abs(speed(t)-1)>.2))warns.push('Темп сильно меняется. Смена скорости также меняет высоту звука. Проверьте ½ или ×2 BPM.')
+ if(live.some(t=>Math.abs(speed(t)-1)>.2))warns.push('Темп сильно меняется. При сильном изменении могут быть слышны артефакты. Проверьте ½ или ×2 BPM.')
  if(live.some(t=>t.delay>=n))warns.push('Одна из дорожек вступает после конца микса. Уменьшите задержку или увеличьте длительность.')
  warning.innerHTML=warns.join(' ')
- play.disabled=busy||!ok;save.disabled=play.disabled||state.solo!=null||ts.some(t=>t.status!=='ok')
+ play.disabled=busy||!ok;save.disabled=play.disabled||state.solo!=null||separating||ts.some(t=>!['ok','source'].includes(t.status))
  msg.textContent=ts.length&&ts.every(t=>t.muted)&&state.solo==null?'Все дорожки выключены. Нажмите «Включить» рядом с песней.':state.solo!=null?'Слушаете отдельно песню '+(state.solo+1)+'. Для экспорта всех партий верните микс.':busy?'Собираю звук…':ok?'Длина '+fmt(n)+' · '+(ts.length===1?'Звучит одна песня. Добавьте вторую.':live.length===1?'Звучит одна песня. Включите партии второй дорожки.':desk?'Нажмите на волну, чтобы перейти к этому месту микса.':'Нажмите на волну, чтобы выбрать начало. Светлая область войдёт в микс.'):(live.length?'Сдвиньте начало левее.':ts.length?'Выберите партии после обработки.':'Добавьте песни по порядку или все сразу.')
  onboarding?.refresh()
+}
+function autoTracks(){
+ return state.ts.filter(t=>t.sourceAvailable&&['ok','source'].includes(t.status)).slice(0,2)
+}
+function drawAuto(){
+ const inputs=autoTracks()
+ const result=state.autoIds?.length===2&&state.autoIds.every(id=>state.ts.some(t=>t.id===id&&t.status==='ok'))
+ $('autoMix').hidden=(inputs.length<2&&!result)
+ $('autoBuild').disabled=inputs.length<2||uploading||separating||busy
+ $('autoBuild').textContent=result?'Собрать заново':'Собрать автоматически'
+ $('autoBuild').classList.toggle('primary',!result)
+ $('autoBars').disabled=separating
+ for(const id of ['autoListen','autoOriginalA','autoOriginalB'])$(id).hidden=!result
+ $('autoMessage').textContent=separating&&autoFeedback?autoFeedback:result?(state.autoHint||'Мэшап готов к прослушиванию.'):autoFeedback
+}
+function proposeFragment(info,target,bars){
+ const steadyBeat=steady(info)
+ const tempoRatio=steadyBeat?rate(info,target):1
+ const sync=steadyBeat&&Math.abs(tempoRatio-1)<=.22
+ const required=bars*240/target*(sync?tempoRatio:1)
+ const latest=Math.max(0,info.duration-required)
+ const canUseDownbeat=steadyBeat&&info.downbeatConfidence>=.1
+ const candidates=steadyBeat?info.beats.filter((time,i)=>time<=latest&&(canUseDownbeat?i%4===info.downbeatPhase:true)):[]
+ const preferred=Math.min(latest,info.start)
+ const beat=candidates.reduce((best,time)=>best==null||Math.abs(time-preferred)<Math.abs(best-preferred)?time:best,null)
+ const at=beat??preferred
+ // Leave some audio around the cut while fitting a short preview into one 7.8-second model window.
+ const padding=bars===2?limit((7.79-required)/2,0,1):1
+ const start=Math.max(0,at-padding)
+ return {start,end:Math.min(info.duration,at+required+padding),at,sync,uncertain:!sync||!canUseDownbeat||beat==null}
+}
+async function splitFragment(engine,track,range){
+ const id=crypto.randomUUID().replaceAll('-','')
+ const result=await engine.separateTrack(track.sourceId,id,range,message=>{
+  track.processing=message
+  if(state.ts.includes(track))draw()
+ })
+ return {...result,id}
+}
+async function buildAutoMix(playWhenReady=true){
+ const tracks=autoTracks()
+ if(tracks.length!==2||separating||busy||uploading)return
+ separating=true
+ autoFeedback='Готовлю фрагменты · 1 из 2'
+ notice.textContent=''
+ draw()
+ let prepared=false
+ try{
+  const engine=await browserAudio
+  const originals=tracks.map(t=>engine.originalInfo(t.sourceId))
+  if(originals.some(info=>!info))throw new Error('Добавьте исходные песни снова.')
+  const bpm=limit((steady(originals[1])?originals[1].bpm:steady(originals[0])?originals[0].bpm:120),40,250)
+  const bars=+$('autoBars').value
+  const ranges=originals.map(info=>proposeFragment(info,bpm,bars))
+  const results=[]
+  for(let i=0;i<tracks.length;i++){
+   if(!tracks.every(t=>state.ts.includes(t)))return
+   autoFeedback='Готовлю фрагменты · '+(i+1)+' из 2'
+   results.push(await splitFragment(engine,tracks[i],ranges[i]))
+   delete tracks[i].processing
+  }
+  if(!tracks.every(t=>state.ts.includes(t)))return
+  const uncertain=ranges.some(range=>range.uncertain)
+  change(()=>{
+   tracks.forEach((track,i)=>{
+    const range=ranges[i]
+    Object.assign(track,results[i],{a:Math.max(0,range.at-results[i].sourceStart),sync:range.sync,free:!range.sync,mask:i===0?1:14,muted:false,vol:100,delay:0})
+   })
+   state.ts.filter(t=>!tracks.includes(t)).forEach(t=>t.mask=0)
+   state.bpm=bpm
+   state.len=bars
+   state.autoIds=tracks.map(t=>t.id)
+   const short=duration()+.15<bars*240/bpm
+   state.autoHint=(uncertain?'Начало подобрано приблизительно. Первую долю можно поправить в настройках дорожки.':'Фрагменты совмещены по предполагаемым сильным долям.')+
+    (short?' Микс короче выбранной длины: одна из песен заканчивается раньше.':'')
+
+  })
+  prepared=true
+ }catch(error){
+  notice.textContent=error.message
+ }finally{
+  for(const t of tracks)delete t.processing
+  separating=false
+  autoFeedback=''
+  draw()
+ }
+ if(prepared&&playWhenReady)playAutoMix()
+}
+function playAutoMix(){
+ if(!active().length||busy)return
+ stopOriginal()
+ if(player.paused)render(false)
+ else {player.currentTime=0;player.play().catch(()=>{})}
+}
+async function splitFull(i){
+ const t=state.ts[i]
+ if(!t?.sourceAvailable||separating||busy)return
+ separating=true
+ notice.textContent=''
+ const previous=t.status==='ok'
+ try{
+  const engine=await browserAudio
+  const info=engine.originalInfo(t.sourceId)
+  if(!info)throw new Error('Добавьте исходный файл снова.')
+  const sourcePosition=(t.sourceStart||0)+t.a
+  t.processing='Подготавливаю дорожку…'
+  draw()
+  const result=await splitFragment(engine,t,{start:0,end:info.duration})
+  if(!state.ts.includes(t))return
+  delete t.processing
+  change(()=>{
+   if(state.autoIds)state.autoIds=state.autoIds.map(id=>id===t.id?result.id:id)
+   Object.assign(t,result)
+   if(previous)t.a=limit(sourcePosition,0,Math.max(0,t.duration-1))
+   else {
+    if(state.ts.filter(track=>track.status==='ok').length===1&&t.bpm)state.bpm=limit(t.bpm,40,250)
+    pick(t)
+   }
+  })
+ }catch(error){notice.textContent=error.message}
+ finally{
+  delete t.processing
+  separating=false
+  draw()
+ }
 }
 function upload(list){
  notice.textContent=''
@@ -1152,10 +1336,10 @@ function upload(list){
  let accepted=false
  for(const f of list){
   if(state.ts.length>=3){notice.textContent='В миксе помещаются три песни. Уберите одну, чтобы добавить другую.';break}
-  const t={name:f.name,size:f.size,status:'В очереди на обработку',mask:[1,14,0][state.ts.length],vol:100,delay:0,pitch:0,a:0}
+  const t={name:f.name,size:f.size,status:'В очереди на открытие',mask:[1,14,0][state.ts.length],vol:100,delay:0,pitch:0,a:0}
   delete state.solo;state.ts.push(t);dirty=true;invalidate()
   if(!f.size||f.size>15*1024**2){t.status='error';t.error=!f.size?'Файл пустой. Выберите другую запись.':'Файл больше 15 МБ. Выберите файл меньшего размера.'}
-  else {t.id=crypto.randomUUID().replaceAll('-','');uploadQueue.push({f,t});accepted=true}
+  else {t.id=crypto.randomUUID().replaceAll('-','');t.sourceId=t.id;uploadQueue.push({f,t});accepted=true}
  }
  draw();if(firstFiles&&accepted)onboarding?.offerOnFirstImport();processUploads()
 }
@@ -1169,14 +1353,21 @@ async function processUploads(){
    t.status='Открываю файл…';draw()
    try{
     const audio=await browserAudio
-    const info=await audio.importTrack(f,t.id,message=>{t.status=message;if(state.ts.includes(t))draw()})
+    const info=await audio.inspectTrack(f,t.sourceId)
     if(!state.ts.includes(t))continue
-    Object.assign(t,info)
-    t.sync=steady(t);pick(t);t.sync=false;if(active().length===1&&t.bpm)state.bpm=limit(t.bpm,40,250);invalidate()
+    Object.assign(t,info,{status:'source',sourceAvailable:true,a:info.start})
    }catch(e){if(state.ts.includes(t)){t.status='error';t.error=e.message||'Не удалось обработать файл. Попробуйте другую запись.'}}
    draw()
   }
- }finally{uploading=false}
+ }finally{
+  uploading=false
+  const inputs=autoTracks()
+  if(inputs.length===2&&state.ts.every(t=>t.status==='source'||t.status==='error')){
+   $('autoBars').value='2'
+   void buildAutoMix(false)
+  }
+  draw()
+ }
 }
 function poll(t){
  if(t.status!=='ok'){t.status='error';t.error='Добавьте файл повторно.';draw()}
@@ -1207,9 +1398,34 @@ async function render(download,pos=0){
   $('saveStatus').textContent='WAV скачан'
   return true
  }
- else player.play().catch(()=>notice.textContent='Нажмите «Слушать» ещё раз.')
+ else {stopOriginal();player.play().catch(()=>notice.textContent='Нажмите «Слушать» ещё раз.')}
 }
 function listen(){if(player.paused)render(false);else player.pause()}
+function stopOriginal(){
+ originalRequest++
+ originalPlayer.pause()
+ originalPlayer.removeAttribute('src')
+ if(originalUrl)URL.revokeObjectURL(originalUrl)
+ originalUrl=''
+ originalTrackId=''
+}
+async function listenOriginal(id){
+ const track=state.ts.find(t=>t.id===id)
+ if(!track)return
+ if(originalTrackId===id){stopOriginal();return}
+ player.pause()
+ stopOriginal()
+ originalTrackId=id
+ const request=originalRequest
+ try{
+  const engine=await browserAudio
+  const output=await engine.renderOriginal(track,active().length?duration():12)
+  if(request!==originalRequest)return
+  originalUrl=URL.createObjectURL(output)
+  originalPlayer.src=originalUrl
+  await originalPlayer.play()
+ }catch(error){if(request===originalRequest){stopOriginal();notice.textContent=error.message}}
+}
 player.onplay=()=>{play.innerHTML=icon('pause')+'Пауза'};player.onpause=()=>play.innerHTML=icon('play')+'Слушать'
 player.ontimeupdate=()=>{seek.value=1000*player.currentTime/(player.duration||1);clock.textContent=fmt(player.currentTime);rows.style.setProperty('--playhead',seek.value/10+'%')}
 seek.oninput=()=>{if(url)player.currentTime=player.duration*seek.value/1000}

@@ -1,5 +1,6 @@
 const rate = 44100;
 const audio = new Map();
+const originals = new Map();
 const gainByPart = { vocals: .12, drums: .09, bass: .08, other: .1, mix: .15 };
 let worker;
 
@@ -40,9 +41,16 @@ function estimateTempo(samples) {
     for (let j = i; j < count; j += lag) sum += pulses[j];
     if (sum > peak) { peak = sum; offset = i; }
   }
-  const beats = [];
-  for (let i = offset; i < count; i += lag) beats.push(i / 100);
-  return { bpm: Math.round(60000 / lag) / 10, beats };
+  const beats = [], accents = [0, 0, 0, 0];
+  for (let i = offset; i < count; i += lag) {
+    const onset = Math.max(pulses[i - 1] || 0, pulses[i], pulses[i + 1] || 0);
+    accents[beats.length % 4] += onset;
+    beats.push(i / 100);
+  }
+  const ranked = accents.map((value, phase) => ({value, phase})).sort((a, b) => b.value - a.value);
+  const downbeatPhase = ranked[0].phase;
+  const downbeatConfidence = (ranked[0].value - ranked[1].value) / (ranked[0].value || 1);
+  return { bpm: Math.round(60000 / lag) / 10, beats, beatConfidence: best, downbeatPhase, downbeatConfidence };
 }
 
 function peaks(samples) {
@@ -84,22 +92,61 @@ function separate(samples, onProgress) {
   });
 }
 
-export async function importTrack(file, id, update) {
+export async function inspectTrack(file, id) {
   const decoded = await decode(await file.arrayBuffer()).catch(() => { throw new Error('Браузер не смог открыть аудио. Попробуйте WAV или MP3.'); });
   if (decoded.duration < 1) throw new Error('Запись короче одной секунды. Выберите более длинный файл.');
   if (decoded.duration > 480) throw new Error('Длина записи должна быть не больше 8 минут.');
   const mix = channelPair(decoded);
   const wave = peaks(mix[0]);
   if (Math.max(...wave) < .0001) throw new Error('В файле нет слышимого звука.');
-  const timing = estimateTempo(mix[0]);
-  update('Готовлю модель. При первом запуске скачивается около 166 МБ.');
+  const info = { ...estimateTempo(mix[0]), wave, duration: decoded.duration, start: loudStart(mix[0]), key: null, confidence: 0 };
+  originals.set(id, { mix, info, fragments: new Map() });
+  return info;
+}
+
+export function originalInfo(id) {
+  return originals.get(id)?.info;
+}
+
+export async function separateTrack(sourceId, id, range, update) {
+  const source = originals.get(sourceId);
+  if (!source) throw new Error('Добавьте исходный файл снова.');
+  const from = Math.max(0, Math.round(range.start * rate));
+  const to = Math.min(source.mix[0].length, Math.ceil(range.end * rate));
+  const rangeKey = `${from}:${to}`;
+  const cached = source.fragments.get(rangeKey);
+  if (cached) {
+    audio.set(id, audio.get(cached.id));
+    return cached.info;
+  }
+  const mix = source.mix.map(channel => from === 0 && to === channel.length ? channel : channel.slice(from, to));
+  const duration = mix[0].length / rate;
+  update('Запускаю разделение…');
   const stems = await separate(mix, progress => {
     if (progress.stage === 'download') update('Загружаю модель · ' + (progress.total ? Math.round(100 * progress.loaded / progress.total) + '%' : (progress.loaded / 1024**2).toFixed(0) + ' МБ'));
     else if (progress.stage === 'prepare') update('Подготавливаю модель…');
     else if (progress.stage === 'separate') update('Разделяю партии · ' + progress.percent + '%');
   });
+  const sourceStart = from / rate;
+  const {beats, downbeatPhase = 0} = source.info;
+  const firstBeat = beats.findIndex(beat => beat >= sourceStart);
+  const localBeats = firstBeat < 0 ? [] : beats.slice(firstBeat).filter(beat => beat < sourceStart + duration).map(beat => beat - sourceStart);
   audio.set(id, { ...stems, mix });
-  return { ...timing, wave, duration: decoded.duration, start: loudStart(mix[0]), voice: loudStart(stems.vocals[0]), key: null, confidence: 0, status: 'ok' };
+  const info = { ...source.info, beats: localBeats, downbeatPhase: firstBeat < 0 ? 0 : (downbeatPhase - firstBeat % 4 + 4) % 4,
+    wave: peaks(mix[0]), duration, start: loudStart(mix[0]), voice: loudStart(stems.vocals[0]),
+    sourceStart, fullDuration: source.info.duration, status: 'ok' };
+  source.fragments.set(rangeKey, { id, info });
+  return info;
+}
+
+export async function renderOriginal(track, seconds) {
+  const original = originals.get(track.sourceId);
+  const pair = original?.mix ?? (await samplesFor(track.id)).mix;
+  const start = track.a + (original ? track.sourceStart || 0 : 0);
+  const from = Math.round(start * rate);
+  const length = Math.max(0, Math.min(Math.ceil(seconds * rate), pair[0].length - from));
+  if (!length) throw new Error('Сдвиньте начало дорожки левее.');
+  return wav({length, getChannelData: channel => pair[channel].subarray(from, from + length)});
 }
 
 async function samplesFor(id) {
@@ -172,31 +219,59 @@ function wav(buffer) {
   return new Blob([wavData], { type: 'audio/wav' });
 }
 
+function changeTempo(worker, pair, speed, length) {
+  return new Promise((resolve, reject) => {
+    worker.onmessage = event => resolve(event.data);
+    worker.onerror = () => reject(new Error('Не удалось изменить темп дорожки.'));
+    worker.postMessage({pair, speed, length}, pair.map(channel => channel.buffer));
+  });
+}
+
+function applyEQ(ctx, source, eq = {}) {
+  for (const [key, type, frequency] of [['low', 'lowshelf', 250], ['mid', 'peaking', 1000], ['high', 'highshelf', 4000]]) {
+    if (!eq[key]) continue;
+    const filter = ctx.createBiquadFilter();
+    filter.type = type;
+    filter.frequency.value = frequency;
+    filter.gain.value = eq[key];
+    source.connect(filter);
+    source = filter;
+  }
+  source.connect(ctx.destination);
+}
+
 export async function renderMix({ length, tracks }) {
   const ctx = new OfflineAudioContext(2, Math.round(rate * Math.max(1, length)), rate);
-  for (const track of tracks) {
-    const parts = await samplesFor(track.id);
-    for (const part of track.parts) {
-      const pair = parts[part];
+  let worker;
+  try {
+    for (const track of tracks) {
+      const parts = await samplesFor(track.id);
       const from = Math.round(track.a * rate);
       const playbackRate = track.speed;
-      const count = Math.min(pair[0].length - from, Math.ceil((length - track.delay) * rate * playbackRate));
+      const count = Math.min(parts.mix[0].length - from, Math.ceil((length - track.delay) * rate * playbackRate));
       if (count < 1) continue;
-      const buffer = ctx.createBuffer(2, count, rate);
-      let energy = 0;
-      for (let ch = 0; ch < 2; ch++) {
-        const data = pair[ch].subarray(from, from + count);
-        buffer.copyToChannel(data, ch);
-        for (let j = 0; j < data.length; j += 8) energy += data[j] ** 2;
+      let pair = [new Float32Array(count), new Float32Array(count)];
+      for (const part of track.parts) {
+        const samples = parts[part].map(channel => channel.subarray(from, from + count));
+        let energy = 0;
+        for (const channel of samples) for (let i = 0; i < count; i += 8) energy += channel[i] ** 2;
+        const level = Math.min(3, gainByPart[part] / Math.max(.001, Math.sqrt(energy / (count / 4))));
+        for (let ch = 0; ch < 2; ch++) for (let i = 0; i < count; i++) pair[ch][i] += samples[ch][i] * level;
       }
+      if (Math.abs(playbackRate - 1) > .001) {
+        worker ||= new Worker(new URL('./stretch.js', import.meta.url), {type: 'module'});
+        pair = await changeTempo(worker, pair, playbackRate, Math.max(1, Math.round(count / playbackRate)));
+      }
+      const buffer = ctx.createBuffer(2, pair[0].length, rate);
+      pair.forEach((samples, channel) => buffer.copyToChannel(samples, channel));
       const source = ctx.createBufferSource();
       source.buffer = buffer;
-      source.playbackRate.value = playbackRate;
       const gain = ctx.createGain();
-      gain.gain.value = Math.min(3, gainByPart[part] / Math.max(.001, Math.sqrt(energy / (count / 4)))) * track.vol / 100;
-      source.connect(gain).connect(ctx.destination);
+      gain.gain.value = track.vol / 100;
+      source.connect(gain);
+      applyEQ(ctx, gain, track.eq);
       source.start(track.delay);
     }
-  }
+  } finally { worker?.terminate(); }
   return wav(await ctx.startRendering());
 }

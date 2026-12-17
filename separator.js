@@ -5,15 +5,26 @@ const runtime = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/';
 const model = 'https://huggingface.co/StemSplitio/htdemucs-onnx/resolve/d54ed9eb60e258ea82131c6ee14578628816456a/htdemucs_fp16weights.onnx';
 let engine;
 
-async function loadEngine(onProgress) {
-  const ort = await import(runtime + 'ort.wasm.min.mjs');
-  ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
-  ort.env.wasm.wasmPaths = runtime;
+async function modelResponse() {
+  const cache = await self.caches?.open('styk-separation-model').catch(() => undefined);
+  const cached = await cache?.match(model).catch(() => undefined);
+  if (cached) return { response: cached, cached: true };
   const response = await fetch(model);
   if (!response.ok) throw new Error('Model HTTP ' + response.status);
+  if (cache) void cache.put(model, response.clone()).catch(() => {});
+  return { response, cached: false };
+}
+
+async function loadEngine(onProgress) {
+  const [{ response, cached }, ort] = await Promise.all([
+    modelResponse(),
+    import(runtime + 'ort.wasm.min.mjs'),
+  ]);
+  ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
+  ort.env.wasm.wasmPaths = runtime;
   let bytes;
   const total = Number(response.headers.get('content-length')) || 0;
-  if (response.body) {
+  if (response.body && !cached) {
     const reader = response.body.getReader(), chunks = [];
     let loaded = 0, lastReported = -1;
     while (true) {
@@ -36,6 +47,7 @@ async function loadEngine(onProgress) {
 async function separate(channels, onProgress) {
   engine ||= loadEngine(onProgress).catch(error => { engine = undefined; throw error; });
   const { ort, session } = await engine;
+  onProgress({stage: 'separate', percent: 0});
   const length = channels[0].length;
   const result = Object.fromEntries(sources.map(key => [key, [new Float32Array(length), new Float32Array(length)]]));
   const weights = new Float32Array(length);
