@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>СТЫК · Прототип обучения</title>
+<style>
+:root{color-scheme:dark;--bg:#121317;--panel:#1b1c22;--line:#3a3c48;--muted:#afafbf;--focus:#cbc5ff;--text:#eeeef6;font:15px/1.45 system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:var(--bg)}
+button,select,input{font:inherit}
+button,select,input[type=number]{color:inherit;background:#282a34;border:1px solid var(--line);border-radius:8px;padding:7px 11px}
+button{cursor:pointer}button:hover{background:#343645}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+button:disabled{opacity:.4;cursor:default}
+body>header{max-width:1320px;margin:auto;padding:21px 26px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.brand{font-weight:750;letter-spacing:.09em}
+.studioBack{max-width:1268px;margin:5px auto;padding:20px;border-block:1px solid #242630;color:#8b8d9d;font-size:14px}
+dialog{padding:0;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:15px;width:min(1120px,calc(100% - 32px));max-height:calc(100dvh - 32px);box-shadow:0 25px 80px #0007}
+dialog::backdrop{background:#08090dc4}
+.modalHead,.footer{min-height:60px;padding:12px 21px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}
+.modalHead h1{font-size:16px;margin:0}.modalHead small,.footer small{color:var(--muted)}
+.modalBody{display:grid;grid-template-columns:225px minmax(0,1fr)}
+nav{border-right:1px solid var(--line);padding:14px 12px}
+nav ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+nav button{display:flex;width:100%;text-align:left;align-items:center;gap:9px;font-size:13px;background:none;border-color:transparent;padding:6px 8px;color:var(--muted)}
+nav button[aria-current=step]{background:#322e49;border-color:#5a5375;color:#f1efff}
+nav b{font-size:11px;min-width:24px;font-variant-numeric:tabular-nums;color:var(--focus)}
+.lesson{padding:20px 22px 15px;min-width:0}
+.eyebrow{color:var(--focus);margin:0 0 5px;font:600 12px ui-monospace,monospace}
+h2{margin:0;font-size:clamp(24px,3.4vw,33px);line-height:1.15;letter-spacing:-.025em}
+.instruction{margin:7px 0 14px;max-width:66ch;color:var(--muted);min-height:43px}
+.demo{border:1px solid var(--line);border-radius:11px;background:#14151a;overflow:hidden}
+.demoHead{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:7px 10px;font-size:12px;color:var(--muted)}
+.mockWork{display:grid;grid-template-columns:minmax(0,1fr) 156px}
+.mockTracks{min-width:0}.mockAside{border-left:1px solid var(--line);display:grid;align-content:center;gap:10px;padding:9px}.mockAside label{display:grid;gap:4px;font-size:11px;color:var(--muted)}.mockAside select{width:100%;padding-inline:5px}
+.track{padding:8px 10px;border-bottom:1px solid var(--line)}
+.track:last-child{border-bottom:none}
+.track h3{font-size:12px;margin:0;color:#d3d3e2;font-weight:620}
+.trackHead,.trackActions,.transport{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.trackHead{justify-content:space-between;margin-bottom:5px}
+.track button,.transport button,.demoHead button,.mockAside select{font-size:11px;padding:4px 7px}.track button{min-height:26px}
+button[aria-pressed=true]{background:#3b3655;border-color:#695e8d;color:#efeaff}
+.track label{display:flex;gap:4px;align-items:center;font-size:11px;color:var(--muted)}
+.track label input[type=number]{padding:3px 4px;width:60px;font-size:12px}
+.track .dim{opacity:.46}
+.wave{position:relative;width:100%;height:34px;border:1px solid #333645;border-radius:5px;background:#1d2029;display:block!important;margin:4px 0;padding:0!important;overflow:hidden}
+.wave canvas{display:block;width:100%;height:100%;pointer-events:none}
+.locator{position:absolute;top:0;bottom:0;left:var(--at,0%);width:2px;background:#eeedff;pointer-events:none}
+.empty{padding:50px 8px;text-align:center;color:var(--muted);font-size:13px;min-height:170px}
+.transport{border-top:1px solid var(--line);justify-content:space-between;padding:8px 10px}
+.transport .group{display:flex;align-items:center;gap:6px}.transport output{font:12px ui-monospace,monospace;color:var(--muted)}
+[data-focus=true]{outline:2px solid #b7a8ff;outline-offset:2px;box-shadow:0 0 0 5px #aa92ff25}
+.result{margin:10px 0 0;font-size:13px;color:var(--muted);min-height:21px}.result.done{color:#bde5bd}
+.footer{border-top:1px solid var(--line);border-bottom:0;flex-wrap:wrap}.buttons{display:flex;gap:7px}.primary{background:var(--focus);border-color:transparent;color:#1a1630;font-weight:650}.primary:hover{background:#ded8ff}
+@media(max-width:740px){.modalBody{grid-template-columns:1fr}nav{border:0;border-bottom:1px solid var(--line);padding:7px 10px}nav ol{grid-template-columns:repeat(13,minmax(0,1fr));gap:1px}nav button{justify-content:center;padding:5px 1px}nav b{min-width:0}nav span{display:none}.lesson{padding:14px 12px 10px}.instruction{min-height:0}.modalHead,.footer{padding:8px 12px;min-height:48px}}
+@media(max-width:460px){dialog{width:calc(100% - 12px);max-height:calc(100dvh - 12px)}.mockWork{display:block}.mockAside{grid-template-columns:1fr 1fr;border-left:0;border-top:1px solid var(--line)}.trackActions label input[type=number]{width:53px}.track{padding:6px 8px}.footer small{display:none}.footer .buttons{margin-left:auto}.modalHead small{display:none}}
+
+.uploadScene{display:grid;grid-template-columns:minmax(130px,.8fr) minmax(0,1.5fr);min-height:212px;align-items:center;gap:16px;padding:14px 20px}
+.fileStack{display:flex;justify-content:center;align-items:center;gap:10px;position:relative;user-select:none;padding-block:15px}
+.fileStack::after{content:"→";position:absolute;right:-11px;color:#a9a1c2;font-size:18px}
+@media(max-width:460px){.fileStack::after{content:"↓";right:auto;bottom:-5px}}
+.fileTile{display:grid;place-items:center;gap:4px;min-width:63px;padding:10px 6px 6px;border:1px solid #62647a;border-radius:8px;background:#262736;font-size:10px;color:#dedbef}
+.fileTile b{font-size:25px;line-height:1.1;color:#d4c9ff}
+.fileTile:first-child{transform:rotate(-8deg) translateY(3px)}
+.fileTile:last-child{transform:rotate(8deg) translateY(-3px)}
+.dropZone{display:grid;justify-items:center;gap:10px;text-align:center;padding:19px 8px;border:1px dashed #71698e;border-radius:10px;color:var(--muted);font-size:12px}
+.dropZone strong{color:var(--text);font-size:14px}
+
+.demo[data-scene="play"] .mockWork{display:block}
+.demo[data-scene="play"] .track{padding:12px}
+.demo[data-scene="play"] .wave{height:40px}
+.demo[data-scene="play"] .track:last-child{border-bottom:none}
+.demo[data-scene="play"] .transport{justify-content:center;min-height:58px}
+.demo[data-scene="play"] [data-action="play"]{min-width:105px;font-size:14px;padding:6px 12px}
+.autoLesson{border-top:1px solid var(--line);padding-top:8px;display:grid;gap:6px;font-size:11px}
+.autoLesson button,.mockAside button{font-size:11px;padding:5px 7px}
+.mockAside input[type=number]{width:100%;padding:3px 6px;font-size:12px}
+.exportChoices{padding:8px 10px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.exportChoices button{font-size:12px}
+.trackbar{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+@media(max-width:460px){.uploadScene{grid-template-columns:1fr;gap:4px;padding:9px 15px}.fileStack{padding:10px 0}.dropZone{padding:13px 8px}.mockAside .autoLesson{grid-column:1/-1}}
+
+.demo{position:relative;cursor:default}
+.demo [data-focus=true]{outline-offset:1px}
+.demo .demoCursor{position:absolute;top:0;left:0;z-index:2;width:23px;height:28px;filter:drop-shadow(0 2px 4px #000a);pointer-events:none}
+.demo .dropGlow{background:#30283e;border-color:#d3c2ff;box-shadow:0 0 23px #bf9dff45,inset 0 0 20px #b19aff26;transition:background .23s,border-color .23s,box-shadow .23s}
+.demo .arrived{animation:arrive .35s ease-out both}
+@keyframes arrive{from{opacity:.42}to{opacity:1}}
+.embedded>header,.embedded .studioBack{display:none}
+.embedded dialog{position:static;width:100%;max-width:none;max-height:none;margin:0;border:0;border-radius:0;box-shadow:none}
+@media(prefers-reduced-motion:reduce){.demo .arrived{animation:none}.demo .dropGlow{transition:none}}
+</style>
+</head>
+<body>
+<header><div><span class="brand">СТЫК</span> <span style="color:var(--muted)">/ эскиз обучения</span></div><button id="open">Открыть обучение</button></header>
+<div class="studioBack">Дорожки &nbsp; · &nbsp; Микс &nbsp; · &nbsp; Сохранить</div>
+<dialog id="tutorial" aria-labelledby="heading">
+ <div class="modalHead"><div><h1>Первый мэшап</h1><small>Учебная студия на условных дорожках</small></div><button id="close" aria-label="Закрыть обучение">Закрыть</button></div>
+ <div class="modalBody">
+  <nav aria-label="Шаги обучения"><ol id="steps"></ol></nav>
+  <section class="lesson">
+   <p class="eyebrow" id="step"></p>
+   <h2 id="heading"></h2>
+   <p class="instruction" id="instruction"></p>
+   <div class="demo" id="demo" inert aria-hidden="true"></div>
+   <p class="result" id="result" role="status"></p>
+  </section>
+ </div>
+ <div class="footer"><small>Сцены показываются автоматически</small><div class="buttons"><button id="prev">Назад</button><button id="next" class="primary">Далее</button></div></div>
+</dialog>
+<script>
+const steps=[
+ ['Загрузка','Добавьте две песни','Две песни можно перетащить в область загрузки. После обработки они появятся в редакторе отдельными дорожками.', 'add','Две дорожки готовы к работе.'],
+ ['Прослушивание','Запустите микс','Кнопка «Слушать» запускает микс. Белая линия на волнах показывает, где сейчас идёт воспроизведение.', 'play','Линия движется от начала микса.'],
+ ['Вокал','Оставьте голос первой песни','На дорожке A курсор выключает «Ударные». Когда подсвечен только «Вокал», в миксе остаётся голос этой песни.', 'a-drums','У первой песни остался только вокал.'],
+ ['Музыка','Добавьте музыку второй песни','Кнопка «Музыка» оставляет ударные, бас и остальные инструменты второй песни. Теперь голос A звучит поверх музыки B.', 'b-music','В миксе звучит вокал A и музыка B.'],
+ ['Соло','Послушайте одну дорожку','В режиме «Соло» слышна только выбранная дорожка. Повторное нажатие возвращает остальные.', 'solo','Соло временно приглушает остальные дорожки.'],
+ ['Громкость','Уравновесьте голос и музыку','Если музыка перекрывает голос, можно убавить её громкость. В примере уровень песни B меняется со 100% до 70%.', 'volume','Громкость второй дорожки уменьшилась.'],
+ ['Темп','Измените общий BPM','Общий BPM задаёт скорость для дорожек с включённой синхронизацией. Здесь темп микса меняется со 108 до 120 BPM.', 'bpm','Общий темп установлен на 120 BPM.'],
+ ['Синхронизация','Привяжите песню к темпу','Переключатель «В темп» привязывает песню B к общему BPM. Её темп меняется с 96 до 120 BPM.', 'sync','Песня B теперь следует темпу микса.'],
+ ['Волна','Перейдите к нужному месту','Щелчок по волне переносит линию воспроизведения в выбранное место.', 'seek','Позиция воспроизведения изменилась.'],
+ ['Вход дорожки','Сдвиньте вступление музыки','Задержка сдвигает вход дорожки. Курсор меняет её на 2 секунды, и волна песни B отодвигается вправо.', 'delay','Вторая дорожка вступит через две секунды.'],
+ ['Длина','Выберите длину микса','Длину можно задать в секундах через панель «Микс». Здесь первые 45 секунд остаются яркими, а всё после них затемняется.', 'length','В экспорт попадут первые 45 секунд.'],
+ ['Автомэшап','Соберите мэшап автоматически','Автомэшап подбирает фрагменты и общий темп. Кнопка «Собрать» оставляет голос первой песни и музыку второй.', 'auto','Автомэшап готов. В студии разделение фрагментов занимает время.'],
+ ['Экспорт','Откройте сохранение','Кнопка «Сохранить микс» открывает варианты экспорта. Готовый WAV можно скачать на устройство или сохранить на Google Диск.', 'export','В реальной студии здесь скачивается WAV.']
+];
+const get=id=>document.getElementById(id);
+const modal=get('tutorial');
+const stage=get('demo');
+const embedded=new URLSearchParams(location.search).get('embed')==='1' && window.parent!==window;
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let index=0, model, pending=[], settled=false;
+const base=()=>({tracks:false,playing:false,a:3,b:16,solo:false,vol:100,bpm:108,sync:false,at:0,delay:0,len:60,custom:false,autoLength:30,autoDone:false,exported:false});
+const startingPoints=[
+ {},{tracks:true},{tracks:true},{tracks:true,a:1},{tracks:true,a:1,b:14},
+ {tracks:true,a:1,b:14},{tracks:true,a:1,b:14,vol:70},{tracks:true,a:1,b:14,vol:70,bpm:120},
+ {tracks:true,a:1,b:14,vol:70,bpm:120,sync:true},{tracks:true,a:1,b:14,bpm:120,sync:true},
+ {tracks:true,a:1,b:14,bpm:120,sync:true},{tracks:true,a:16,b:16},
+ {tracks:true,a:1,b:14,bpm:120,sync:true,len:30}
+];
+const results=[
+ {tracks:true},{playing:true,at:14},{a:1},{b:14},{solo:true},{vol:70},{bpm:120},
+ {sync:true},{at:18},{delay:2},{len:45,custom:true},{a:1,b:14,bpm:120,sync:true,len:30,autoDone:true},{exported:true}
+];
+function stop(){for(const timer of pending)clearTimeout(timer);pending=[]}
+function later(action,delay){pending.push(setTimeout(action,delay))}
+function go(to){
+ stop();settled=false;index=Math.max(0,Math.min(to,steps.length-1));model={...base(),...startingPoints[index]};
+ render();
+ if(embedded)window.scrollTo(0,0);else modal.scrollTop=0;
+ get('heading').setAttribute('tabindex','-1');
+ get('heading').focus({preventScroll:true});
+ get('result').textContent='Смотрите, что меняется в микшере.';
+ get('result').className='result';
+ demonstrate()
+}
+function endScene(){
+ settled=true;Object.assign(model,results[index]);render();
+ const result=get('result');result.textContent=steps[index][4];result.className='result done';
+}
+function cursorAt(x,y){
+ const pointer=document.createElement('span');
+ pointer.className='demoCursor';
+ pointer.innerHTML='<svg viewBox="0 0 23 28" aria-hidden="true"><path d="M2 1.5v20l5.8-4.8 4.1 8.3 3.3-1.7-4-8.1 7.8-.6L2 1.5Z" fill="#f5efff" stroke="#221a34" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+ pointer.style.transform='translate('+x+'px,'+y+'px)';
+ stage.append(pointer);return pointer;
+}
+function relativeCenter(node){
+ const bounds=node.getBoundingClientRect(), parent=stage.getBoundingClientRect();
+ return [bounds.left-parent.left+bounds.width/2,bounds.top-parent.top+bounds.height/2]
+}
+function demonstrate(){
+ if(reduceMotion.matches){endScene();return}
+ const target=steps[index][3];
+ if(target==='add'){showDrop();return}
+ const focused=stage.querySelector('[data-focus=true]');
+ if(!focused){endScene();return}
+ const [x,y]=relativeCenter(focused);
+ const begin=[Math.max(6,x-38),Math.max(6,y-28)];
+ const cursor=cursorAt(...begin);
+ cursor.animate([
+  {transform:'translate('+begin[0]+'px,'+begin[1]+'px)',opacity:0,offset:0},
+  {opacity:1,offset:.28},
+  {transform:'translate('+x+'px,'+y+'px)',opacity:1,offset:.79},
+  {transform:'translate('+x+'px,'+y+'px) scale(.87)',opacity:1,offset:1}
+ ],{duration:760,easing:'ease-in-out',fill:'forwards'});
+ later(()=>{
+  endScene();
+  if(target==='play'||target==='seek'){
+   stage.querySelectorAll('.locator').forEach(line=>line.animate([{left:'0%'},{left:(model.at/timelineLength()*100)+'%'}],{duration:target==='play'?1800:340,easing:target==='play'?'linear':'ease-out'}))
+  }
+ },980)
+}
+function showDrop(){
+ const files=stage.querySelector('.fileStack'),zone=stage.querySelector('.dropZone');
+ const from=relativeCenter(files),to=relativeCenter(zone);
+ const cursor=cursorAt(from[0]+10,from[1]+4);
+ const dx=to[0]-from[0],dy=to[1]-from[1];
+ later(()=>{
+  files.animate([{transform:'translate(0,0)'},{transform:'translate('+dx+'px,'+dy+'px) scale(.85)'}],{duration:820,easing:'ease-in-out',fill:'forwards'});
+  cursor.animate([{transform:'translate('+(from[0]+10)+'px,'+(from[1]+4)+'px)'},{transform:'translate('+(to[0]+10)+'px,'+(to[1]+4)+'px)'}],{duration:820,easing:'ease-in-out',fill:'forwards'});
+ },330);
+ later(()=>zone.classList.add('dropGlow'),980);
+ later(()=>{endScene();stage.querySelector('.mockWork')?.classList.add('arrived')},1510)
+}
+function focus(key){return !settled&&steps[index][3]===key?' data-focus="true"':''}
+function button(label,key,pressed=null){
+ return '<button type="button" data-action="'+key+'"'+focus(key)+(pressed===null?'':' aria-pressed="'+pressed+'"')+'>'+label+'</button>'
+}
+function track(row){
+ const first=row==='a';
+ const label=first?'Песня A':'Песня B';
+ const rate=first||model.sync?model.bpm:96;
+ const mask=model[row];
+ const target=steps[index][3];
+ const quiet=target==='play';
+ const parts=[['Вокал','vocal',1],['Ударные','drums',2],['Бас','bass',4],['Остальное','other',8],['Музыка','music',14],['Оригинал','original',16]];
+ const controls=parts.map(([label,key,bit])=>button(label,row+'-'+key,bit>=14?mask===bit:Boolean(mask&bit))).join('');
+ return '<article class="track"><div class="trackHead"><h3>'+label+(quiet?'':' · '+rate+' BPM')+'</h3>'+
+ (first&&model.solo&&!quiet?'<small>Приглушена соло</small>':'')+'</div>'+
+ '<button class="wave'+(first&&model.solo?' dim':'')+'" '+(quiet?'tabindex="-1" disabled ':'data-action="seek" ')+'data-row="'+row+'" aria-label="'+(quiet?'Волна ':'Перейти по волне ')+label+'"'+focus('seek')+'><canvas width="590" height="34"></canvas><span class="locator" aria-hidden="true"></span></button>'+
+ (quiet?'':'<div class="trackbar">'+controls+'</div><div class="trackActions">'+(first?'':button('Соло','solo',model.solo)+
+ '<label'+focus('volume')+'>Громкость <select data-change="volume" aria-label="Громкость песни B"><option value="100">100%</option><option value="85">85%</option><option value="70">70%</option><option value="55">55%</option></select></label>'+
+ '<label'+focus('sync')+'><input type="checkbox" data-change="sync"'+(model.sync?' checked':'')+'>В темп</label>'+
+ '<label'+focus('delay')+' title="Условный вид поля из настроек дорожки">Задержка, с <select data-change="delay" aria-label="Задержка песни B"><option value="0">0</option><option value="2">2</option><option value="4">4</option></select></label>')+'</div>')+'</article>';
+}
+function uploadScene(){
+ return '<div class="uploadScene"><div class="fileStack">'+
+ '<span class="fileTile"><b aria-hidden="true">♪</b>Песня A</span><span class="fileTile"><b aria-hidden="true">♫</b>Песня B</span></div>'+
+ '<div class="dropZone"><strong>Перетащите песни сюда</strong></div></div>';
+}
+function mixControls(target){
+ const auto=target==='auto'?'<div class="autoLesson"><strong>Автомэшап</strong><label>Длина <select data-change="autoLength"><option value="30">30 секунд</option><option value="60">1 минута</option><option value="120">2 минуты</option><option value="0">Полные песни</option></select></label>'+
+ button(model.autoDone?'Собрать заново':'Собрать','auto')+'</div>':'';
+ if(auto)return '<aside class="mockAside"><strong>Микс</strong>'+auto+'</aside>';
+ const editLength=model.custom?'<label>Секунды <input data-custom type="number" min="30" max="600" step="1" value="'+model.len+'"></label>'+button('Применить','applyLength'):'';
+ return '<aside class="mockAside"><strong>Микс</strong><label'+focus('bpm')+'>Темп <select data-change="bpm"><option value="96">96 BPM</option><option value="108">108 BPM</option><option value="120">120 BPM</option><option value="132">132 BPM</option></select></label>'+
+ '<label'+focus('length')+'>Длина микса <select data-change="length"><option value="30">30 секунд</option><option value="60">1 минута</option><option value="120">2 минуты</option><option value="full">До конца дорожек</option><option value="custom">Задать в секундах</option></select></label>'+editLength+auto+'</aside>';
+}
+function timelineLength(){return Math.max(60,model.len)}
+
+function wave(canvas,second){
+ const ctx=canvas.getContext('2d'), {width,height}=canvas;
+ const scale=timelineLength();
+ const shift=second?model.delay/scale*width:0;
+ for(let x=0;x<width;x+=2){
+  const time=x/width*scale;
+  if(x<shift)continue;
+  const k=x-shift, syllable=.35+.58*Math.abs(Math.sin(k*(second?.103:.041)+.2)*Math.sin(k*.028+.7));
+  let amp=(4+syllable*(second?22:25))*Math.abs(Math.sin(k*1.23)+.3*Math.cos(k*.92))/1.3;
+  ctx.fillStyle=second?'#94bece':'#b7a4ef';
+  ctx.globalAlpha=time>=model.len?.18:.72;
+  ctx.fillRect(x,(height-amp)/2,1.5,Math.max(1,amp))
+ }
+}
+function timestamp(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
+function refreshTime(){
+ for(const line of get('demo').querySelectorAll('.locator'))line.style.setProperty('--at',(model.at/timelineLength()*100)+'%');
+ const time=get('time');if(time)time.value=timestamp(model.at)+' / '+timestamp(model.len)
+}
+function render(){
+ const [,title,copy,target]=steps[index];
+ get('step').textContent='ШАГ '+String(index+1).padStart(2,'0')+' ИЗ '+steps.length;
+ get('heading').textContent=title;
+ get('instruction').textContent=copy;
+ get('steps').innerHTML=steps.map(([label],i)=>'<li><button data-step="'+i+'" '+(i===index?'aria-current="step"':'')+' aria-label="'+(i+1)+'. '+label+'"><b>'+String(i+1).padStart(2,'0')+'</b><span>'+label+'</span></button></li>').join('');
+ const quiet=target==='play',demo=stage;
+ demo.dataset.scene=quiet?'play':target;
+ demo.innerHTML='<div class="demoHead"><strong>Учебный микс</strong></div>'+
+ (model.tracks?'<div class="mockWork"><div class="mockTracks">'+track('a')+track('b')+'</div>'+(quiet?'':mixControls(target))+'</div>'+
+ '<div class="transport"><div class="group">'+button(model.playing?'Пауза':'Слушать','play')+
+ (quiet?'':button('Стоп','stop')+'<output id="time"></output>')+'</div>'+
+ (quiet?'':button('Сохранить микс','export'))+'</div>'+
+ (model.exported?'<div class="exportChoices">'+button('Скачать WAV на устройство','download')+button('Google Диск','drive')+'</div>':'')
+ :uploadScene());
+ for(const [key,value] of Object.entries({volume:model.vol,bpm:model.bpm,delay:model.delay,length:model.custom?'custom':model.len,autoLength:model.autoLength})){
+  const input=demo.querySelector('[data-change="'+key+'"]');if(input)input.value=value
+ }
+ get('demo').querySelectorAll('canvas').forEach((canvas,i)=>wave(canvas,Boolean(i)));
+ get('prev').disabled=index===0;
+ get('next').textContent=index===steps.length-1?'Готово':'Далее';
+ refreshTime()
+}
+function closeTutorial(){
+ stop();
+ if(embedded){window.parent.postMessage({type:'styk:tutorial-close'},location.origin);return}
+ modal.close()
+}
+get('steps').addEventListener('click',event=>{
+ const button=event.target.closest('[data-step]');if(button)go(Number(button.dataset.step))
+});
+get('prev').onclick=()=>go(index-1);
+get('next').onclick=()=>index===steps.length-1?closeTutorial():go(index+1);
+get('close').onclick=closeTutorial;
+get('open').onclick=()=>{modal.showModal();go(0)};
+modal.addEventListener('close',stop);
+if(embedded){
+ document.body.classList.add('embedded');
+ modal.setAttribute('open','');
+ new ResizeObserver(()=>window.parent.postMessage({type:'styk:tutorial-size',height:Math.ceil(modal.getBoundingClientRect().height)},location.origin)).observe(modal);
+ addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();closeTutorial()}});
+ go(0);
+}else get('open').click();
+</script>
+</body>
+</html>

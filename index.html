@@ -398,6 +398,9 @@ body.awaitingTracks .mixControls :is(.bpmbar,.mixLength,.mixExtras){display:none
  .mixHeader{order:-1}
  .mixOptions{min-width:0}
 }
+body #tutorialDialog{padding:0;border:1px solid #3a3c48;border-radius:15px;background:#1b1c22;width:min(1120px,calc(100% - 22px));max-height:calc(100dvh - 22px);overflow:hidden}
+#tutorialDialog::backdrop{background:#08090dc4}
+#tutorialFrame{display:block;width:100%;height:min(var(--tutorial-height, 640px),calc(100dvh - 26px));border:0;background:#1b1c22}
 </style>
 <link rel=stylesheet href="./onboarding.css">
 <main>
@@ -406,6 +409,7 @@ body.awaitingTracks .mixControls :is(.bpmbar,.mixLength,.mixExtras){display:none
   <path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z" /></svg>Мои миксы</button><button id=tour aria-label="Обучение" title="Обучение" onclick="enter()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14" />
   <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></svg>Обучение</button><button aria-label="Тема студии" title="Тема студии" onclick="settings.showModal()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
   <circle cx="12" cy="12" r="3" /></svg>Тема студии</button></header>
+<dialog id=tutorialDialog aria-label="Обучение СТЫК"><iframe id=tutorialFrame title="Первый мэшап. Визуальное обучение"></iframe></dialog>
 <dialog id=driveDialog aria-labelledby=driveTitle>
 <link rel=stylesheet href="./focus.css?v=3">
  <form id=driveForm>
@@ -459,7 +463,7 @@ body.awaitingTracks .mixControls :is(.bpmbar,.mixLength,.mixExtras){display:none
 </svg><svg width="72" height="54" viewBox="0 0 72 54" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M4 23v8m8-16v24m8-29v34m8-24v14m8-30v46m8-34v22m8-28v34m8-25v16m8-12v8"/></svg><h2 aria-label="Новый мэшап" data-title="Новый мэшап">Новый мэшап</h2><p>Добавьте две песни. Оставьте голос из одной и музыку из другой.</p><button class=primary data-coach=choose onclick="files.click()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
   <polyline points="17 8 12 3 7 8" />
   <line x1="12" x2="12" y1="3" y2="15" /></svg>Выбрать песни</button>
-<button type=button class=focusOnly id=focusExample onclick="$('coachOpenPractice').click()"><svg class=uiIcon aria-hidden=true viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 4.8Q6 3 7.6 4L20 11.2Q21.2 12 20 12.8L7.6 20Q6 21 6 19.2Z"/></svg>Открыть пример</button>
+<button type=button class=focusOnly id=focusExample onclick="enter()"><svg class=uiIcon aria-hidden=true viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 4.8Q6 3 7.6 4L20 11.2Q21.2 12 20 12.8L7.6 20Q6 21 6 19.2Z"/></svg>Открыть пример</button>
 <small>MP3, WAV, FLAC, M4A · от 1 секунды до 8 минут · до 15 МБ на файл.<span class=legacyInfo> При первом запуске потребуется скачать модель (~166 МБ).</span></small><button type=button id=restoreTracks hidden onclick="undo()">Вернуть дорожку</button></div></div>
 <div class=focusOnly id=focusPrivacy><svg class=uiIcon aria-hidden=true viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Песни остаются на устройстве<span>При первом запуске загрузится модель (~166 МБ)</span></span></div>
 <div id=previewBar hidden><small>ПРЕВЬЮ</small><button data-fx=1 onclick="showFx(1)">1　Волны</button><button data-fx=2 onclick="showFx(2)">2　Плазма</button><button data-fx=3 onclick="showFx(3)">3　Орбиты</button><button data-fx=4 onclick="showFx(4)">4　Кинескоп</button><button data-fx=5 onclick="showFx(5)">5　Тепловизор</button><button data-fx=6 onclick="showFx(6)">6　Аура</button><button data-fx=7 onclick="showFx(7)">7　LED</button><button data-fx=0 onclick="showFx(0)">Без анимации</button><button id=pauseFx onclick="paused=!paused;syncFx()">Ⅱ Пауза</button><button class=primary onclick="endFx(true)">Выбрать</button><button onclick="endFx(false)">Отмена</button></div>
@@ -599,7 +603,29 @@ const iconMarkup={"plus": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16
 function icon(name){return iconMarkup[name]}
 const $=id=>document.getElementById(id),parts=['vocals','drums','bass','other'],names=['Вокал','Ударные','Бас','Остальное'],limit=(x,a,b)=>Math.max(a,Math.min(x,b)),fmt=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0'),esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;'),player=new Audio()
 player.loop=true
-function enter(){ onboarding?.openHelp() }
+let tutorialTrigger=null
+function enter(){
+ const dialog=$('tutorialDialog')
+ if(dialog.open)return
+ tutorialTrigger=document.activeElement
+ stopOriginal()
+ player.pause()
+ $('tutorialFrame').src=new URL('./tutorial.html?embed=1',location.href).href
+ dialog.showModal()
+}
+addEventListener('message',event=>{
+ const frame=$('tutorialFrame'), dialog=$('tutorialDialog')
+ if(event.origin!==location.origin||event.source!==frame.contentWindow||!dialog.open)return
+ if(event.data?.type==='styk:tutorial-close')dialog.close()
+ if(event.data?.type==='styk:tutorial-size'&&Number.isFinite(event.data.height))
+  frame.style.setProperty('--tutorial-height',Math.max(320,event.data.height)+'px')
+})
+$('tutorialDialog').addEventListener('close',()=>{
+ const frame=$('tutorialFrame')
+ frame.removeAttribute('src')
+ frame.style.removeProperty('--tutorial-height')
+ tutorialTrigger?.focus()
+})
 function guide(){
  const pending=state.ts.some(track=>!['ok','error','source'].includes(track.status))
  $('guide').textContent=pending?'Можно добавить следующую песню, пока идёт обработка.':''
@@ -1503,16 +1529,14 @@ async function splitFull(i,whole=true){
 }
 function upload(list){
  notice.textContent=''
- const firstFiles=!state.ts.some(track=>track.id&&track.status!=='error')
- let accepted=false
  for(const f of list){
   if(state.ts.length>=3){notice.textContent='В миксе помещаются три песни. Уберите одну, чтобы добавить другую.';break}
   const t={name:f.name,size:f.size,status:'В очереди на открытие',mask:[1,14,0][state.ts.length],vol:100,delay:0,pitch:0,a:0}
   delete state.solo;state.ts.push(t);dirty=true;invalidate()
   if(!f.size||f.size>15*1024**2){t.status='error';t.error=!f.size?'Файл пустой. Выберите другую запись.':'Файл больше 15 МБ. Выберите файл меньшего размера.'}
-  else {t.id=crypto.randomUUID().replaceAll('-','');t.sourceId=t.id;uploadQueue.push({f,t});accepted=true}
+  else {t.id=crypto.randomUUID().replaceAll('-','');t.sourceId=t.id;uploadQueue.push({f,t})}
  }
- draw();if(firstFiles&&accepted)onboarding?.offerOnFirstImport();processUploads()
+ draw();processUploads()
 }
 async function processUploads(){
  if(uploading)return
