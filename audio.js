@@ -86,13 +86,18 @@ function separate(samples, onProgress) {
 
 export async function importTrack(file, id, update) {
   const decoded = await decode(await file.arrayBuffer()).catch(() => { throw new Error('Браузер не смог открыть аудио. Попробуйте WAV или MP3.'); });
-  if (decoded.duration < 3 || decoded.duration > 180) throw new Error('Выберите фрагмент от 3 секунд до 3 минут.');
+  if (decoded.duration < 1) throw new Error('Запись короче одной секунды. Выберите более длинный файл.');
+  if (decoded.duration > 480) throw new Error('Длина записи должна быть не больше 8 минут.');
   const mix = channelPair(decoded);
   const wave = peaks(mix[0]);
   if (Math.max(...wave) < .0001) throw new Error('В файле нет слышимого звука.');
   const timing = estimateTempo(mix[0]);
   update('Готовлю модель. При первом запуске скачивается около 166 МБ.');
-  const stems = await separate(mix, percent => update('Разделяю партии · ' + percent + '%'));
+  const stems = await separate(mix, progress => {
+    if (progress.stage === 'download') update('Загружаю модель · ' + (progress.total ? Math.round(100 * progress.loaded / progress.total) + '%' : (progress.loaded / 1024**2).toFixed(0) + ' МБ'));
+    else if (progress.stage === 'prepare') update('Подготавливаю модель…');
+    else if (progress.stage === 'separate') update('Разделяю партии · ' + progress.percent + '%');
+  });
   audio.set(id, { ...stems, mix });
   return { ...timing, wave, duration: decoded.duration, start: loudStart(mix[0]), voice: loudStart(stems.vocals[0]), key: null, confidence: 0, status: 'ok' };
 }

@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{margin:0;background:#323432;color:#242720;font:15px Arial,sans-serif}main{width:min(1100px,97%);margin:3vh auto;background:#d9d9ce;border:2px outset #eee;padding:7px;box-shadow:0 12px 32px #15151588}header,footer,.bar,.line{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header{background:#212623;color:#f6f2e2;padding:12px 18px;border-bottom:4px solid #eb582d}header b{font:bold italic 32px Arial;letter-spacing:-2px}header i{color:#ff6a39;letter-spacing:-5px;margin-right:7px}small,summary{font-size:13px}button,select,input{font:inherit;accent-color:#bd461e}button,select{background:linear-gradient(#fafaf2,#cecec3);border:1px solid #818177;border-radius:3px;box-shadow:inset 1px 1px white,0 1px #fff9;padding:7px 11px;color:#21251f;cursor:pointer}button:hover{filter:brightness(1.08)}button:active,button.on{background:#323932;color:#eeffb9;box-shadow:inset 1px 2px 3px #111}button.on:before{content:'● ';color:#bcf57b}button:disabled{opacity:.5;cursor:default}.right{margin-left:auto}.bar{padding:11px 8px;border-bottom:1px solid #aaa}.primary{background:#f36232;font-weight:bold;border-color:#83341c;color:#1a190e}section{margin:8px 0;border:1px solid #898b82;background:#eaeae1;padding:12px;box-shadow:inset 1px 1px white}h2{font-size:17px;margin:0;overflow-wrap:anywhere}.num{background:#333932;color:white;font:bold 16px monospace;padding:5px 9px}canvas{background:#232923;width:100%;height:68px;cursor:crosshair;margin:9px 0 4px;border:2px inset #bbb}.parts button{min-width:104px;font-weight:bold}.parts{margin-top:10px}input[type=number]{width:70px;padding:4px}details{margin-top:10px}summary{cursor:pointer;text-decoration:underline}p{line-height:1.4;margin:8px 0}.screen{background:#222b24;color:#dcf6a4;border:2px inset #999;padding:12px;font:15px monospace}footer{padding:10px;background:#bdbeb4;position:sticky;bottom:0;border-top:1px solid #888}#play{font-weight:bold;min-width:130px;padding:12px}#seek{flex:1;min-width:70px}#drop{text-align:center;border:2px dashed #95978a;margin:12px 3px;padding:42px 8px;background:#e7e7de}#drop h2{font-size:26px;letter-spacing:-1px}#drop button{padding:12px 24px;margin:14px}#help{padding:8px 15px}#warning{background:#ffedbb;padding:8px}#warning:empty{display:none}label{display:inline-flex;align-items:center;gap:5px}#notice{color:#8c280c;font-weight:bold}button:focus-visible{outline:3px solid #1266ab}.thin{font:13px monospace}body.over main{outline:5px solid #f36232}
 :root{color-scheme:dark}body{background:#101213;color:#e9ebec;font:15px -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{background:#1d2022;border:1px solid #414448;box-shadow:0 14px 60px #0006;margin:2vh auto;padding:10px}header{background:#161819;border-bottom:2px solid #ff7244}header small,.thin,small{color:#b8c0c4}button,select,input[type=number]{background:linear-gradient(#383d41,#2b2f32);border:1px solid #50565a;box-shadow:inset 0 1px #ffffff0b,0 1px 2px #0004;color:#f3f4f5;border-radius:4px;font-size:14px;min-height:34px}button:hover{border-color:#91989c}button.on{background:#20372f;border-color:#679c84;color:#b0faca}button.on:before{color:#83efaa}button.primary{background:#ff7747;color:#180d06;border:1px solid #ff966f}button:disabled{opacity:.55}.bar{border-color:#373c40}section,#drop{background:#24282b;border:1px solid #41464b;box-shadow:none;border-radius:5px}#drop{border:1px dashed #676e74;padding:48px 10px}#drop p{color:#bdc6cc}#drop button{margin:14px 5px}.num{background:#141618;color:#ffac75}canvas{border:1px solid #48514d;height:58px}summary{color:#c4ced4}footer{background:#17191a;border:1px solid #474d50;box-shadow:0 -6px 16px #0003}input{accent-color:#ff784a}.screen{border:1px solid #38433c;background:#161d19;color:#bce0c0}#warning,#notice:not(:empty){color:#ffce92;background:#392d20;padding:10px}#guide{background:#24282b;padding:15px;border-left:3px solid #ff7747;margin:9px 0;display:flex;gap:16px;align-items:center;flex-wrap:wrap}#guide strong{font-size:18px}#guide p{margin:4px 0;color:#cdd4d8}#guide small{color:#ff986b;font-weight:bold;letter-spacing:1px}#guide:empty{display:none}.target,button:focus-visible,canvas:focus-visible{outline:2px solid #ff8659;outline-offset:3px}body.lesson .bar,body.lesson #help,body.lesson section details,body.lesson section .line:first-child button,body.lesson section .line:nth-child(4),body.lesson #recipes,body.lesson #msg{display:none!important}body.lesson .parts button:nth-child(6){display:none}body.lesson section{padding:10px}body.lesson #guide button{white-space:nowrap}body.lesson header{padding:6px 12px}body.lesson main{margin:6px auto}body.lesson canvas{height:48px}body.lesson #guide{position:sticky;top:0;z-index:2;box-shadow:0 4px 12px #0004}body.lesson footer{z-index:3}.lesson .parts button:disabled{opacity:.64}.lesson canvas{cursor:default}.lesson canvas.target{cursor:crosshair}
 @media(max-width:760px){main{width:100%;padding:5px}header small{display:none}.parts button{min-width:0;flex:auto}.right{margin-left:0}body.lesson #guide{gap:6px;padding:9px}footer{gap:5px}#seek{width:80px}header b{font-size:24px}}
-#tempoBox{border-left:3px solid #86d7aa;padding:12px 16px;background:#202b29;margin:8px 0}#tempoBox .line:last-child{margin-top:9px}.adjust{margin-top:6px;color:#dce6e4}.adjust b{color:#a0e7bb}#tempoBox p{color:#ffd7a3;font-size:14px}dialog{background:#22252a;border:1px solid #484d55;color:#eee;border-radius:12px;width:min(430px,95vw);padding:21px}dialog::backdrop{background:#050608ad}dialog label{display:flex;cursor:pointer;gap:12px;padding:16px 10px;border-radius:7px;margin-top:10px;background:#303338}dialog label:has(:checked){outline:2px solid #929aff}dialog small{display:block;margin-top:5px}.mute[aria-pressed=true]{color:#ffc5ae;border-color:#ef886a;background:#532f29}section.muted canvas{opacity:.32}section.muted h2{color:#a6acb3}.bpmbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:9px 8px;border-bottom:1px solid #373c40}.bpmbar input[type=range]{flex:1;min-width:100px;max-width:420px}.bpmbar button{font-size:18px;min-width:38px;padding:4px}.bpmbar input[type=number]{font-variant-numeric:tabular-nums;font-weight:bold;text-align:center;width:80px}body.lesson .bpmbar{display:none}.bpmbar small{margin-left:auto}
+#tempoBox{border-left:3px solid #86d7aa;padding:12px 16px;background:#202b29;margin:8px 0}#tempoBox .line:last-child{margin-top:9px}.adjust{margin-top:6px;color:#dce6e4}.adjust b{color:#a0e7bb}#tempoBox p{color:#ffd7a3;font-size:14px}dialog{background:#22252a;border:1px solid #484d55;color:#eee;border-radius:12px;width:min(430px,95vw);padding:21px}dialog::backdrop{background:#050608ad}dialog label{display:flex;cursor:pointer;gap:12px;padding:16px 10px;border-radius:7px;margin-top:10px;background:#303338}dialog label:has(:checked){outline:2px solid #929aff}dialog small{display:block;margin-top:5px}.mute[aria-pressed=true]{color:#ffc5ae;border-color:#ef886a;background:#532f29}section.muted canvas{opacity:.32}section.muted h2{color:#a6acb3}.bpmbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:9px 8px;border-bottom:1px solid #373c40}.bpmbar input[type=range]{flex:1;min-width:100px;max-width:420px}.bpmbar button{font-size:18px;min-width:38px;padding:4px}.bpmbar input[type=number]{font-variant-numeric:tabular-nums;font-weight:bold;text-align:center;width:80px}body.lesson .bpmbar{display:flex}.bpmbar small{margin-left:auto}
 body.modern{background:#141519;color:#eef0f5;font:14px/1.4 -apple-system,BlinkMacSystemFont,Arial,sans-serif;accent-color:#8994ff}
 .modern main{background:#1b1d22;padding:0 18px 15px;border:none;border-radius:14px;box-shadow:none;width:min(1160px,100%);margin:10px auto}
 .modern header{background:none;border-bottom:1px solid #383a43;padding:14px 0;color:#f3f4fa;gap:12px}.modern header b{font:800 21px -apple-system,Arial;letter-spacing:-.8px}.modern header i{color:#919bff;letter-spacing:-4px}.modern header small{display:none}.modern #tour{margin-left:auto}
@@ -88,6 +88,7 @@ body.console header,body.console.home header,body.console.lesson header{padding:
 .console :is(button,select,input[type=number]){background:#202720;color:var(--ink);border:1px solid var(--edge);border-radius:2px;box-shadow:none;font:inherit;font-size:13px}
 .console button:hover:not(:disabled){filter:none;border-color:var(--signal);background:#2c3828}
 .console :is(button.primary,button.on,button[aria-pressed=true]){background:var(--signal);color:#151c0e;border-color:var(--signal)}
+.console :is(button.primary,button.on,button[aria-pressed=true]):hover:not(:disabled){background:var(--signal);color:#151c0e;border-color:var(--signal);filter:brightness(1.08)}
 .console button.on:before{display:none}
 .console input{accent-color:var(--signal)}
 .console small,.console summary{color:var(--muted)}
@@ -129,19 +130,30 @@ body.console.home #drop button svg{margin:0;color:currentColor}
 .console .ticks{display:flex;justify-content:space-between;border-left:1px solid var(--edge);padding:0 9px}
 .console .deskTrack canvas{height:62px;margin:0;border:0;background:#121813;display:block;width:100%;cursor:crosshair}
 .console .trackFields{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:6px 8px}
-.console .trackFields label{display:grid;gap:4px;color:var(--muted);font-size:10px;min-width:0}
+.console .trackFields :is(label,.trackField){display:grid;gap:4px;color:var(--muted);font-size:10px;min-width:0}
 .console .trackFields input{width:100%;padding:5px}
 .console .trackQuick{display:flex;gap:4px;flex-wrap:wrap;padding:0 8px}
 .console .trackQuick button{padding:4px;font-size:11px}
 .console .lesson .trackFields{display:none}
 .console #saveStatus:empty{display:none}
+body:not(.lesson) #help,body:not(.lesson) #ab,body:not(.lesson) #toHome,body:not(.lesson) #saveMixButton{display:none!important}
+body.console.awaitingTracks .workbench{grid-template-columns:minmax(0,1fr)}
+body.awaitingTracks :is(.mixControls,footer,#msg,#timelineRuler){display:none!important}
 body:not(.console) .tracks>#timelineRuler,body:not(.console) .mixControls>h2,body.lesson #timelineRuler,body.lesson .mixControls,body.home .workbench{display:none}
 body.console.lesson .workbench{display:block;border:0}
+body.lesson .mixControls{display:block!important}
+body.lesson #guide .target,body.lesson .target{outline:3px solid #a9ff55!important;outline-offset:5px;box-shadow:0 0 0 7px #a9ff5533!important}
+body.lesson #guide{z-index:10}
 .uiIcon{width:16px;height:16px;flex:0 0 16px;vertical-align:middle}
 button:has(.uiIcon){display:inline-flex;align-items:center;justify-content:center;gap:6px}
 @media(max-width:950px){.console .workbench{grid-template-columns:minmax(0,1fr)}.console .mixControls{border:0}}
 @media(max-width:660px){.console .deskTrack,.console .timelineRuler{grid-template-columns:125px minmax(0,1fr)}.console .trackFields{grid-template-columns:repeat(2,minmax(0,1fr))}.console .deskTrack canvas{height:49px}.console .bpmbar input[type=range]{max-width:100%}}
+section progress{width:min(90%,300px);margin:4px 12px 12px;accent-color:#a9ff55}
+.trackError{border:1px solid #ef7777!important}.trackError p{color:#ffb0aa!important;padding:8px 12px}.trackError h2{color:#ffb0aa}
+.trackStatus{padding:0 10px}
 .console .deskTrack .signal{position:relative}
+.console .signal canvas.unplayedWave{opacity:.25}
+.console .signal canvas.playedWave{position:absolute;inset:0;pointer-events:none;clip-path:inset(0 calc(100% - var(--playhead,0%)) 0 0)}
 .console .mixPlayhead{position:absolute;height:100%;top:0;left:var(--playhead,0%);width:1px;background:var(--signal);pointer-events:none}
 body.console .brand{background:none;border:0;box-shadow:none;font-size:23px;line-height:1.15}
 body.console #save{background:#303e29;border-color:#4b6840;color:#e4f4d8}
@@ -159,7 +171,7 @@ body.console main,body.console.home main{width:min(1500px,100%);padding-inline:c
 body.console header,body.console.home header,body.console.lesson header{border-bottom:1px solid #649252;min-height:65px;gap:10px}
 body.console .brand{font:900 27px/1 Arial,sans-serif;letter-spacing:-.1em;color:#080d07;background:var(--signal);padding:5px 9px 5px 6px;border-radius:0}
 .console .tagline,.console .timelineRuler,.console .screen,.console .mixControls label,.console .trackFields label,.console #saveStatus,.console .num{font-family:ui-monospace,monospace}
-.console .tagline{font-size:12px;color:var(--muted)}
+.console .tagline{font-size:12px;line-height:1.1;color:var(--muted)}
 body.console :is(button,select,input[type=number]){border-radius:0;background:#111811;border-color:#405440}
 body.console :is(button.primary,button.on,button[aria-pressed=true]){background:var(--signal);color:#081206;border-color:var(--signal)}
 .console :is(button,input,select):focus-visible{outline:2px solid #ff76bc;outline-offset:2px}
@@ -220,8 +232,8 @@ body.console.home #drop h2{position:relative;text-wrap:balance}
 body.console.home #drop h2::before,body.console.home #drop h2::after{
  content:attr(data-title);position:absolute;inset:0;opacity:0;pointer-events:none
 }
-body.console.home.fx-moving #drop h2::before{color:#ff76bc;animation:titleGlitchTop 10.7s infinite}
-body.console.home.fx-moving #drop h2::after{color:#82d7ff;animation:titleGlitchBottom 10.7s infinite}
+body.console.home.fx-moving #drop h2::before{color:#c2ff83;animation:titleGlitchTop 10.7s infinite}
+body.console.home.fx-moving #drop h2::after{color:#78c94c;animation:titleGlitchBottom 10.7s infinite}
 @keyframes titleGlitchTop{
  0%,76%,81%,100%{opacity:0}
  77%,78%{opacity:.88;clip-path:inset(22% 0 65% 0);transform:translate(5px,-1px)}
@@ -310,25 +322,54 @@ body #settings{width:min(500px,94vw)}
  #settings .themeOption{gap:8px;padding-inline:7px}
  #settings .themeOption small{font-size:11px}
 }
+
+/* A quieter workspace and a centered entrance */
+body.console header,body.console.home header{border-bottom:0}
+body.console.home #dropContent{justify-self:center;text-align:center;grid-column:1;width:min(100%,600px)}
+body.console.home #dropContent :is(h2,p,small){margin-inline:auto}
+body.console.home #drop h2{max-width:10ch}
+body.console .workbench{gap:20px;border:0}
+body.console :is(.deskTrack,#guide,#msg,footer){border:0}
+body.console .deskTrack{border-bottom:1px solid var(--edge);background:transparent}
+body.console .mixControls{border-left:1px solid var(--edge);padding-left:20px}
+.console .trackFields{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.console .fieldControl{display:flex;gap:3px;align-items:center}
+.console .fieldControl input{width:100%;min-width:0}
+.console .fieldControl button{padding:4px;min-width:28px}
+body.lesson .mixControls{border:0;padding:10px 0}
+body.lesson .mixControls .bar,body.lesson section .line:nth-child(4){display:flex!important}
+@media(max-width:760px){body.console.home #dropContent{padding-top:25svh}.console .trackFields{grid-template-columns:repeat(2,minmax(0,1fr))}body.console .mixControls{border-left:0;padding-left:0}}
+main [hidden]{display:none!important}
+body.console #drop h2::before,body.console #drop h2::after{content:attr(data-title) / ""}
+.lesson .lessonFocus{scroll-margin-block:150px 120px}
+@media(max-width:540px){
+ .console .deskTrack,.console .timelineRuler{grid-template-columns:minmax(0,1fr)}
+ .console .timelineRuler>span{display:none}
+ .console .ticks,.console .channel{border-inline:0}
+ .console .trackLane{padding-inline:8px}
+}
+.lesson .lessonFocus:focus-visible{outline:3px solid #a9ff55}
+#driveMessage:empty,#saveStatus:empty,#driveConnectRow[hidden]{display:none}
 </style>
 <main>
-<header><button type=button class=brand onclick="goHome()" aria-label="СТЫК — на главную">СТЫК</button> <span class=tagline>Студия мэшапов</span> <small class=right>СТЕРЕО &nbsp; / &nbsp; 44,1 кГц &nbsp; / &nbsp; ЛОКАЛЬНО</small><button id=mine onclick="library()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="18" x="3" y="3" rx="1" />
+<header><button type=button class=brand onclick="goHome()" aria-label="СТЫК — на главную">СТЫК</button> <span class=tagline>Студия<br>мэшапов</span> <small class=right>СТЕРЕО &nbsp; / &nbsp; 44,1 кГц &nbsp; / &nbsp; ЛОКАЛЬНО</small><button id=mine onclick="library()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="18" x="3" y="3" rx="1" />
   <path d="M7 3v18" />
   <path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z" /></svg>Мои миксы</button><button id=tour onclick="enter()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14" />
   <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></svg>Обучение</button><button onclick="settings.showModal()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
-  <circle cx="12" cy="12" r="3" /></svg>Настройки</button></header>
+  <circle cx="12" cy="12" r="3" /></svg>Тема студии</button></header>
 <dialog id=driveDialog aria-labelledby=driveTitle>
  <form id=driveForm>
-  <div class=line><h2 id=driveTitle>Сохранить на Google Диск</h2><button type=button class=right onclick="if(!savingToDrive)driveDialog.close()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" />
+  <div class=line><h2 id=driveTitle>Сохранить микс</h2><button type=button class=right onclick="if(!savingToDrive)driveDialog.close()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" />
   <path d="m6 6 12 12" /></svg>Закрыть</button></div>
+  <p>Выберите, куда сохранить готовый WAV.</p><button id=localWav type=button onclick="downloadMix()">Скачать WAV на устройство</button>
   <p id=driveMessage role=status></p>
-  <p><a class=googleSignIn id=driveConnect href="#" hidden><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+  <p id=driveConnectRow><a class=googleSignIn id=driveConnect href="#" hidden><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
   <polyline points="10 17 15 12 10 7" />
   <line x1="15" x2="3" y1="12" y2="12" /></svg>Войти через Google</a></p>
-  <label>Название микса <input type=text id=driveName required maxlength=120></label>
+  <label id=driveNameRow hidden>Название микса <input type=text id=driveName required maxlength=120></label>
   <button id=driveSave class=primary hidden><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13v8" />
   <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" />
-  <path d="m8 17 4-4 4 4" /></svg>Сохранить проект</button>
+  <path d="m8 17 4-4 4 4" /></svg>Загрузить WAV на Google Диск</button>
  </form>
 </dialog>
 <dialog id=mixes aria-labelledby=mixTitle><div class=line><h2 id=mixTitle>Мои миксы</h2><button class=right onclick="this.closest('dialog').close()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" />
@@ -359,14 +400,14 @@ body #settings{width:min(500px,94vw)}
   <path d="M7 12h10" /></svg>Анимация главной · Превью</button></dialog><div id=guide aria-live=polite></div>
 <input hidden type=file id=files multiple accept="audio/*,.flac,.m4a,.ogg">
 <div class=bar><button onclick="files.click()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
-  <path d="M12 5v14" /></svg>Добавить песни</button><button onclick="undo()" id=back><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5" />
-  <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /></svg>Отменить</button><button onclick="swap()" id=ab>Запомнить вариант</button><button id=saveMixButton class=right onclick="saveMix()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+  <path d="M12 5v14" /></svg>Добавить песни</button><button onclick="undo()" id=back title="Отменить" aria-label="Отменить"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5" />
+  <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /></svg></button><button onclick="swap()" id=ab>Запомнить вариант</button><button id=saveMixButton class=right onclick="saveMix()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
   <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
-  <path d="M7 3v4a1 1 0 0 0 1 1h7" /></svg>Сохранить микс</button><span id=saveStatus role=status></span><button id=toHome onclick="homePage()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7" />
+  <path d="M7 3v4a1 1 0 0 0 1 1h7" /></svg>Сохранить микс</button><button id=toHome onclick="homePage()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7" />
   <path d="M19 12H5" /></svg>На главную</button></div>
-<div id=drop><canvas id=lcd aria-hidden=true width=288 height=144 hidden></canvas><div id=dropContent><svg width="72" height="54" viewBox="0 0 72 54" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M4 23v8m8-16v24m8-29v34m8-24v14m8-30v46m8-34v22m8-28v34m8-25v16m8-12v8"/></svg><h2 data-title="Новый мэшап">Новый мэшап</h2><p>Перетащите сюда две или три песни. Аудио обработается в браузере.</p><button class=primary onclick="files.click()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+<div id=drop><canvas id=lcd aria-hidden=true width=288 height=144 hidden></canvas><div id=dropContent><svg width="72" height="54" viewBox="0 0 72 54" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M4 23v8m8-16v24m8-29v34m8-24v14m8-30v46m8-34v22m8-28v34m8-25v16m8-12v8"/></svg><h2 aria-label="Новый мэшап" data-title="Новый мэшап">Новый мэшап</h2><p>Добавьте две песни. Оставьте голос из одной и музыку из другой.</p><button class=primary onclick="files.click()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
   <polyline points="17 8 12 3 7 8" />
-  <line x1="12" x2="12" y1="3" y2="15" /></svg>Выбрать файлы</button><small>MP3, WAV, FLAC, M4A · от 3 секунд до 3 минут · до 100 МБ на файл</small></div></div>
+  <line x1="12" x2="12" y1="3" y2="15" /></svg>Выбрать песни</button><small>MP3, WAV, FLAC, M4A · от 1 секунды до 8 минут · до 15 МБ на файл. При первом запуске потребуется скачать модель (~166 МБ).</small><button type=button id=restoreTracks hidden onclick="undo()">Вернуть дорожку</button></div></div>
 <div id=previewBar hidden><small>ПРЕВЬЮ</small><button data-fx=1 onclick="showFx(1)">1　Волны</button><button data-fx=2 onclick="showFx(2)">2　Плазма</button><button data-fx=3 onclick="showFx(3)">3　Орбиты</button><button data-fx=4 onclick="showFx(4)">4　Кинескоп</button><button data-fx=5 onclick="showFx(5)">5　Тепловизор</button><button data-fx=6 onclick="showFx(6)">6　Аура</button><button data-fx=7 onclick="showFx(7)">7　LED</button><button data-fx=0 onclick="showFx(0)">Без анимации</button><button id=pauseFx onclick="paused=!paused;syncFx()">Ⅱ Пауза</button><button class=primary onclick="endFx(true)">Выбрать</button><button onclick="endFx(false)">Отмена</button></div>
 <div id=notice role=alert></div><div id=recipes class=bar><b>Начать с</b><button onclick="preset(0)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
   <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
@@ -379,24 +420,24 @@ body #settings{width:min(500px,94vw)}
   <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22" />
   <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" />
   <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" /></svg>Поменять роли</button></div>
-<div class=workbench><div class=tracks><div id=timelineRuler class=timelineRuler></div><div id=rows></div><div id=warning></div></div><aside class=mixControls><h2>Микс</h2><div class=bpmbar><label for=tempo>Темп микса</label><button aria-label="Уменьшить темп" onclick="manualTempo(state.bpm-1)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></button><input id=tempo aria-label="Темп в BPM" type=number step=0.1 min=40 max=250 onchange="manualTempo(this.valueAsNumber)"><button aria-label="Увеличить темп" onclick="manualTempo(state.bpm+1)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+<div class=workbench><div class=tracks><div id=timelineRuler class=timelineRuler></div><div id=rows></div><div id=warning></div></div><aside class=mixControls><h2>Микс</h2><div class=bpmbar><label for=tempo>BPM микса</label><button aria-label="Уменьшить темп" onclick="manualTempo(state.bpm-1)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></button><input id=tempo aria-label="BPM микса" type=number step=0.1 min=40 max=250 onchange="manualTempo(this.valueAsNumber)"><button aria-label="Увеличить темп" onclick="manualTempo(state.bpm+1)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
   <path d="M12 5v14" /></svg></button>BPM<input type=range id=slider min=40 max=250 step=0.1 aria-label="Ползунок темпа" oninput="tempo.value=this.value" onchange="manualTempo(+this.value)"><small>Скорость меняет и высоту звука</small></div><div id=tempoBox hidden></div>
-<div class=bar><select id=len onchange="change(()=>state.len=+this.value)"><option value=8>8 тактов</option><option value=16>16 тактов</option><option value=32>32 такта</option><option value=0>До конца самой короткой партии</option></select><button onclick="change(()=>state.ts.forEach(t=>t.a=0))"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+<div class=bar><select id=len aria-label="Длительность микса" onchange="change(()=>state.len=+this.value)"><option value=8>8 тактов</option><option value=16>16 тактов</option><option value=32>32 такта</option><option value=0>До конца короткой песни</option></select><button onclick="change(()=>state.ts.forEach(t=>t.a=0))"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
   <path d="M3 3v5h5" /></svg>Все с начала</button><button onclick="change(()=>state.ts.forEach(t=>pick(t)))"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2" />
   <path d="M17 3h2a2 2 0 0 1 2 2v2" />
   <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
   <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
-  <path d="M7 12h10" /></svg>Найти фрагменты</button></div>
+  <path d="M7 12h10" /></svg>Подобрать начало</button></div>
 </aside></div>
-<div id=msg class=screen aria-live=polite></div>
-<footer><button class=primary id=play onclick="listen()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3" /></svg>Слушать</button><button onclick="player.pause();player.currentTime=0"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /></svg>Стоп</button><input type=range id=seek min=0 max=1000 value=0 aria-label="Позиция"><span id=clock class=thin>0:00</span><label><input type=checkbox checked onchange="player.loop=this.checked">Повтор</label><button id=save onclick="render(true)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+<div id=msg class=screen aria-live=polite></div><p id=saveStatus role=status></p>
+<footer><button class=primary id=play onclick="listen()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3" /></svg>Слушать</button><button onclick="player.pause();player.currentTime=0"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /></svg>Стоп</button><input type=range id=seek min=0 max=1000 value=0 aria-label="Позиция"><span id=clock class=thin>0:00</span><label><input type=checkbox checked onchange="player.loop=this.checked">Повтор</label><button id=save onclick="saveMix()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
   <polyline points="7 10 12 15 17 10" />
-  <line x1="12" x2="12" y1="15" y2="3" /></svg>Скачать WAV</button></footer>
+  <line x1="12" x2="12" y1="15" y2="3" /></svg>Сохранить микс</button></footer>
 <details id=help><summary>Как свести первый мэшап и где хранятся файлы</summary>
 <p>BPM — число ударов в минуту. Кнопки темпа меняют скорость и сразу запускают микс. «Исходные скорости» снимает синхронизацию. Начните с 8 тактов. Нажмите на волну там, где начинается нужная фраза. Если слова запаздывают, сдвиньте начало исходного фрагмента вправо или уменьшите задержку. Для тяжёлой музыки проверьте половинный темп. Для фона без ритма отключите привязку.</p>
 <p>«Музыка» включает ударные, бас и остальные инструменты. Гитары, синтезаторы и фон попадают в общую партию «Остальное». Чтобы сохранить исходное звучание, выберите «Оригинал». При разделении иногда остаются следы других партий.</p>
 <p>При смене настроек нажмите «Слушать» снова. Запомните первый вариант, измените второй и переключайтесь между ними. WAV содержит один проход выбранного отрывка. Для целой песни выберите «Все с начала» и длину до конца.</p>
-<p>Звуковые файлы обрабатываются браузером. На Google Диск отправляются только настройки проекта. Сохранённые партии хранятся в текущем браузере.</p></details></main>
+<p>Звуковые файлы обрабатываются браузером. На Google Диск можно загрузить готовый WAV. Сохранённые партии хранятся в текущем браузере.</p></details></main>
 <!-- Lucide 0.468.0
 ISC License
 
@@ -423,44 +464,45 @@ const $=id=>document.getElementById(id),parts=['vocals','drums','bass','other'],
 player.loop=true
 const lesson=location.search.includes('lesson'),demoTracks=[{"id": "e517babc1234e517babc123400112233", "name": "Полюс / синт-поп", "status": "ok", "vol": 90, "mask": 1, "bpm": 120, "key": 21, "confidence": 1, "sync": true, "pitch": 0, "delay": 0, "a": 0, "start": 0, "voice": 0, "duration": 32, "beats": [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0, 10.5, 11.0, 11.5, 12.0, 12.5, 13.0, 13.5, 14.0, 14.5, 15.0, 15.5, 16.0, 16.5, 17.0, 17.5, 18.0, 18.5, 19.0, 19.5, 20.0, 20.5, 21.0, 21.5, 22.0, 22.5, 23.0, 23.5, 24.0, 24.5, 25.0, 25.5, 26.0, 26.5, 27.0, 27.5, 28.0, 28.5, 29.0, 29.5, 30.0, 30.5, 31.0, 31.5], "wave": [0.79, 0.55, 0.4, 0.43, 0.31, 0.2, 0.95, 0.47, 0.47, 0.39, 0.35, 0.24, 0.81, 0.71, 0.45, 0.46, 0.34, 0.28, 0.93, 0.75, 0.5, 0.48, 0.4, 0.31, 0.19, 0.76, 0.58, 0.4, 0.45, 0.33, 0.19, 0.81, 0.65, 0.37, 0.54, 0.34, 0.25, 0.67, 0.72, 0.42, 0.45, 0.36, 0.27, 0.99, 0.72, 0.43, 0.43, 0.4, 0.28, 0.2, 0.76, 0.51, 0.46, 0.44, 0.32, 0.22, 1.09, 0.66, 0.53, 0.46, 0.37, 0.27, 0.73, 0.63, 0.48, 0.47, 0.37, 0.25, 1.11, 0.86, 0.55, 0.56, 0.36, 0.33, 0.2, 0.78, 0.45, 0.4, 0.44, 0.36, 0.23, 0.89, 0.63, 0.49, 0.41, 0.33, 0.22, 0.77, 0.72, 0.41, 0.39, 0.38, 0.29, 0.86, 0.62, 0.58, 0.43, 0.39, 0.31, 0.18, 0.82, 0.58, 0.42, 0.39, 0.34, 0.21, 0.89, 0.55, 0.51, 0.43, 0.36, 0.25, 0.79, 0.68, 0.44, 0.44, 0.35, 0.29, 0.82, 0.83, 0.54, 0.39, 0.39, 0.29, 0.19, 0.86, 0.57, 0.45, 0.41, 0.35, 0.2, 1.02, 0.68, 0.38, 0.44, 0.38, 0.23, 0.67, 0.66, 0.39, 0.49, 0.39, 0.25, 0.98, 0.68, 0.42, 0.46, 0.36, 0.28, 0.2, 0.76, 0.52, 0.44, 0.5, 0.34, 0.23, 1.16, 0.67, 0.49, 0.47, 0.36, 0.24, 0.67, 0.58, 0.46, 0.43, 0.36, 0.26, 0.83, 0.84, 0.52, 0.4, 0.36, 0.31, 0.17, 0.72, 0.53, 0.45, 0.46, 0.35, 0.22, 0.88, 0.52, 0.39, 0.43, 0.31, 0.23, 0.73, 0.71, 0.47, 0.43, 0.36, 0.27, 0.85, 0.69, 0.46, 0.41, 0.33, 0.28, 0.17, 0.74, 0.47, 0.44, 0.49, 0.33, 0.19, 0.84, 0.63, 0.45, 0.43, 0.32, 0.25, 0.72, 0.61, 0.43, 0.42, 0.33, 0.27, 0.89, 0.81, 0.56, 0.48, 0.41, 0.29, 0.2, 0.74, 0.54, 0.46, 0.5, 0.35, 0.23, 1.1, 0.57, 0.44, 0.4, 0.35, 0.25, 0.63, 0.62, 0.51, 0.51, 0.37, 0.28, 0.97, 0.8, 0.42, 0.45, 0.45, 0.28, 0.18, 0.76, 0.56, 0.46, 0.46, 0.31, 0.22, 0.99, 0.68, 0.45, 0.47, 0.34, 0.24, 0.81, 0.58, 0.5, 0.45, 0.35, 0.27, 0.82, 0.82, 0.51, 0.43, 0.4, 0.34, 0.19, 0.74, 0.58, 0.46, 0.45, 0.33, 0.2, 0.89, 0.36, 0.35, 0.41, 0.32, 0.24, 0.75, 0.69, 0.5, 0.45, 0.37, 0.29, 0.95, 0.82, 0.35, 0.38, 0.38, 0.31, 0.19, 0.76, 0.43, 0.46, 0.37, 0.33, 0.2, 0.84, 0.7, 0.41, 0.52, 0.33, 0.27, 0.75, 0.41, 0.48, 0.44, 0.37, 0.27, 0.88, 0.85, 0.53, 0.52, 0.39, 0.31, 0.17, 0.69, 0.47, 0.46, 0.47, 0.3, 0.2, 1.13, 0.58, 0.47, 0.44, 0.34, 0.26, 0.77, 0.56, 0.5, 0.37, 0.39, 0.3, 0.94, 0.87, 0.48, 0.53, 0.41, 0.33, 0.18, 0.68, 0.56, 0.44, 0.37, 0.32, 0.22, 1.18, 0.73, 0.47, 0.46, 0.37, 0.24, 0.78, 0.66, 0.52, 0.41, 0.36, 0.3, 0.84, 0.72, 0.55, 0.41, 0.36, 0.3, 0.17, 0.74, 0.61, 0.48, 0.5, 0.35, 0.23, 0.98, 0.45, 0.35, 0.37, 0.34, 0.24, 0.79, 0.67, 0.5, 0.5, 0.35, 0.26, 1.0, 0.86, 0.32, 0.35, 0.34, 0.3, 0.18]}, {"id": "fa18cdef4321fa18cdef432100112233", "name": "Пепел / перегруз → эмбиент", "status": "ok", "vol": 90, "mask": 0, "bpm": 120, "key": 21, "confidence": 1, "sync": true, "pitch": 0, "delay": 0, "a": 0, "start": 0, "voice": 0, "duration": 32, "beats": [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0, 10.5, 11.0, 11.5, 12.0, 12.5, 13.0, 13.5, 14.0, 14.5, 15.0, 15.5, 16.0, 16.5, 17.0, 17.5, 18.0, 18.5, 19.0, 19.5, 20.0, 20.5, 21.0, 21.5, 22.0, 22.5, 23.0, 23.5, 24.0, 24.5, 25.0, 25.5, 26.0, 26.5, 27.0, 27.5, 28.0, 28.5, 29.0, 29.5, 30.0, 30.5, 31.0, 31.5], "wave": [1.0, 0.6, 0.47, 0.52, 0.41, 0.31, 1.02, 0.57, 0.6, 0.45, 0.46, 0.34, 0.91, 0.75, 0.56, 0.58, 0.42, 0.46, 1.18, 0.8, 0.55, 0.47, 0.42, 0.5, 0.26, 0.87, 0.64, 0.49, 0.59, 0.42, 0.31, 0.86, 0.77, 0.49, 0.56, 0.43, 0.35, 0.73, 0.77, 0.56, 0.49, 0.46, 0.45, 1.06, 0.8, 0.56, 0.48, 0.51, 0.47, 0.28, 0.84, 0.61, 0.5, 0.62, 0.51, 0.3, 1.12, 0.67, 0.57, 0.51, 0.43, 0.41, 0.77, 0.71, 0.58, 0.53, 0.44, 0.39, 0.97, 0.96, 0.69, 0.6, 0.46, 0.39, 0.26, 0.87, 0.55, 0.5, 0.53, 0.43, 0.34, 0.86, 0.75, 0.58, 0.56, 0.49, 0.34, 0.86, 0.77, 0.52, 0.48, 0.42, 0.38, 0.96, 0.66, 0.67, 0.56, 0.43, 0.46, 0.24, 0.83, 0.62, 0.5, 0.54, 0.46, 0.31, 0.91, 0.67, 0.6, 0.49, 0.43, 0.38, 0.75, 0.79, 0.5, 0.47, 0.41, 0.48, 0.83, 0.89, 0.61, 0.45, 0.5, 0.37, 0.27, 0.89, 0.7, 0.57, 0.49, 0.45, 0.33, 1.06, 0.73, 0.57, 0.55, 0.44, 0.38, 0.64, 0.68, 0.47, 0.53, 0.43, 0.51, 1.08, 0.83, 0.51, 0.56, 0.5, 0.44, 0.26, 0.84, 0.67, 0.52, 0.58, 0.47, 0.32, 1.18, 0.68, 0.59, 0.53, 0.44, 0.39, 0.75, 0.64, 0.55, 0.49, 0.43, 0.35, 0.88, 0.84, 0.65, 0.53, 0.46, 0.51, 0.26, 0.8, 0.67, 0.56, 0.52, 0.46, 0.33, 0.88, 0.67, 0.55, 0.46, 0.55, 0.33, 0.81, 0.68, 0.56, 0.52, 0.45, 0.41, 0.81, 0.87, 0.74, 0.49, 0.46, 0.44, 0.26, 0.84, 0.58, 0.56, 0.47, 0.47, 0.29, 0.92, 0.75, 0.53, 0.48, 0.43, 0.38, 0.83, 0.73, 0.55, 0.53, 0.43, 0.39, 0.96, 0.92, 0.73, 0.53, 0.46, 0.38, 0.27, 0.95, 0.61, 0.53, 0.44, 0.47, 0.32, 1.08, 0.68, 0.6, 0.56, 0.44, 0.45, 0.8, 0.68, 0.65, 0.48, 0.46, 0.4, 0.95, 0.87, 0.56, 0.55, 0.47, 0.41, 0.27, 0.82, 0.66, 0.54, 0.51, 0.4, 0.3, 1.02, 0.8, 0.54, 0.65, 0.42, 0.41, 0.83, 0.69, 0.58, 0.53, 0.45, 0.45, 0.99, 0.79, 0.59, 0.51, 0.43, 0.39, 0.26, 0.77, 0.65, 0.5, 0.53, 0.45, 0.3, 1.03, 0.51, 0.42, 0.46, 0.47, 0.35, 0.77, 0.73, 0.65, 0.54, 0.44, 0.39, 1.17, 0.84, 0.48, 0.48, 0.44, 0.4, 0.26, 0.75, 0.58, 0.55, 0.49, 0.44, 0.32, 1.28, 0.68, 0.55, 0.58, 0.47, 0.37, 0.75, 0.59, 0.57, 0.48, 0.44, 0.41, 1.1, 0.95, 0.6, 0.49, 0.41, 0.39, 0.26, 0.83, 0.59, 0.51, 0.47, 0.42, 0.32, 1.05, 0.66, 0.56, 0.44, 0.47, 0.41, 0.83, 0.71, 0.59, 0.69, 0.45, 0.41, 0.95, 0.84, 0.55, 0.51, 0.51, 0.41, 0.29, 0.78, 0.8, 0.51, 0.5, 0.43, 0.3, 1.07, 0.79, 0.54, 0.5, 0.43, 0.41, 0.82, 0.7, 0.59, 0.53, 0.43, 0.44, 0.91, 0.79, 0.63, 0.52, 0.48, 0.47, 0.29, 0.78, 0.66, 0.51, 0.5, 0.43, 0.29, 1.15, 0.53, 0.44, 0.5, 0.44, 0.35, 0.69, 0.78, 0.66, 0.64, 0.44, 0.4, 1.24, 0.92, 0.47, 0.45, 0.36, 0.35, 0.26]}]
 let step=0
-function enter(){location.href=location.pathname+'?lesson'}
+function enter(){
+ if(!canLeaveEditor())return
+ location.href=location.pathname+'?lesson'
+}
+function lessonStep(delta){
+ step=limit(step+delta,0,5)
+ draw()
+ const target=document.querySelector('.lessonFocus')
+ if(target)target.scrollIntoView({block:'nearest'})
+ $('lessonHeading').focus({preventScroll:true})
+}
 function leave(){location.href=location.pathname}
 function resetDemo(){notice.textContent='';invalidate();state={ts:structuredClone(demoTracks),bpm:120,len:8};step=0;draw()}
 function guide(){
  if(!lesson){
- let ts=state.ts
- if(ts.some(t=>t.muted)){ $('guide').textContent='Выключенные дорожки не попадут в WAV. Чтобы вернуть дорожку в микс, нажмите «Включить».';return }
- $('guide').innerHTML=!ts.length?'':ts.some(t=>t.status==='error')?'Уберите файл с ошибкой и попробуйте другую запись.':ts.some(t=>t.status!=='ok')?'Разделяем звук на партии. Можно добавить следующую песню, пока идёт обработка.':ts.length===1?'Первая песня готова. Добавьте вторую кнопкой «＋ Добавить песни» или перетащите её сюда.':'<div><strong>Сравните темп и нажмите ▶ рядом с BPM.</strong> Точкой отмечены выбранные партии. «Музыка» включает всё, кроме голоса. После изменений нажмите «Слушать».</div>'
- return
+  const tracks=state.ts
+  const ready=tracks.filter(track=>track.status==='ok').length
+  const pending=tracks.some(track=>!['ok','error'].includes(track.status))
+  $('guide').textContent=pending?'Можно добавить следующую песню, пока идёт обработка.':
+    ready===1&&tracks.length===1?'Первая песня готова. Добавьте вторую, чтобы собрать мэшап.':''
+  return
  }
- $('save').hidden=step<4
- let info=[
- ['Послушай первую партию','Нажми «Слушать» внизу. Вместо голоса здесь звучит синтезатор. Точкой отмечено всё, что слышно.'],
- ['Добавь музыку второй песни','На дорожке 02 нажми «Музыка». Вместе зазвучат ударные, бас и остальные инструменты без второго голоса.'],
- ['Убери ударные','Нажми «Ударные» на дорожке 02. Барабаны исчезнут, бас и перегруз останутся.'],
- ['Смени перегруз на эмбиент','Нажми на правую половину нижней волны. Там начинается мягкая часть. Вертикальная черта показывает начало.'],
- ['Первый мэшап готов','Теперь попробуй свои файлы. Первой добавь песню с голосом, второй — с музыкой. После обработки выбери предложенный темп и нажми ▶.']
- ][step]
- $('guide').innerHTML='<div style="flex:1;min-width:220px"><small>'+(step<4?'УРОК　'+(step+1)+' / 4':'ГОТОВО　✓')+'</small>　<strong>'+info[0]+'</strong><p>'+info[1]+'</p></div>'+(step===4?'<button class=primary onclick="leave()">К своим песням →</button>':'')+'<button onclick="resetDemo()">Сначала</button>'
- let second=rows.children[1],wave=second.querySelector('canvas')
- play.classList.toggle('target',step===0)
- rows.querySelectorAll('.parts button,.parts input').forEach(el=>el.disabled=step<4)
- rows.querySelectorAll('canvas').forEach(el=>{if(step<4)el.onclick=null})
- if(step===1||step===2){
- let el=second.querySelectorAll('.parts button')[step===1?4:1]
- el.disabled=busy;el.classList.add('target')
- el.onclick=()=>{state.ts[1].mask=step===1?14:12;step++;invalidate();render(false)}
- }
- if(step===3){
- wave.title='Нажми справа, чтобы перейти к эмбиенту';wave.classList.add('target');wave.tabIndex=0;wave.setAttribute('role','button');wave.setAttribute('aria-label','Начать с эмбиента')
- let go=()=>{if(busy)return;state.ts[1].a=16;step++;invalidate();render(false)}
- wave.onclick=e=>{if(e.offsetX<wave.clientWidth/2){notice.textContent='Чуть правее, после середины волны.';return}go()}
- wave.onkeydown=e=>{if(e.key==='Enter')go()}
- let ctx=wave.getContext('2d');ctx.fillStyle='#ff986b44';ctx.fillRect(600,0,600,96);ctx.fillStyle='#111';ctx.fillRect(604,0,222,40);ctx.fillStyle='#fff';ctx.font='bold 26px Arial';ctx.fillText('Эмбиент →',618,29)
- }
+ const lessons=[
+  ['Послушайте первую песню','Нажмите «Слушать», чтобы запустить учебный микс.','play'],
+  ['Выберите партии','Попробуйте включить или выключить вокал, ударные, бас и остальные инструменты.','parts'],
+  ['Настройте темп','BPM — число ударов в минуту. Попробуйте изменить число. Скорость песен с отметкой «В темп» изменится.','tempo'],
+  ['Выберите фрагмент','Нажмите на волну, чтобы выбрать начало. Длительность можно изменить рядом с темпом.','wave'],
+  ['Сохраните результат','Нажмите «Сохранить микс»: WAV можно скачать или загрузить на Google Диск.','save'],
+  ['Всё готово','Попробуйте собрать мэшап из своих песен.','finish']
+ ];
+ document.querySelectorAll('.lessonFocus').forEach(el=>el.classList.remove('lessonFocus','target'));
+ const [title,description,target]=lessons[step];
+ $('guide').innerHTML='<div style="flex:1;min-width:220px"><small>ШАГ '+(step+1)+' / '+lessons.length+'</small><strong id=lessonHeading tabindex=-1>　'+title+'</strong><p>'+description+'</p></div><button onclick="lessonStep(-1)" '+(!step?'disabled':'')+'>Назад</button>'+(step<lessons.length-1?'<button class=primary onclick="lessonStep(1)">Далее</button>':'<button class=primary onclick="leave()">К своим песням</button>');
+ let focus=target==='parts'?rows.children[1]?.querySelector('.parts'):target==='wave'?rows.children[1]?.querySelector('canvas'):$(target);
+ if(focus)focus.classList.add('target','lessonFocus');
+
 }
 
-let state=JSON.parse(localStorage.styk||'null')||{ts:[],bpm:120,len:8},historyList=[],stored=null,version=0,url='',busy=false
+let state=JSON.parse(localStorage.styk||'null')||{ts:[],bpm:120,len:8},historyList=[],stored=null,version=0,url='',busy=false,dirty=false
 const prefix='styk.web.mix.'
 function remember(project){
  if(lesson||!project.ts.some(t=>t.id))return true
@@ -476,15 +518,20 @@ function remember(project){
   return false
  }
 }
+function canLeaveEditor(){
+ if(uploading){notice.textContent='Дождитесь обработки песен.';return false}
+ return !dirty||!state.ts.some(t=>t.status==='ok')||confirm('Выйти из редактора? Несохранённые изменения пропадут.')
+}
 function homePage(){
- if(uploading){notice.textContent='Дождитесь загрузки файлов.';return}
- invalidate();state={ts:[],bpm:120,len:8};stored=null;historyList=[];notice.textContent='';draw();window.scrollTo(0,0)
+ if(!canLeaveEditor())return
+ invalidate();state={ts:[],bpm:120,len:8};stored=null;historyList=[];dirty=false
+ notice.textContent='';$('saveStatus').textContent='';draw();window.scrollTo(0,0)
 }
 function library(){
  const list=$('mixList')
  list.replaceChildren()
  const records=Object.keys(localStorage).filter(k=>k.startsWith(prefix)).map(k=>JSON.parse(localStorage[k])).sort((a,b)=>b.updated-a.updated)
- if(!records.length)list.textContent='Здесь появятся ваши миксы. После сохранения на Google Диск микс появится здесь.'
+ if(!records.length)list.textContent='Здесь появятся ваши миксы. Микс появится здесь после сохранения WAV.'
  for(let record of records){
   let mix=JSON.parse(record.data)
   let item=document.createElement('div')
@@ -494,13 +541,13 @@ function library(){
   item.querySelector('strong').textContent=title
   item.querySelector('small').textContent=new Date(record.updated).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'})+' · '+mix.bpm+' BPM'
   item.querySelector('.openMix').onclick=()=>{
-   $('mixes').close();invalidate();notice.textContent='';state=mix;stored=null;historyList=[]
+   $('mixes').close();invalidate();notice.textContent='';state=mix;stored=null;historyList=[];dirty=false
    for(let t of state.ts)if(t.status!=='ok'&&t.status!=='error')poll(t)
    draw()
   }
-  if(mix.driveId){
+  if(mix.wavDriveId||mix.driveId){
    const link=document.createElement('a')
-   link.href='https://drive.google.com/open?id='+encodeURIComponent(mix.driveId)
+   link.href='https://drive.google.com/open?id='+encodeURIComponent(mix.wavDriveId||mix.driveId)
    link.target='_blank';link.rel='noopener';link.innerHTML=icon('external-link')+'На Диске'
    item.append(link)
   }
@@ -516,7 +563,7 @@ function library(){
  if(!$('mixes').open)$('mixes').showModal()
  syncFx()
 }
-let uploading=false
+let uploading=false, uploadQueue=[]
 if(!lesson&&localStorage.styk){
  if(remember(state))localStorage.removeItem('styk')
  state={ts:[],bpm:120,len:8}
@@ -597,7 +644,7 @@ function analog(){
 
 function paintLed(){
  const time=pose*.48,w=576,h=440
- const green='#acff5b',silver='#d4f4c5',pink='#ff74bc',blue='#748bff',amber='#ff9f4a'
+ const green='#acff5b',silver='#d4f4c5',pink='#78b65e',blue='#548e49',amber='#82c45b'
  const marks=[]
 
  function pixel(x,y,r,color,alpha){
@@ -750,8 +797,15 @@ document.addEventListener('keydown',e=>{
 function invalidate(){version++;player.pause();player.removeAttribute('src');if(url)URL.revokeObjectURL(url);url='';seek.value=0;rows.style.setProperty('--playhead','0%');clock.textContent='0:00'}
 function change(fn){
  $('saveStatus').textContent=''
-historyList.push({...structuredClone(state),solo:undefined});if(historyList.length>30)historyList.shift();delete state.solo;fn();invalidate();draw()}
-function undo(){if(historyList.length){state=historyList.pop();state.ts.forEach(t=>{if(t.id&&t.status!=='ok'&&t.status!=='error')poll(t)});invalidate();draw()}}
+ dirty=!lesson
+ historyList.push({...structuredClone(state),solo:undefined});if(historyList.length>30)historyList.shift();delete state.solo;fn();invalidate();draw()}
+function undo(){if(historyList.length){const latest=new Map(state.ts.map(t=>[t.id,t]))
+ state=historyList.pop()
+ state.ts=state.ts.map(t=>{
+  if(!t.id||t.status==='ok'||t.status==='error')return t
+  return latest.get(t.id)||{...t,status:'error',error:'Добавьте файл повторно.'}
+ })
+ dirty=!lesson;invalidate();draw()}}
 function swap(){let prev=stored;stored=structuredClone(state);if(prev)change(()=>state=prev);else draw()}
 function clearAll(){if(state.ts.length&&confirm('Убрать все песни из микса? Файлы останутся на диске.'))change(()=>state.ts=[])}
 function bpmText(v){return Number(v.toFixed(1)).toLocaleString('ru-RU',{maximumFractionDigits:1})}
@@ -853,23 +907,43 @@ function preset(i){change(()=>{
  state.ts.forEach((t,j)=>{t.free=i===2&&j===1;t.sync=steady(t)&&!t.free;t.vol=i===2&&j===1?62:100;t.delay=t.pitch=0;pick(t)})
  let plan=tempoPlan();if(plan.target)setTempo(plan.target)
 })}
-function edit(i,fn){change(()=>{let t=state.ts[i],old=t.bpm;fn(t);if(t.bpm!==old)t.manualBpm=true})}
+function edit(i,fn){remix(()=>{let t=state.ts[i],old=t.bpm;fn(t);if(t.bpm!==old)t.manualBpm=true})}
 function active(){return state.ts.filter((t,i)=>(state.solo==null?!t.muted:state.solo===i)&&t.status==='ok'&&t.mask&&t.vol)}
-function duration(){let n=Math.min(600,...active().map(t=>(t.duration-t.a)/speed(t)+t.delay));return Math.min(n,state.len?state.len*240/state.bpm:600)}
+function duration(){const tracks=active();if(!tracks.length)return 0;const n=Math.min(600,...tracks.map(t=>(t.duration-t.a)/speed(t)+t.delay));return Math.min(n,state.len?state.len*240/state.bpm:600)}
 function tone(k){if(k==null)return '—';return 'До До♯ Ре Ми♭ Ми Фа Фа♯ Соль Ля♭ Ля Си♭ Си'.split(' ')[k%12]+(k>=12?' минор':' мажор')}
 let savingToDrive=false;
 let googleToken,googleLoading,driveClient;
 const webClientId=document.querySelector('meta[name=styk-google-client]').content;
+async function rememberCurrentProject(){
+ try{
+  if(lesson)return
+  const owner=state, savedVersion=version
+  owner.uid ||= crypto.randomUUID()
+  const project=structuredClone({...owner,solo:undefined,ts:owner.ts.filter(t=>t.status==='ok')});
+  await (await browserAudio).persist(project.ts);
+  if(!remember(project))throw new Error('Не удалось сохранить проект в браузере.');
+  if(owner===state&&savedVersion===version)dirty=false;
+ }catch(error){notice.textContent='Не удалось сохранить проект в браузере. WAV можно сохранить отдельно.'}
+}
+async function downloadMix(){
+ $('driveDialog').close()
+ if(await render(true))await rememberCurrentProject()
+}
+function displayDriveControls(){
+ const connected=Boolean(googleToken)
+ $('driveConnectRow').hidden=!webClientId||connected||!driveClient
+ $('driveConnect').hidden=$('driveConnectRow').hidden
+ $('driveNameRow').hidden=!connected
+ $('driveSave').hidden=!connected
+}
 function saveMix(){
  const dialog=$('driveDialog');
  $('driveName').value=state.title||state.ts.map(t=>t.name.replace(/\.[^.]+$/,'')).join(' × ').slice(0,120);
- $('driveConnect').hidden=!webClientId||Boolean(googleToken);
- $('driveSave').hidden=!googleToken;
- $('driveName').disabled=!googleToken;
- $('driveMessage').textContent=googleToken?'На Диск попадут настройки проекта. Аудио останется в браузере.':webClientId?'Войдите через Google, чтобы сохранить проект.':'Google Диск пока доступен только в локальной версии. Готовое аудио можно скачать кнопкой «Скачать WAV».';
+ displayDriveControls()
+ $('driveMessage').textContent=googleToken?'На Диск будет загружен готовый WAV-файл.':webClientId?'Войдите через Google, чтобы загрузить WAV на Диск.':'Вход Google не настроен. Скачайте WAV на устройство.';
  dialog.showModal();
  if(webClientId&&!googleLoading){
-  $('driveConnect').hidden=true;
+  $('driveMessage').textContent='Загружаем вход Google…';
   googleLoading=new Promise((resolve,reject)=>{
    const script=document.createElement('script');
    script.src='https://accounts.google.com/gsi/client';
@@ -881,51 +955,45 @@ function saveMix(){
     callback:response=>{
      if(response.error){$('driveMessage').textContent='Google не подтвердил доступ.';return;}
      googleToken=response.access_token;
-     $('driveConnect').hidden=true;$('driveSave').hidden=false;$('driveName').disabled=false;
-     $('driveMessage').textContent='На Диск попадут настройки проекта. Аудио останется в браузере.';
+     displayDriveControls();
+     $('driveMessage').textContent='На Диск будет загружен готовый WAV-файл.';
     },
     error_callback:()=>{$('driveMessage').textContent='Вход через Google не завершён.';},
    });
-   $('driveConnect').hidden=Boolean(googleToken);
+   displayDriveControls();
+   $('driveMessage').textContent=googleToken?'На Диск будет загружен готовый WAV-файл.':'Войдите через Google, чтобы загрузить WAV на Диск.';
   }).catch(()=>{googleLoading=undefined;$('driveMessage').textContent='Не удалось загрузить вход Google.';});
  }
 }
+$('driveDialog').addEventListener('cancel',event=>{if(savingToDrive)event.preventDefault()});
 $('driveConnect').addEventListener('click',event=>{
  event.preventDefault();
  if(driveClient)driveClient.requestAccessToken({prompt:'consent'});
 });
 $('driveForm').addEventListener('submit',async event=>{
  event.preventDefault();
- if(savingToDrive||!googleToken)return;
+ if(savingToDrive||!googleToken||save.disabled)return;
  const title=$('driveName').value.trim();
  if(!title)return;
  savingToDrive=true;
  $('driveSave').disabled=true;
- const project=structuredClone({...state,title,uid:state.uid||crypto.randomUUID(),solo:undefined});
- const fileId=project.driveId;
- delete project.driveId;
+ $('localWav').disabled=true;
+ $('driveMessage').textContent='Готовим WAV и загружаем на Google Диск…';
  try{
-  await (await browserAudio).persist(project.ts);
+  const engine=await browserAudio;
+  const output=await engine.renderMix({length:duration(),tracks:active().map(t=>({...t,parts:t.mask===16?['mix']:parts.filter((_,i)=>t.mask&(1<<i)),speed:speed(t)}))});
   const boundary=crypto.randomUUID();
-  const metadata=JSON.stringify({name:title+'.styk.json',mimeType:'application/json'});
-  const content=JSON.stringify({format:'styk-project',version:1,project});
-  const body='--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+metadata+'\r\n--'+boundary+'\r\nContent-Type: application/json\r\n\r\n'+content+'\r\n--'+boundary+'--\r\n';
-  const base='https://www.googleapis.com/upload/drive/v3/files';
-  const query='?uploadType=multipart&fields=id';
-  const headers={Authorization:'Bearer '+googleToken,'Content-Type':'multipart/related; boundary='+boundary};
-  let response=await fetch(base+(fileId?'/'+encodeURIComponent(fileId):'')+query,{method:fileId?'PATCH':'POST',headers,body});
-  if(fileId&&response.status===404)response=await fetch(base+query,{method:'POST',headers,body});
-  if(response.status===401){
-   googleToken=undefined;$('driveConnect').hidden=false;$('driveSave').hidden=true;
-   throw Error('Авторизация истекла. Войдите через Google ещё раз.');
-  }
-  if(!response.ok)throw Error('Google Диск не принял проект.');
-  project.driveId=(await response.json()).id;
-  Object.assign(state,{uid:project.uid,title,driveId:project.driveId});
-  if(remember(project))$('saveStatus').textContent='Сохранено на Google Диске';
+  const metadata=JSON.stringify({name:title+'.wav',mimeType:'audio/wav'});
+  const body=new Blob(['--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+metadata+'\r\n--'+boundary+'\r\nContent-Type: audio/wav\r\n\r\n',output,'\r\n--'+boundary+'--\r\n'],{type:'multipart/related; boundary='+boundary});
+  const response=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{Authorization:'Bearer '+googleToken,'Content-Type':'multipart/related; boundary='+boundary},body});
+  if(response.status===401){googleToken=undefined;displayDriveControls();throw Error('Авторизация истекла. Войдите через Google ещё раз.')}
+  if(!response.ok)throw Error('Не удалось загрузить WAV на Google Диск. Попробуйте ещё раз.');
+  state.title=title;state.wavDriveId=(await response.json()).id;
+  $('saveStatus').textContent='WAV сохранён на Google Диске';
+  rememberCurrentProject();
   $('driveDialog').close();
  }catch(error){$('driveMessage').textContent=error.message;}
- finally{savingToDrive=false;$('driveSave').disabled=false;}
+ finally{savingToDrive=false;$('driveSave').disabled=false;$('localWav').disabled=false;}
 });
 
 function goHome(){
@@ -936,22 +1004,32 @@ function setTrackValue(i,key,input){
  if(!Number.isFinite(input.valueAsNumber)){input.value=state.ts[i][key];return}
  edit(i,t=>t[key]=limit(input.valueAsNumber,+input.min,+input.max))
 }
+function trackProgress(t){
+ const status=t.status
+ if(typeof status!=='string')return ''
+ const percent=status.match(/(?:Загружаю модель|Разделяю партии) · (\d+)%/)
+ if(percent)return '<progress max=100 value="'+percent[1]+'" aria-label="Прогресс обработки">'+percent[1]+'%</progress>'
+ if(/^(Открываю|Готовлю|Подготавливаю|Загружаю)/.test(status))return '<progress aria-label="Идёт обработка"></progress>'
+ return ''
+}
 function deskRow(t,i){
  const action=(name,label,handler,pressed='')=>'<button title="'+label+'" aria-label="'+label+'" '+pressed+' onclick="'+handler+'">'+icon(name)+'</button>'
  const remove=action('trash-2','Убрать','change(()=>state.ts.splice('+i+',1))')
  const title='<div class=channelTop><span class=num>'+String(i+1).padStart(2,'0')+'</span><h2>'+esc(t.name)+'</h2></div>'
- if(t.status!=='ok')return '<section class=deskTrack><div class=channel>'+title+'<div class=channelActions>'+remove+'</div></div><p role=status>'+esc(t.error||t.status)+'</p></section>'
+ if(t.status!=='ok')return '<section class="deskTrack '+(t.status==='error'?'trackError':'')+'"><div class=channel>'+title+'<div class=channelActions>'+remove+'</div></div><div class=trackStatus><p role="'+(t.status==='error'?'alert':'status')+'">'+esc(t.error||t.status)+'</p>'+trackProgress(t)+'</div></section>'
  const muteAction=action(t.muted?'volume-2':'volume-x',t.muted?'Включить':'Выключить','mute('+i+')','aria-pressed="'+!!t.muted+'"')
- const soloAction=action('headphones',state.solo===i?'Вернуть микс':'Слушать отдельно','solo('+i+')','aria-pressed="'+(state.solo===i)+'"')
+ const soloAction=action('headphones',state.solo===i?'Вернуть все дорожки':'Слушать только эту песню','solo('+i+')','aria-pressed="'+(state.solo===i)+'"')
  const buttons=[...names,'Музыка','Оригинал'].map((label,j)=>{
   const bit=[1,2,4,8,14,16][j]
   const combo=bit>=14,pressed=combo?t.mask===bit:!!(t.mask&bit)
   const result=combo?(pressed?0:bit):(t.mask&15)^bit
   return '<button aria-pressed="'+pressed+'" onclick="edit('+i+',t=>t.mask='+result+')">'+label+'</button>'
  }).join('')
- const fields=[['vol','Громкость, %',0,160,1],['bpm','Исходный BPM',30,320,.1],['a','Начало в треке, с',0,t.duration,.01],['delay','Вступление, с',0,60,.01]].map(([key,label,min,max,step])=>'<label>'+label+'<input type=number min="'+min+'" max="'+max+'" step="'+step+'" value="'+Number(t[key].toFixed(2))+'" onchange="setTrackValue('+i+',\''+key+'\',this)"></label>').join('')
+ const field=(key,label,min,max,step,extra='')=>'<div class=trackField><span>'+label+'</span><span class=fieldControl><input aria-label="'+label+'" type=number min="'+min+'" max="'+max+'" step="'+step+'" value="'+Number(t[key].toFixed(2))+'" onchange="setTrackValue('+i+',\''+key+'\',this)">'+extra+'</span></div>'
+ const fields=field('vol','🔊 Громкость, %',0,160,1)+field('bpm','BPM дорожки',30,320,.1,'<button title="Разделить BPM пополам" onclick="scaleTrack('+i+',.5)">½</button><button title="Удвоить BPM" onclick="scaleTrack('+i+',2)">×2</button>')+field('a','Начало в песне, с',0,t.duration,.01,action('minus','Сдвинуть на удар назад','nudgeTrack('+i+',-1)')+action('plus','Сдвинуть на удар вперёд','nudgeTrack('+i+',1)'))+field('delay','Пауза перед дорожкой, с',0,60,.01)
+
  const sync='<label><input type=checkbox '+(t.sync?'checked':'')+' onchange="edit('+i+',t=>{t.sync=this.checked;t.free=!this.checked})">В темп</label>'
- return '<section class="deskTrack '+(t.muted?'muted':'')+'"><div class=channel>'+title+'<div class="line parts">'+buttons+'</div><div class=channelActions>'+muteAction+soloAction+remove+sync+'</div></div><div class=trackLane><div class=signal><canvas aria-label="Место дорожки в миксе" title="Перейти к этому месту микса" onclick="seekWave(event)"></canvas><span aria-hidden=true class=mixPlayhead></span></div><div class=trackFields>'+fields+'</div><div class=trackQuick>'+action('minus','Сдвинуть на удар назад','nudgeTrack('+i+',-1)')+action('plus','Сдвинуть на удар вперёд','nudgeTrack('+i+',1)')+'<button onclick="scaleTrack('+i+',.5)">½ BPM</button><button onclick="scaleTrack('+i+',2)">×2 BPM</button><small>≈ '+tone(t.key)+'</small></div></div></section>'
+ return '<section class="deskTrack '+(t.muted?'muted':'')+'"><div class=channel>'+title+'<div class="line parts">'+buttons+'</div><div class=channelActions>'+muteAction+soloAction+remove+sync+'</div></div><div class=trackLane><div class=signal><canvas aria-label="Место дорожки в миксе" title="Перейти к этому месту микса" onclick="seekWave(event)"></canvas><span aria-hidden=true class=mixPlayhead></span></div><div class=trackFields>'+fields+'</div><div class=trackQuick><small>Тональность: '+tone(t.key)+'</small></div></div></section>'
 }
 function nudgeTrack(i,dir){edit(i,t=>t.a=limit(t.a+dir*60/(t.sync?state.bpm:t.bpm||state.bpm)*speed(t),0,t.duration))}
 function scaleTrack(i,factor){edit(i,t=>{if(t.bpm)t.bpm=limit(t.bpm*factor,30,320)})}
@@ -973,22 +1051,23 @@ function drawDeskWave(t,i,n){
   const height=43*v/max
   for(let y=48-height;y<48+height;y+=5)g.fillRect(w*time/n,y,Math.max(1,Math.min(3,sampleWidth*.82)),3)
  })
+ const overlay=document.createElement('canvas');overlay.className='playedWave';overlay.setAttribute('aria-hidden','true');canvas.parentElement.appendChild(overlay);overlay.width=w;overlay.height=h;overlay.getContext('2d').drawImage(canvas,0,0);canvas.classList.add('unplayedWave')
 }
 
 function row(t,i){
  if(document.body.classList.contains('console')&&!lesson)return deskRow(t,i)
- let head='<div class=line><span class=num>'+String(i+1).padStart(2,0)+'</span><h2>'+esc(t.name)+'</h2><button class="right mute" aria-pressed="'+!!t.muted+'" onclick="mute('+i+')">'+(t.muted?'Включить':'Выключить')+'</button><button onclick="solo('+i+')">'+(state.solo===i?'Вернуть микс':'Слушать отдельно')+'</button><button onclick="change(()=>state.ts.splice('+i+',1))">Убрать</button></div>'
- if(t.status!=='ok')return '<section>'+head+'<p>'+esc(t.error||t.status)+'</p></section>'
+ let head='<div class=line><span class=num>'+String(i+1).padStart(2,0)+'</span><h2>'+esc(t.name)+'</h2><button class="right mute" aria-pressed="'+!!t.muted+'" onclick="mute('+i+')">'+(t.muted?'Включить':'Выключить')+'</button><button onclick="solo('+i+')">'+(state.solo===i?'Вернуть все дорожки':'Слушать только эту песню')+'</button><button onclick="change(()=>state.ts.splice('+i+',1))">Убрать</button></div>'
+ if(t.status!=='ok')return '<section class="'+(t.status==='error'?'trackError':'')+'">'+head+'<p role="'+(t.status==='error'?'alert':'status')+'">'+esc(t.error||t.status)+'</p>'+trackProgress(t)+'</section>'
  let btn=(s,m)=>'<button aria-pressed="'+(m===14?t.mask===14:m<16?!!(t.mask&m):t.mask===16)+'" class="'+((m===14?t.mask===14:t.mask&m)?'on':'')+'" onclick="edit('+i+',t=>t.mask='+(m>=14?'t.mask==='+m+'?0:'+m:'(t.mask&15)^'+m)+')">'+s+'</button>'
  return '<section class="'+(t.muted?'muted':'')+'">'+head+'<div class="line parts">'+names.map((s,j)=>btn(s,1<<j)).join('')+btn('Музыка',14)+btn('Оригинал',16)+'<label class=right>Громкость <input type=range min=0 max=160 value='+t.vol+' oninput="this.nextSibling.textContent=this.value+\'%\'" onchange="edit('+i+',t=>t.vol=+this.value)"><span>'+t.vol+'%</span></label></div>'+
  '<canvas title="Нажмите, чтобы выбрать начало" onclick="edit('+i+',t=>t.a=snap(t,event.offsetX/this.clientWidth*t.duration))"></canvas>'+
  '<div class=line>От '+fmt(t.a)+' из '+fmt(t.duration)+' <button onclick="edit('+i+',t=>t.a=Math.max(0,t.a-60/state.bpm*speed(t)))">− удар</button><button onclick="edit('+i+',t=>t.a=Math.min(t.duration-.1,t.a+60/state.bpm*speed(t)))">+ удар</button><label class=right><input type=checkbox '+(t.sync?'checked':'')+' onchange="edit('+i+',t=>{t.sync=this.checked;t.free=!this.checked})">В темп</label><small>≈ '+(t.bpm?bpmText(t.bpm):'?')+' BPM · '+(t.sync?motion(speed(t)):'исходная скорость')+' · ≈ '+tone(t.key)+'</small></div>'+
- '<details '+(t.open?'open':'')+' ontoggle="state.ts['+i+'] && (state.ts['+i+'].open=this.open)"><summary>Точно настроить начало, ритм и тональность</summary><div class=bar>'+[['a','Откуда, с',0,t.duration,.01],['delay','Задержка, с',0,60,.01],['bpm','Исходный BPM',30,320,.1]].map(([k,l,min,max,step])=>'<label>'+l+' <input type=number step='+step+' value='+Number(t[k].toFixed(2))+' onchange="edit('+i+',t=>t.'+k+'=limit(+this.value,'+min+','+max+'))"></label>').join('')+'<button onclick="edit('+i+',t=>{t.bpm=Math.max(30,t.bpm/2);t.manualBpm=true})">½ BPM</button><button onclick="edit('+i+',t=>{t.bpm=Math.min(320,t.bpm*2);t.manualBpm=true})">×2 BPM</button></div></details></section>'
+ '<details '+(t.open?'open':'')+' ontoggle="state.ts['+i+'] && (state.ts['+i+'].open=this.open)"><summary>Точно настроить начало, ритм и тональность</summary><div class=bar>'+[['a','Откуда, с',0,t.duration,.01],['delay','Задержка, с',0,60,.01],['bpm','BPM дорожки',30,320,.1]].map(([k,l,min,max,step])=>'<label>'+l+' <input type=number step='+step+' value='+Number(t[k].toFixed(2))+' onchange="edit('+i+',t=>t.'+k+'=limit(+this.value,'+min+','+max+'))"></label>').join('')+'<button onclick="edit('+i+',t=>{t.bpm=Math.max(30,t.bpm/2);t.manualBpm=true})">½ BPM</button><button onclick="edit('+i+',t=>{t.bpm=Math.min(320,t.bpm*2);t.manualBpm=true})">×2 BPM</button></div></details></section>'
 }
 function solo(i){if(state.solo===i)delete state.solo;else state.solo=i;invalidate();draw();if(!play.disabled)listen()}
 function draw(){
- document.body.classList.toggle('home',!lesson&&!state.ts.length);syncFx()
- if(!state.ts.length){stored=null;historyList=[];delete state.uid;delete state.title}
+ document.body.classList.toggle('home',!lesson&&!state.ts.length);document.body.classList.toggle('awaitingTracks',!lesson&&!state.ts.some(t=>t.status==='ok'));syncFx()
+ $('restoreTracks').hidden=Boolean(state.ts.length)||!historyList.length
  let ts=state.ts,live=active(),n=duration(),ok=live.length&&n>=1
  drop.hidden=!!ts.length;recipes.style.display=ts.length>=2&&ts.every(t=>t.status==='ok')?'flex':'none'
  back.disabled=!historyList.length;ab.disabled=!stored&&!ok;ab.innerHTML=stored?icon('git-compare')+'Сравнить с сохранённым':icon('bookmark')+'Запомнить вариант'
@@ -1015,29 +1094,39 @@ function draw(){
  if(melodic.length>1){let [a,b]=melodic,d=(root(b)-root(a)+18)%12-6
  if(d&&Math.abs(d)<=4&&Math.abs(a.pitch+d)<=12)warns.push('Попробуйте сдвинуть первую мелодическую партию на '+d+' полутонов. <button onclick="edit('+ts.indexOf(a)+',t=>t.pitch+='+d+');listen()">Послушать сдвиг</button>')}
  warning.innerHTML=warns.join(' ')
- play.disabled=busy||!ok;save.disabled=play.disabled||state.solo!=null
- msg.textContent=ts.length&&ts.every(t=>t.muted)&&state.solo==null?'Все дорожки выключены. Нажмите «Включить» рядом с песней.':state.solo!=null?'Слушаете отдельно песню '+(state.solo+1)+'. Для экспорта всех партий верните микс.':busy?'Собираю звук…':ok?'Длина '+fmt(n)+' · '+(live.length===1?'Звучит одна песня. Добавьте вторую или включите её партии.':desk?'Нажмите на волну, чтобы перейти к этому месту микса.':'Нажмите на волну, чтобы выбрать начало. Светлая область войдёт в микс.'):(live.length?'Сдвиньте начало левее.':ts.length?'Выберите партии после обработки.':'Добавьте песни по порядку или все сразу.')
+ play.disabled=busy||!ok;save.disabled=play.disabled||state.solo!=null||ts.some(t=>t.status!=='ok')
+ msg.textContent=ts.length&&ts.every(t=>t.muted)&&state.solo==null?'Все дорожки выключены. Нажмите «Включить» рядом с песней.':state.solo!=null?'Слушаете отдельно песню '+(state.solo+1)+'. Для экспорта всех партий верните микс.':busy?'Собираю звук…':ok?'Длина '+fmt(n)+' · '+(ts.length===1?'Звучит одна песня. Добавьте вторую.':live.length===1?'Звучит одна песня. Включите партии второй дорожки.':desk?'Нажмите на волну, чтобы перейти к этому месту микса.':'Нажмите на волну, чтобы выбрать начало. Светлая область войдёт в микс.'):(live.length?'Сдвиньте начало левее.':ts.length?'Выберите партии после обработки.':'Добавьте песни по порядку или все сразу.')
 }
-async function upload(list){if(uploading)return;uploading=true;try{await uploadBatch(list)}finally{uploading=false}}
-async function uploadBatch(list){
+function upload(list){
  notice.textContent=''
- for(let f of list){
- if(lesson){notice.textContent='Сначала выйдите из урока, затем перетащите песни в редактор.';return}if(state.ts.length>=3){notice.textContent='В миксе помещаются три песни. Уберите одну, чтобы добавить другую.';break}
- if(!f.size||f.size>100*1024**2){notice.textContent='Проверьте размер файла. Максимум 100 МБ.';continue}
- if(state.ts.some(t=>t.name===f.name&&t.size===f.size)&&!confirm('Эта песня уже есть. Добавить ещё раз?'))continue
- let t={name:f.name,size:f.size,status:'Открываю файл…',mask:[1,14,2][state.ts.length],vol:100,delay:0,pitch:0,a:0}
- if(state.ts.length===2&&state.ts[1].mask===14)state.ts[1].mask=12
- delete state.solo;state.ts.push(t);invalidate();draw()
-
- t.id=crypto.randomUUID().replaceAll('-','')
- try{
-  const audio=await browserAudio
-  const info=await audio.importTrack(f,t.id,message=>{t.status=message;if(state.ts.includes(t))draw()})
-  Object.assign(t,info)
-  if(state.ts.includes(t)){t.sync=steady(t);pick(t);t.sync=false;if(active().length===1&&t.bpm)state.bpm=limit(t.bpm,40,250);invalidate()}
- }catch(e){t.status='error';t.error=e.message}
- draw()
+ if(lesson){notice.textContent='Сначала выйдите из урока, затем добавьте песни в редактор.';return}
+ for(const f of list){
+  if(state.ts.length>=3){notice.textContent='В миксе помещаются три песни. Уберите одну, чтобы добавить другую.';break}
+  const t={name:f.name,size:f.size,status:'В очереди на обработку',mask:[1,14,0][state.ts.length],vol:100,delay:0,pitch:0,a:0}
+  delete state.solo;state.ts.push(t);dirty=true;invalidate()
+  if(!f.size||f.size>15*1024**2){t.status='error';t.error=!f.size?'Файл пустой. Выберите другую запись.':'Файл больше 15 МБ. Выберите файл меньшего размера.'}
+  else {t.id=crypto.randomUUID().replaceAll('-','');uploadQueue.push({f,t})}
  }
+ draw();processUploads()
+}
+async function processUploads(){
+ if(uploading)return
+ uploading=true
+ try{
+  while(uploadQueue.length){
+   const {f,t}=uploadQueue.shift()
+   if(!state.ts.includes(t))continue
+   t.status='Открываю файл…';draw()
+   try{
+    const audio=await browserAudio
+    const info=await audio.importTrack(f,t.id,message=>{t.status=message;if(state.ts.includes(t))draw()})
+    if(!state.ts.includes(t))continue
+    Object.assign(t,info)
+    t.sync=steady(t);pick(t);t.sync=false;if(active().length===1&&t.bpm)state.bpm=limit(t.bpm,40,250);invalidate()
+   }catch(e){if(state.ts.includes(t)){t.status='error';t.error=e.message||'Не удалось обработать файл. Попробуйте другую запись.'}}
+   draw()
+  }
+ }finally{uploading=false}
 }
 function poll(t){
  if(t.status!=='ok'){t.status='error';t.error='Добавьте файл повторно.';draw()}
@@ -1049,21 +1138,29 @@ document.ondragleave=()=>document.body.classList.remove('over')
 document.ondrop=e=>{e.preventDefault();document.body.classList.remove('over');upload([...e.dataTransfer.files])}
 async function render(download,pos=0){
  let v=version
- if(busy)return;if(!url){
+ if(busy||!active().length||duration()<1)return false;
+ if(!url){
  busy=true;draw();notice.textContent=''
  try{
 
  const engine=await browserAudio
  const output=await engine.renderMix({length:duration(),tracks:active().map(t=>({...t,parts:t.mask===16?['mix']:parts.filter((_,i)=>t.mask&(1<<i)),speed:speed(t)}))})
- if(v!==version)return
+ if(v!==version)return false
  url=URL.createObjectURL(output);player.src=url;if(pos>0&&pos<duration())player.currentTime=pos
- }catch(e){notice.textContent=e.message;return}finally{busy=false;draw()}
+ }catch(e){notice.textContent=e.message;return false}finally{busy=false;draw()}
  }
- if(download){let a=document.createElement('a');a.href=url;a.download='Стык.wav';a.click()}
+ if(download){
+  const link=document.createElement('a')
+  link.href=url
+  link.download=(state.title||'Стык')+'.wav'
+  link.click()
+  $('saveStatus').textContent='WAV скачан'
+  return true
+ }
  else player.play().catch(()=>notice.textContent='Нажмите «Слушать» ещё раз.')
 }
 function listen(){if(player.paused)render(false);else player.pause()}
-player.onplay=()=>{play.innerHTML=icon('pause')+'Пауза';if(lesson&&step===0){step++;draw()}};player.onpause=()=>play.innerHTML=icon('play')+'Слушать'
+player.onplay=()=>{play.innerHTML=icon('pause')+'Пауза'};player.onpause=()=>play.innerHTML=icon('play')+'Слушать'
 player.ontimeupdate=()=>{seek.value=1000*player.currentTime/(player.duration||1);clock.textContent=fmt(player.currentTime);rows.style.setProperty('--playhead',seek.value/10+'%')}
 seek.oninput=()=>{if(url)player.currentTime=player.duration*seek.value/1000}
 document.onkeydown=e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();play.click()}}

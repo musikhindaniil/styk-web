@@ -5,19 +5,36 @@ const runtime = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/';
 const model = 'https://huggingface.co/StemSplitio/htdemucs-onnx/resolve/d54ed9eb60e258ea82131c6ee14578628816456a/htdemucs_fp16weights.onnx';
 let engine;
 
-async function loadEngine() {
+async function loadEngine(onProgress) {
   const ort = await import(runtime + 'ort.wasm.min.mjs');
   ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
   ort.env.wasm.wasmPaths = runtime;
   const response = await fetch(model);
   if (!response.ok) throw new Error('Model HTTP ' + response.status);
-  const bytes = await response.arrayBuffer();
+  let bytes;
+  const total = Number(response.headers.get('content-length')) || 0;
+  if (response.body) {
+    const reader = response.body.getReader(), chunks = [];
+    let loaded = 0, lastReported = -1;
+    while (true) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      chunks.push(value); loaded += value.byteLength;
+      const marker = total ? Math.floor(100 * loaded / total) : Math.floor(loaded / 1024**2);
+      if (marker !== lastReported) { lastReported = marker; onProgress({stage: 'download', loaded, total}); }
+    }
+    bytes = new Uint8Array(loaded);
+    let offset = 0;
+    for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+    bytes = bytes.buffer;
+  } else bytes = await response.arrayBuffer();
+  onProgress({stage: 'prepare'});
   const session = await ort.InferenceSession.create(bytes, { executionProviders: ['wasm'], graphOptimizationLevel: 'disabled' });
   return { ort, session };
 }
 
 async function separate(channels, onProgress) {
-  engine ||= loadEngine().catch(error => { engine = undefined; throw error; });
+  engine ||= loadEngine(onProgress).catch(error => { engine = undefined; throw error; });
   const { ort, session } = await engine;
   const length = channels[0].length;
   const result = Object.fromEntries(sources.map(key => [key, [new Float32Array(length), new Float32Array(length)]]));
@@ -44,7 +61,7 @@ async function separate(channels, onProgress) {
     }
     tensor.dispose();
     output.dispose();
-    onProgress(Math.min(100, Math.round(100 * (start + count) / length)));
+    onProgress({stage: 'separate', percent: Math.min(100, Math.round(100 * (start + count) / length))});
     if (start + count >= length) break;
   }
   for (const pair of Object.values(result)) {
