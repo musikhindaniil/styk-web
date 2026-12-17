@@ -1,4 +1,4 @@
-function createOnboarding(getTracks) {
+function createOnboarding(getTracks, pauseMix) {
   const preference = 'styk.onboarding.real-mix.v1';
   const panel = document.getElementById('coach');
   const ring = document.getElementById('coachRing');
@@ -10,6 +10,21 @@ function createOnboarding(getTracks) {
   const locate = document.getElementById('coachLocate');
   const restart = document.getElementById('tour');
   const rows = document.getElementById('rows');
+  const topics = document.getElementById('coachTopics');
+  const example = document.getElementById('coachPractice');
+  const waiting = document.getElementById('coachWait');
+  const practicePlay = document.getElementById('practicePlay');
+  const practiceVoice = document.getElementById('practiceVoice');
+  const practiceBalance = document.getElementById('practiceBalance');
+  const overview = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+  let route = [];
+  let quick = false;
+  let firstImport = false;
+  let triedExample = false;
+  let practiceStep = 0;
+  let voiceEnabled = false;
+  let audioContext, previewBuffers, previewSources = [], gains = [];
+  let previewRevision = 0;
   let position = -1;
   let seen = false;
   let frame = 0;
@@ -29,47 +44,51 @@ function createOnboarding(getTracks) {
     ).slice(0, 2);
   }
 
-  function prepare() {
+  function preparationText() {
     const tracks = getTracks();
-    const picking = get('[data-coach="choose"]');
-    const add = get('[data-coach="add"]');
-    const auto = get('#autoBuild');
-    if (firstTwoRows().length >= 2) {
-      return { target: get('#play'), title: 'Две песни готовы',
-        text: 'В первой дорожке оставим голос, а во второй — музыку. Нажмите «Далее», чтобы начать.' };
-    }
-    if (!tracks.length) {
-      return { target: picking, title: 'Добавьте две песни',
-        text: 'Выберите песню с голосом и ещё одну для музыкального фона. Можно добавить их сразу.', waiting: true };
-    }
-    if (visible(auto) && !auto.disabled) {
-      return { target: auto, title: 'Соберите первый мэшап',
-        text: 'Нажмите «Собрать автоматически», чтобы подготовить короткий фрагмент из ваших песен.', waiting: true };
-    }
     const pending = tracks.findIndex(track => track.processing || !['ok', 'error', 'source'].includes(track.status));
-    if (pending >= 0) {
-      return { target: rows.children[pending]?.querySelector('.trackStatus') || rows.children[pending],
-        title: 'Готовим партии', text: 'Разделяем песню на голос, ударные, бас и остальные инструменты. Обработка продолжится, если закрыть подсказки.', waiting: true };
+    if (pending < 0) {
+      if (!tracks.length) return '';
+      if (tracks.some(track => track.status === 'source') && visible(get('#autoBuild'))) return 'Запустите автомэшап, когда будете готовы.';
+      return tracks.some(track => track.status === 'error') ? 'Проверьте файл с ошибкой.' : 'Добавьте вторую песню, чтобы собрать мэшап.';
     }
-    const failed = tracks.findIndex(track => track.status === 'error');
-    if (failed >= 0 && tracks.length >= 3) {
-      return { target: rows.children[failed], title: 'Замените файл с ошибкой',
-        text: 'Причина указана на дорожке. Уберите этот файл и добавьте другой.', waiting: true };
+    const status = tracks[pending].processing || tracks[pending].status;
+    if (status.startsWith('Загружаю модель')) return 'Первый запуск: скачивается модель.';
+    if (/^(Готовлю модель|Подготавливаю модель)/.test(status)) return 'Подготавливаем модель.';
+    if (status.startsWith('Разделяю партии')) return 'Разделяем на партии: дорожка '+(pending+1)+' из '+tracks.length+'.';
+    return 'Подготавливаем ваши песни.';
+  }
+
+  function updateWaiting() {
+    const ready = firstTwoRows().length >= 2;
+    waiting.hidden = !firstImport || triedExample || ready || !getTracks().length;
+    const message = preparationText();
+    if (!waiting.hidden) setText('#coachWaitStatus', message);
+    if (example.open) {
+      const status = get('#practiceOwnStatus');
+      status.hidden = !message && !ready;
+      setText('#practiceOwnStatus', ready ? 'Ваш мэшап готов к прослушиванию.' : message);
+      setText('#practiceOwn', ready ? 'К моим песням' : getTracks().length ? 'К обработке' : 'Добавить свои песни');
+    } else if (firstImport && ready && position < 0 && !get('dialog[open]')) {
+      firstImport = false;
+      remember();
+      startRoute([1], true);
     }
-    return { target: add, title: 'Добавьте ещё одну песню',
-      text: 'Для мэшапа нужно две дорожки. Добавьте ещё одну через эту кнопку.', waiting: true };
+  }
+
+  function setText(selector, value) {
+    const node = get(selector);
+    if (node.textContent !== value) node.textContent = value;
   }
 
   function stepInfo() {
-    const [first, second] = firstTwoRows();
+    const [first, second = first] = firstTwoRows();
     const inFirst = selector => first?.querySelector(selector);
     const inSecond = selector => second?.querySelector(selector);
-    switch (position) {
-      case 0:
-        return prepare();
+    switch (route[position]) {
       case 1:
-        return { target: get('#play'), title: 'Услышьте сочетание',
-          text: 'Запустите микс. «Пауза» оставляет позицию, а «Стоп» возвращает к началу.' };
+        return { target: get('#play'), title: quick ? 'Ваш мэшап готов' : 'Услышьте сочетание',
+          text: quick ? 'Нажмите «Слушать», чтобы услышать сочетание своих песен.' : 'Запустите микс. «Пауза» оставляет позицию, а «Стоп» возвращает к началу.' };
       case 2:
         return { target: inFirst('.parts button'), title: 'Оставьте голос первой песни',
           text: 'Подсвеченные партии звучат в миксе. Оставьте «Вокал» включённым и попробуйте выключить лишние партии.' };
@@ -107,7 +126,6 @@ function createOnboarding(getTracks) {
     }
   }
 
-  const last = 11;
   function remember() {
     seen = true;
     try { localStorage.setItem(preference, 'done'); } catch {}
@@ -126,10 +144,11 @@ function createOnboarding(getTracks) {
 
   function close() {
     if (position < 0) return;
-    remember();
     const restoreFocus = panel.contains(document.activeElement);
     document.body.classList.remove('coach-active');
     position = -1;
+    route = [];
+    quick = false;
     anchorKey = '';
     panel.hidden = ring.hidden = true;
     describe(null);
@@ -139,27 +158,143 @@ function createOnboarding(getTracks) {
       const fallback = visible(focusBefore) ? focusBefore : restart;
       fallback.focus({preventScroll: true});
     }
+    refresh();
   }
 
-  function start(manual = true) {
-    if (position >= 0 || (!manual && seen)) return;
+  function startRoute(steps, isQuick = false) {
     focusBefore = document.activeElement;
+    route = steps.filter(step => step !== 3 || firstTwoRows().length >= 2);
+    position = 0;
+    quick = isQuick;
+    anchorKey = '';
+    focusTitle = !isQuick;
     document.body.classList.add('coach-active');
-    focusTitle = manual;
-    position = firstTwoRows().length >= 2 ? 1 : 0;
     refresh();
+  }
+
+  function offerOnFirstImport() {
+    if (seen || firstImport) return;
+    firstImport = true;
+    triedExample = false;
+    refresh();
+  }
+
+  function openHelp() {
+    close();
+    if (!firstTwoRows().length) {
+      openExample();
+      return;
+    }
+    if (!topics.open) topics.showModal();
   }
 
   function changeStep(delta) {
-    const step = stepInfo();
-    if (delta > 0 && step?.waiting) return;
-    if (delta > 0 && position === last) {
+    if (position < 0) return;
+    if (delta > 0 && position === route.length - 1) {
       close();
       return;
     }
-    position = Math.max(0, Math.min(last, position + delta));
+    position = Math.max(0, Math.min(route.length - 1, position + delta));
     focusTitle = true;
     refresh();
+  }
+
+  const practiceCopy = [
+    ['Послушайте основу','Нажмите «Слушать пример». Это короткий музыкальный фрагмент.'],
+    ['Добавьте вокал','Включите «Вокал», чтобы услышать вторую партию поверх музыки.'],
+    ['Поменяйте баланс','Подвиньте ползунок в сторону голоса или музыки и послушайте разницу.']
+  ];
+
+  function drawPractice() {
+    const [heading, instruction] = practiceCopy[practiceStep];
+    setText('#practiceStep', 'Пример · '+(practiceStep+1)+' из '+practiceCopy.length);
+    setText('#coachPracticeTitle', heading);
+    setText('#practiceInstruction', instruction);
+    practiceVoice.hidden = practiceStep === 0;
+    get('#practiceBalanceLabel').hidden = practiceStep < 2;
+    get('#practiceBack').disabled = practiceStep === 0;
+    setText('#practiceNext', practiceStep === practiceCopy.length-1 ? 'Готово' : 'Далее');
+    practiceVoice.setAttribute('aria-pressed', String(voiceEnabled));
+  }
+
+  function openExample() {
+    if (example.open) return;
+    if (firstImport) triedExample = true;
+    if (topics.open) topics.close();
+    practiceStep = 0;
+    voiceEnabled = false;
+    practiceBalance.value = 50;
+    get('#practiceError').hidden = true;
+    drawPractice();
+    example.showModal();
+    refresh();
+  }
+
+  function updatePracticeLevels() {
+    if (!gains.length) return;
+    const mix = Number(practiceBalance.value) / 100;
+    const target = voiceEnabled ? [1-mix, mix] : [1, 0];
+    gains.forEach((gain,i) => gain.gain.setTargetAtTime(target[i],audioContext.currentTime,.025));
+  }
+
+  function stopPractice() {
+    previewRevision++;
+    for (const source of previewSources) {
+      source.stop();
+      source.disconnect();
+    }
+    for (const gain of gains) gain.disconnect();
+    previewSources = [];
+    gains = [];
+    practicePlay.disabled = false;
+    setText('#practicePlay','Слушать пример');
+  }
+
+  async function togglePractice() {
+    if (previewSources.length) { stopPractice(); return; }
+    const version = ++previewRevision;
+    practicePlay.disabled = true;
+    setText('#practicePlay','Готовим пример…');
+    get('#practiceError').hidden = true;
+    try {
+      const AudioEngine = window.AudioContext || window.webkitAudioContext;
+      if (!AudioEngine) throw new Error('AudioContext unavailable');
+      audioContext ||= new AudioEngine();
+      pauseMix();
+      const resume = audioContext.resume();
+      previewBuffers ||= Promise.all(['music','voice'].map(async name=>{
+        const response=await fetch(new URL('./demo/practice/'+name+'.m4a',document.baseURI));
+        if (!response.ok) throw new Error('Practice audio unavailable');
+        return audioContext.decodeAudioData(await response.arrayBuffer());
+      })).catch(error=>{ previewBuffers = null; throw error; });
+      const [,buffers] = await Promise.all([resume,previewBuffers]);
+      if (version!==previewRevision||!example.open) return;
+      const loopEnd=Math.min(...buffers.map(buffer=>buffer.duration));
+      const start=audioContext.currentTime+.04;
+      const mix=Number(practiceBalance.value)/100;
+      const initial=voiceEnabled?[1-mix,mix]:[1,0];
+      previewSources=buffers.map((buffer,i)=>{
+        const source=audioContext.createBufferSource();
+        const gain=audioContext.createGain();
+        gain.gain.value=initial[i];
+        gains.push(gain);
+        source.buffer=buffer;
+        source.loop=true;
+        source.loopEnd=loopEnd;
+        source.connect(gain).connect(audioContext.destination);
+        source.start(start);
+        return source;
+      });
+      setText('#practicePlay','Остановить пример');
+    } catch {
+      if (version===previewRevision) {
+        get('#practiceError').hidden=false;
+        setText('#practiceError','Не удалось открыть учебный звук. Нажмите «Слушать пример» ещё раз.');
+        setText('#practicePlay','Слушать пример');
+      }
+    } finally {
+      if (version===previewRevision) practicePlay.disabled=false;
+    }
   }
 
   function box(node, styles) {
@@ -215,6 +350,7 @@ function createOnboarding(getTracks) {
   }
 
   function update() {
+    updateWaiting();
     if (position < 0) return;
     const modalSkip = get('#coachModalSkip');
     if (modalSkip) modalSkip.hidden = !get('#driveDialog[open]');
@@ -223,17 +359,17 @@ function createOnboarding(getTracks) {
       describe(null);
       return;
     }
-    if (position > 0 && firstTwoRows().length < 2) position = 0;
+    if (!firstTwoRows().length) { close(); return; }
     const step = stepInfo();
     const stepTarget = step.target;
     const target = visible(stepTarget) ? stepTarget : null;
     panel.hidden = false;
-    stepLabel.textContent = 'Шаг ' + (position + 1) + ' из ' + (last + 1);
+    stepLabel.hidden = quick || route.length===1;
+    stepLabel.textContent = 'Шаг ' + (position + 1) + ' из ' + route.length;
     if (title.textContent !== step.title) title.textContent = step.title;
     if (text.textContent !== step.text) text.textContent = step.text;
     back.disabled = position === 0;
-    next.disabled = Boolean(step.waiting);
-    next.textContent = position === last ? 'Готово' : 'Далее';
+    next.textContent = position === route.length-1 ? 'Готово' : 'Далее';
     const key = position + ':' + step.title;
     if (key !== anchorKey) {
       anchorKey = key;
@@ -248,13 +384,57 @@ function createOnboarding(getTracks) {
   }
 
   function refresh() {
-    if (position < 0 || frame) return;
+    if (frame || (position < 0 && !firstImport && !example.open)) return;
     frame = requestAnimationFrame(() => {
       frame = 0;
       update();
     });
   }
 
+  get('#coachTry').addEventListener('click', openExample);
+  get('#coachDismissWait').addEventListener('click', () => {
+    firstImport=false;
+    waiting.hidden=true;
+    remember();
+  });
+  get('#coachOpenPractice').addEventListener('click', openExample);
+  document.querySelectorAll('[data-close-coach-dialog]').forEach(button => {
+    button.addEventListener('click',()=>button.closest('dialog').close());
+  });
+  topics.querySelectorAll('[data-coach-topic]').forEach(button=>{
+    button.addEventListener('click',()=>{
+      const topic=button.dataset.coachTopic;
+      topics.close();
+      startRoute(topic==='all'?overview:topic.split(',').map(Number));
+    });
+  });
+  example.addEventListener('close',()=>{
+    stopPractice();
+    refresh();
+  });
+  get('#practiceOwn').addEventListener('click',()=>{
+    example.close();
+    if (!getTracks().length) get('[data-coach="choose"]')?.focus({preventScroll:true});
+  });
+  get('#practiceBack').addEventListener('click',()=>{
+    if (practiceStep>0) { practiceStep--; drawPractice(); }
+  });
+  get('#practiceNext').addEventListener('click',()=>{
+    if (practiceStep===practiceCopy.length-1) example.close();
+    else { practiceStep++; drawPractice(); }
+  });
+  practicePlay.addEventListener('click',togglePractice);
+  practiceVoice.addEventListener('click',()=>{
+    voiceEnabled=!voiceEnabled;
+    drawPractice();
+    updatePracticeLevels();
+  });
+  practiceBalance.addEventListener('input',()=>{
+    voiceEnabled=true;
+    drawPractice();
+    updatePracticeLevels();
+  });
+  get('#play').addEventListener('click',()=>{if(quick)close();});
   back.addEventListener('click', () => changeStep(-1));
   next.addEventListener('click', () => changeStep(1));
   document.getElementById('coachSkip').addEventListener('click', () => close());
@@ -275,5 +455,5 @@ function createOnboarding(getTracks) {
   window.visualViewport?.addEventListener('scroll', refresh);
   const dialogs = new MutationObserver(refresh);
   document.querySelectorAll('dialog').forEach(dialog => dialogs.observe(dialog, {attributes: true, attributeFilter: ['open']}));
-  return {start, refresh, close};
+  return {openHelp, offerOnFirstImport, refresh};
 }

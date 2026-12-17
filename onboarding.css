@@ -38,3 +38,39 @@ body.coach-active #guide { display: none !important; }
 #coach button { min-height: 36px; padding: 6px 9px; }
 #coach button:focus-visible { outline: 2px solid #a9ff55; outline-offset: 2px; }
 #coach #coachNext:not(:disabled) { background: #a9ff55; color: #101810; }
+
+body:has(#coachWait:not([hidden])) #guide { display: none !important; }
+#coachWait {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin: 8px 0 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--edge, #445346);
+  background: var(--surface, #172018);
+}
+#coachWait[hidden], #coachPractice [hidden] { display: none !important; }
+#coachWaitStatus { margin: 0; }
+.coachWaitActions, .coachDialogHeading, .coachPracticeControls, .coachPracticeNav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.coachDialogHeading, .coachPracticeNav { justify-content: space-between; }
+.coachDialog {
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.coachTopicList { display: grid; gap: 6px; margin-top: 12px; }
+.coachTopicList button { text-align: left; }
+#coachPracticeTitle { margin-top: 12px; }
+#practiceStep { color: #b8ee8b; }
+#practiceBalanceLabel { flex-basis: 100%; }
+.practiceBalance { display: flex; align-items: center; gap: 8px; width: 100%; }
+.practiceBalance input { flex: 1; min-width: 0; }
+#practiceOwnStatus { margin: 10px 0; padding: 8px 0; border-top: 1px solid var(--edge, #4a574c); }
+.coachPracticeNav { margin-top: 14px; }

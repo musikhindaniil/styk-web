@@ -432,7 +432,12 @@ body .mixControls #tempoBox.tempoRecommendation {
   <polyline points="17 8 12 3 7 8" />
   <line x1="12" x2="12" y1="3" y2="15" /></svg>Выбрать песни</button><small>MP3, WAV, FLAC, M4A · от 1 секунды до 8 минут · до 15 МБ на файл. При первом запуске потребуется скачать модель (~166 МБ).</small><button type=button id=restoreTracks hidden onclick="undo()">Вернуть дорожку</button></div></div>
 <div id=previewBar hidden><small>ПРЕВЬЮ</small><button data-fx=1 onclick="showFx(1)">1　Волны</button><button data-fx=2 onclick="showFx(2)">2　Плазма</button><button data-fx=3 onclick="showFx(3)">3　Орбиты</button><button data-fx=4 onclick="showFx(4)">4　Кинескоп</button><button data-fx=5 onclick="showFx(5)">5　Тепловизор</button><button data-fx=6 onclick="showFx(6)">6　Аура</button><button data-fx=7 onclick="showFx(7)">7　LED</button><button data-fx=0 onclick="showFx(0)">Без анимации</button><button id=pauseFx onclick="paused=!paused;syncFx()">Ⅱ Пауза</button><button class=primary onclick="endFx(true)">Выбрать</button><button onclick="endFx(false)">Отмена</button></div>
-<div id=notice role=alert></div><div id=recipes class=bar><b>Начать с</b><button onclick="preset(0)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+<div id=notice role=alert></div>
+<aside id=coachWait hidden aria-label="Обработка песен">
+ <p id=coachWaitStatus role=status></p>
+ <div class=coachWaitActions><button type=button id=coachTry>Попробовать на примере</button><button type=button id=coachDismissWait>Пропустить</button></div>
+</aside>
+<div id=recipes class=bar><b>Начать с</b><button onclick="preset(0)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
   <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
   <line x1="12" x2="12" y1="19" y2="22" /></svg>Голос + музыка</button><button onclick="preset(1)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11.9 12.1 4.514-4.514" />
   <path d="M20.1 2.3a1 1 0 0 0-1.4 0l-1.114 1.114A2 2 0 0 0 17 4.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 17.828 7h1.344a2 2 0 0 0 1.414-.586L21.7 5.3a1 1 0 0 0 0-1.4z" />
@@ -483,6 +488,36 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 -->
+<dialog id=coachTopics class=coachDialog aria-labelledby=coachTopicsTitle>
+ <div class=coachDialogHeading><h2 id=coachTopicsTitle>Что подсказать?</h2><button type=button data-close-coach-dialog>Закрыть</button></div>
+ <div class=coachTopicList>
+  <button type=button data-coach-topic="1,2,3,4">Прослушивание и партии</button>
+  <button type=button data-coach-topic="5">Громкость дорожек</button>
+  <button type=button data-coach-topic="6,7">Темп и синхронизация</button>
+  <button type=button data-coach-topic="8,9,10">Начало и длина микса</button>
+  <button type=button data-coach-topic="11">Сохранение WAV</button>
+  <button type=button data-coach-topic="all">Весь обзор</button>
+  <button type=button id=coachOpenPractice>Учебный пример</button>
+ </div>
+</dialog>
+<dialog id=coachPractice class=coachDialog aria-labelledby=coachPracticeTitle>
+ <div class=coachDialogHeading><small id=practiceStep>Пример · 1 из 3</small><button type=button data-close-coach-dialog>Закрыть</button></div>
+ <h2 id=coachPracticeTitle></h2><p id=practiceInstruction></p>
+ <div id=practiceControls class=coachPracticeControls>
+  <button type=button class=primary id=practicePlay>Слушать пример</button>
+  <button type=button id=practiceVoice aria-pressed=false hidden>Вокал</button>
+  <label id=practiceBalanceLabel hidden>Баланс
+   <span class=practiceBalance><small>Музыка</small><input id=practiceBalance aria-label="Баланс музыки и вокала" type=range min=0 max=100 value=50><small>Вокал</small></span>
+  </label>
+ </div>
+ <p id=practiceError role=alert hidden></p>
+ <p id=practiceOwnStatus role=status hidden></p>
+ <div class=coachPracticeNav>
+  <button type=button id=practiceOwn>К моим песням</button>
+  <button type=button id=practiceBack>Назад</button>
+  <button type=button id=practiceNext>Далее</button>
+ </div>
+</dialog>
 <div id=coachRing aria-hidden=true hidden></div>
 <aside id=coach aria-labelledby=coachTitle hidden>
  <div id=coachStep></div>
@@ -502,7 +537,7 @@ const iconMarkup={"plus": "<svg class=\"uiIcon\" aria-hidden=\"true\" width=\"16
 function icon(name){return iconMarkup[name]}
 const $=id=>document.getElementById(id),parts=['vocals','drums','bass','other'],names=['Вокал','Ударные','Бас','Остальное'],limit=(x,a,b)=>Math.max(a,Math.min(x,b)),fmt=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0'),esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;'),player=new Audio()
 player.loop=true
-function enter(){ onboarding?.start() }
+function enter(){ onboarding?.openHelp() }
 function guide(){
  const pending=state.ts.some(track=>!['ok','error','source'].includes(track.status))
  $('guide').textContent=pending?'Можно добавить следующую песню, пока идёт обработка.':''
@@ -510,7 +545,7 @@ function guide(){
 
 let state=JSON.parse(localStorage.styk||'null')||{ts:[],bpm:120,len:8},historyList=[],stored=null,version=0,url='',busy=false,dirty=false
 const prefix='styk.web.mix.'
-const onboarding = typeof createOnboarding === 'function' ? createOnboarding(()=>state.ts) : null
+const onboarding = typeof createOnboarding === 'function' ? createOnboarding(()=>state.ts,()=>{player.pause();if(typeof stopOriginal==='function')stopOriginal()}) : null
 function remember(project){
  if(!project.ts.some(t=>t.id))return true
  project.uid ||= crypto.randomUUID()
@@ -1122,7 +1157,7 @@ function upload(list){
   if(!f.size||f.size>15*1024**2){t.status='error';t.error=!f.size?'Файл пустой. Выберите другую запись.':'Файл больше 15 МБ. Выберите файл меньшего размера.'}
   else {t.id=crypto.randomUUID().replaceAll('-','');uploadQueue.push({f,t});accepted=true}
  }
- draw();if(firstFiles&&accepted)onboarding?.start(false);processUploads()
+ draw();if(firstFiles&&accepted)onboarding?.offerOnFirstImport();processUploads()
 }
 async function processUploads(){
  if(uploading)return
