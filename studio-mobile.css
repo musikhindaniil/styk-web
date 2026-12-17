@@ -1,0 +1,63 @@
+/* The studio shares its mobile layout across themes; keep their palettes. */
+@media (max-width: 720px) {
+  body:not(.home) main {
+    width:100%;
+    padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right));
+  }
+  body:not(.home) main > header {gap:6px; flex-wrap:nowrap}
+  body:not(.home) main > header :is(small,.tagline) {display:none}
+  body:not(.home) main > header .brand {margin-right:auto; min-width:0}
+  body:not(.home) main > header :is(#tour,button[aria-label="Тема студии"]) {
+    display:inline-flex; justify-content:center; align-items:center;
+    width:44px; min-height:44px; padding:0; gap:0; font-size:0;
+  }
+  body:not(.home) main > header .uiIcon {flex:none}
+  body:not(.home) .workbench {grid-template-columns:minmax(0,1fr)}
+  body:not(.home) :is(.tracks,.mixControls,.deskTrack,.trackLane,.channel,.trackField,.fieldControl) {min-width:0}
+  body:not(.home) #rows h2 {min-width:0; overflow-wrap:anywhere}
+  body:not(.home) #rows canvas {display:block; width:100%; max-width:100%}
+  body.console:not(.home) #rows .playedWave {position:absolute}
+  body.console:not(.home) #rows .deskTrack {grid-template-columns:minmax(0,1fr)}
+  body.console:not(.home) #timelineRuler {display:none}
+  body.console:not(.home) #rows .channel {border-inline:0}
+  body:not(.home) #rows .parts {
+    display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px;
+  }
+  body:not(.home) #rows .parts button {
+    min-width:0; min-height:42px; padding-inline:4px;
+    justify-content:center; text-align:center; font-size:clamp(11px,3vw,13px);
+  }
+  body:not(.home) #rows .parts label {grid-column:1/-1; margin-inline:0}
+  body:not(.home) #recipes {gap:6px; flex-wrap:wrap}
+  body:not(.home) #recipes b {flex-basis:100%}
+  body:not(.home) #recipes button {
+    flex:1 1 9rem; min-width:0; min-height:40px; margin:0; justify-content:center;
+  }
+  body:not(.home) #autoMix .line {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch;
+  }
+  body:not(.home) #autoMix .line > label {grid-column:1/-1}
+  body:not(.home) #autoMix .line > button {
+    min-width:0; margin-inline:0; min-height:42px; justify-content:center;
+    padding-inline:6px; text-align:center;
+  }
+  body:not(.home) #autoListen[hidden] + #autoBuild {grid-column:1/-1}
+  body:not(.home) .mixControls :is(select,input[type="range"]) {max-width:100%; min-width:0}
+  body:not(.home) #saveStatus + footer {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 44px auto minmax(0,1fr);
+    gap:6px; align-items:center; bottom:0;
+    padding:8px 8px max(8px,env(safe-area-inset-bottom));
+  }
+  body:not(.home) #saveStatus + footer :is(#play,#save,button[aria-label="Стоп"]) {
+    min-height:44px; min-width:0; margin:0; padding:4px;
+    justify-content:center; gap:4px; font-size:clamp(11px,2.85vw,14px);
+    text-align:center;
+  }
+  body:not(.home) #saveStatus + footer #play {grid-area:1 / 1}
+  body:not(.home) #saveStatus + footer button[aria-label="Стоп"] {grid-area:1 / 2; font-size:0; gap:0}
+  body:not(.home) #saveStatus + footer #clock {grid-area:1 / 3; justify-self:center; font-size:12px}
+  body:not(.home) #saveStatus + footer #save {grid-area:1 / 4}
+  body:not(.home) #saveStatus + footer #seek {grid-area:2 / 1 / 3 / 4; width:100%; min-width:0; margin:0}
+  body:not(.home) #saveStatus + footer label {grid-area:2 / 4; justify-self:end; font-size:12px; white-space:nowrap}
+}
