@@ -389,6 +389,15 @@ body .mixControls #tempoBox.tempoRecommendation {
 .mixLength #mixSeconds{width:72px}
 .mixLength #mixLengthStatus{font-size:12px;margin:0;color:var(--muted,#aeb7c2)}
 .mixLength #mixLengthStatus:empty{display:none}
+.mixHeader .mixToolbar{margin:0}
+body.awaitingTracks .workbench .mixControls{display:block!important}
+body.awaitingTracks .mixControls :is(.bpmbar,.mixLength,.mixExtras){display:none}
+@media(max-width:760px){
+ body:not(.home) .workbench{display:flex;flex-direction:column;align-items:stretch}
+ body:not(.home) .workbench .mixControls{display:contents!important}
+ .mixHeader{order:-1}
+ .mixOptions{min-width:0}
+}
 </style>
 <link rel=stylesheet href="./onboarding.css">
 <main>
@@ -398,7 +407,7 @@ body .mixControls #tempoBox.tempoRecommendation {
   <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></svg>Обучение</button><button aria-label="Тема студии" title="Тема студии" onclick="settings.showModal()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
   <circle cx="12" cy="12" r="3" /></svg>Тема студии</button></header>
 <dialog id=driveDialog aria-labelledby=driveTitle>
-<link rel=stylesheet href="./focus.css?v=2">
+<link rel=stylesheet href="./focus.css?v=3">
  <form id=driveForm>
   <div class=line><h2 id=driveTitle>Сохранить микс</h2><button type=button class=right onclick="if(!savingToDrive)driveDialog.close()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" />
   <path d="m6 6 12 12" /></svg>Закрыть</button></div>
@@ -444,12 +453,6 @@ body .mixControls #tempoBox.tempoRecommendation {
 </div>
 </dialog><div id=guide aria-live=polite></div>
 <input hidden type=file id=files multiple accept="audio/*,.flac,.m4a,.ogg">
-<div class=bar><button data-coach=add onclick="files.click()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
-  <path d="M12 5v14" /></svg>Добавить песни</button><button onclick="undo()" id=back title="Отменить" aria-label="Отменить"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5" />
-  <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /></svg></button><button onclick="swap()" id=ab>Запомнить вариант</button><button id=saveMixButton class=right onclick="saveMix()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
-  <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
-  <path d="M7 3v4a1 1 0 0 0 1 1h7" /></svg>Сохранить микс</button><button id=toHome onclick="homePage()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7" />
-  <path d="M19 12H5" /></svg>На главную</button></div>
 <div id=drop><canvas id=lcd aria-hidden=true width=288 height=144 hidden></canvas><div id=dropContent><svg id=focusWave class=focusOnly aria-hidden=true viewBox="0 0 1000 208" fill="none" preserveAspectRatio="none">
  <defs><linearGradient id=focusSpectrum><stop stop-color="#87a5ff" stop-opacity="0"/><stop offset=".22" stop-color="#849aff"/><stop offset=".48" stop-color="#baa6ff"/><stop offset=".75" stop-color="#d69add"/><stop offset="1" stop-color="#b695f1" stop-opacity="0"/></linearGradient></defs>
  <g stroke="url(#focusSpectrum)" stroke-width="1.2" stroke-linecap="round"></g>
@@ -466,30 +469,12 @@ body .mixControls #tempoBox.tempoRecommendation {
  <div class=coachWaitActions><button type=button id=coachTry>Попробовать на примере</button><button type=button id=coachDismissWait>Пропустить</button></div>
 </aside>
 
-<section id=autoMix hidden aria-labelledby=autoTitle>
- <h2 id=autoTitle>Автомэшап</h2>
- <p>Голос первой песни поверх музыки второй.</p>
- <div class=line>
-  <label>Длина <select id=autoBars><option value="30">30 секунд</option><option value="60">1 минута</option><option value="120">2 минуты</option><option value="0">Полные песни</option></select></label>
-  <button class=primary id=autoListen hidden onclick="playAutoMix()">Слушать мэшап</button>
-  <button class=primary id=autoBuild onclick="buildAutoMix()">Собрать автоматически</button>
-  <button id=autoOriginalA hidden onclick="listenOriginal(state.autoIds[0])">Оригинал 1</button>
-  <button id=autoOriginalB hidden onclick="listenOriginal(state.autoIds[1])">Оригинал 2</button>
- </div>
- <p id=autoMessage role=status></p>
-</section>
-<div id=recipes class=bar><b>Начать с</b><button onclick="preset(0)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
-  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-  <line x1="12" x2="12" y1="19" y2="22" /></svg>Голос + музыка</button><button onclick="preset(1)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11.9 12.1 4.514-4.514" />
-  <path d="M20.1 2.3a1 1 0 0 0-1.4 0l-1.114 1.114A2 2 0 0 0 17 4.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 17.828 7h1.344a2 2 0 0 0 1.414-.586L21.7 5.3a1 1 0 0 0 0-1.4z" />
-  <path d="m6 16 2 2" />
-  <path d="M8.2 9.9C8.7 8.8 9.8 8 11 8c2.8 0 5 2.2 5 5 0 1.2-.8 2.3-1.9 2.8l-.9.4A2 2 0 0 0 12 18a4 4 0 0 1-4 4c-3.3 0-6-2.7-6-6a4 4 0 0 1 4-4 2 2 0 0 0 1.8-1.2z" />
-  <circle cx="11.5" cy="12.5" r=".5" fill="currentColor" /></svg>Свой бит + гитары</button><button onclick="preset(2)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13a2 2 0 0 0 2-2V7a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0V4a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0v-4a2 2 0 0 1 2-2" /></svg>Голос + атмосфера</button><button onclick="preset(3)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 14 4 4-4 4" />
-  <path d="m18 2 4 4-4 4" />
-  <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22" />
-  <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" />
-  <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" /></svg>Поменять роли</button></div>
-<div class=workbench><div class=tracks><div id=timelineRuler class=timelineRuler></div><div id=rows></div><div id=warning></div></div><aside class=mixControls><h2>Микс</h2><div class=bpmbar><label for=tempo>BPM микса</label><button aria-label="Уменьшить темп" onclick="manualTempo(state.bpm-1)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></button><input id=tempo aria-label="BPM микса" type=number step=0.1 min=40 max=250 onchange="manualTempo(this.valueAsNumber)"><button aria-label="Увеличить темп" onclick="manualTempo(state.bpm+1)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+<div class=workbench><div class=tracks><div id=timelineRuler class=timelineRuler></div><div id=rows></div><div id=warning></div></div><aside class=mixControls><div class=mixHeader><h2>Микс</h2><div class="bar mixToolbar"><button data-coach=add onclick="files.click()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg>Добавить песни</button><button onclick="undo()" id=back title="Отменить" aria-label="Отменить"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5" />
+  <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /></svg></button><button onclick="swap()" id=ab>Запомнить вариант</button><button id=saveMixButton class=right onclick="saveMix()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+  <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
+  <path d="M7 3v4a1 1 0 0 0 1 1h7" /></svg>Сохранить микс</button><button id=toHome onclick="homePage()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" /></svg>На главную</button></div></div><div class=mixOptions><div class=bpmbar><label for=tempo>BPM микса</label><button aria-label="Уменьшить темп" onclick="manualTempo(state.bpm-1)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></button><input id=tempo aria-label="BPM микса" type=number step=0.1 min=40 max=250 onchange="manualTempo(this.valueAsNumber)"><button aria-label="Увеличить темп" onclick="manualTempo(state.bpm+1)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
   <path d="M12 5v14" /></svg></button><input type=range id=slider min=40 max=250 step=0.1 aria-label="Ползунок темпа" oninput="tempo.value=this.value" onchange="manualTempo(+this.value)"><small>Темп меняется с сохранением высоты звука</small></div><div id=tempoBox class=tempoRecommendation hidden>
  <strong id=tempoRecommendation aria-live=polite></strong>
  <button id=tempoApply class=primary type=button onclick="applyRecommendedTempo()">Применить к дорожкам</button>
@@ -514,7 +499,30 @@ body .mixControls #tempoBox.tempoRecommendation {
   <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
   <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
   <path d="M7 12h10" /></svg>Подобрать начало</button><button type=button onclick="resetTempoSync()">Исходные скорости</button></div></details>
-</aside></div>
+<section id=autoMix hidden aria-labelledby=autoTitle>
+ <h2 id=autoTitle>Автомэшап</h2>
+ <p>Голос первой песни поверх музыки второй.</p>
+ <div class=line>
+  <label>Длина <select id=autoBars><option value="30">30 секунд</option><option value="60">1 минута</option><option value="120">2 минуты</option><option value="0">Полные песни</option></select></label>
+  <button class=primary id=autoListen hidden onclick="playAutoMix()">Слушать</button>
+  <button class=primary id=autoBuild onclick="buildAutoMix()">Собрать</button>
+  <button id=autoOriginalA hidden onclick="listenOriginal(state.autoIds[0])">Оригинал 1</button>
+  <button id=autoOriginalB hidden onclick="listenOriginal(state.autoIds[1])">Оригинал 2</button>
+ </div>
+ <p id=autoMessage role=status></p>
+</section>
+<div id=recipes class=bar><b>Начать с</b><button onclick="preset(0)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+  <line x1="12" x2="12" y1="19" y2="22" /></svg>Голос + музыка</button><button onclick="preset(1)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11.9 12.1 4.514-4.514" />
+  <path d="M20.1 2.3a1 1 0 0 0-1.4 0l-1.114 1.114A2 2 0 0 0 17 4.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 17.828 7h1.344a2 2 0 0 0 1.414-.586L21.7 5.3a1 1 0 0 0 0-1.4z" />
+  <path d="m6 16 2 2" />
+  <path d="M8.2 9.9C8.7 8.8 9.8 8 11 8c2.8 0 5 2.2 5 5 0 1.2-.8 2.3-1.9 2.8l-.9.4A2 2 0 0 0 12 18a4 4 0 0 1-4 4c-3.3 0-6-2.7-6-6a4 4 0 0 1 4-4 2 2 0 0 0 1.8-1.2z" />
+  <circle cx="11.5" cy="12.5" r=".5" fill="currentColor" /></svg>Свой бит + гитары</button><button onclick="preset(2)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13a2 2 0 0 0 2-2V7a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0V4a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0v-4a2 2 0 0 1 2-2" /></svg>Голос + атмосфера</button><button onclick="preset(3)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 14 4 4-4 4" />
+  <path d="m18 2 4 4-4 4" />
+  <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22" />
+  <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" />
+  <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" /></svg>Поменять роли</button></div>
+</div></aside></div>
 <div id=msg class=screen aria-live=polite></div><p id=saveStatus role=status></p>
 <footer><button class=primary id=play onclick="listen()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3" /></svg>Слушать</button><button title="Стоп" aria-label="Стоп" onclick="stopOriginal();player.pause();player.currentTime=0"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /></svg>Стоп</button><input type=range id=seek min=0 max=1000 value=0 aria-label="Позиция"><span id=clock class=thin>0:00</span><label><input type=checkbox checked onchange="player.loop=this.checked">Повтор</label><button id=save aria-label="Сохранить микс" title="Сохранить микс" onclick="saveMix()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
   <polyline points="7 10 12 15 17 10" />
@@ -1243,13 +1251,14 @@ function trackProgress(t){
  return ''
 }
 function trackActions(t,i){
- const disabled=separating?' disabled':''
- if(t.status==='source')return '<div class=line><button onclick="listenOriginal(state.ts['+i+'].id)">Слушать оригинал</button><button'+disabled+' onclick="splitFull('+i+')">Разделить целиком</button></div>'
- if(t.fullDuration>t.duration+.05&&t.sourceAvailable)return '<button'+disabled+' onclick="splitFull('+i+')">Разделить целиком</button>'
+ const disabled=separating||busy?' disabled':''
+ const full='<button'+disabled+' title="Обработать всю песню. Это может занять несколько минут." onclick="splitFull('+i+')">Вся песня · '+fmt(t.fullDuration||t.duration||0)+'</button>'
+ if(t.status==='source')return '<div class=line><button onclick="listenOriginal(state.ts['+i+'].id)">Оригинал</button><button class=primary'+disabled+' onclick="splitFull('+i+',false)">Фрагмент для микса</button>'+full+'</div>'
+ if(t.fullDuration>t.duration+.05&&t.sourceAvailable)return full
  return ''
 }
 function trackStatus(t,i){
- const message=t.processing||(t.status==='source'?'Песня добавлена.':t.error||t.status)
+ const message=t.processing||(t.status==='source'?'Выберите, сколько аудио разделить.':t.error||t.status)
  return '<div class=trackStatus><p role="'+(t.status==='error'?'alert':'status')+'">'+esc(message)+'</p>'+trackProgress(t)+trackActions(t,i)+'</div>'
 }
 function deskRow(t,i){
@@ -1265,12 +1274,12 @@ function deskRow(t,i){
   const result=combo?(pressed?0:bit):(t.mask&15)^bit
   return '<button aria-pressed="'+pressed+'" onclick="edit('+i+',t=>t.mask='+result+')">'+label+'</button>'
  }).join('')
- const field=(key,label,min,max,step,extra='')=>'<div class=trackField data-coach-field="'+key+'"><span>'+label+'</span><span class=fieldControl><input aria-label="'+label+'" type=number min="'+min+'" max="'+max+'" step="'+step+'" value="'+Number(t[key].toFixed(2))+'" onchange="setTrackValue('+i+',\''+key+'\',this)">'+extra+'</span></div>'
+ const field=(key,label,min,max,step,extra='')=>'<div class=trackField data-coach-field="'+key+'"><span>'+label+'</span><span class=fieldControl><input aria-label="'+label+'" type=number min="'+min+'" max="'+max+'" step="'+step+'" value="'+Number((t[key]??0).toFixed(2))+'" onchange="setTrackValue('+i+',\''+key+'\',this)">'+extra+'</span></div>'
  const volume=field('vol','Громкость, %',0,160,1)
- const fields=field('bpm','BPM дорожки',30,320,.1,'<button title="Разделить BPM пополам" onclick="scaleTrack('+i+',.5)">½</button><button title="Удвоить BPM" onclick="scaleTrack('+i+',2)">×2</button>')+field('a','Начало во фрагменте, с',0,Math.max(0,t.duration-1),.01,action('minus','Сдвинуть на удар назад','nudgeTrack('+i+',-1)')+action('plus','Сдвинуть на удар вперёд','nudgeTrack('+i+',1)'))
+ const fields=field('bpm','BPM дорожки',30,320,.1,'<button title="Разделить BPM пополам" onclick="scaleTrack('+i+',.5)">½</button><button title="Удвоить BPM" onclick="scaleTrack('+i+',2)">×2</button>')+field('a','Начало, с',0,Math.max(0,t.duration-1),.01,action('minus','Сдвинуть на удар назад','nudgeTrack('+i+',-1)')+action('plus','Сдвинуть на удар вперёд','nudgeTrack('+i+',1)'))
 
  const sync='<label><input type=checkbox '+(t.sync?'checked':'')+' onchange="edit('+i+',t=>{t.sync=this.checked;t.free=!this.checked})">В темп</label>'
- const detail='<details class=studioAdvanced '+(t.open?'open':'')+' ontoggle="if(this.isConnected)state.ts['+i+'].open=this.open"><summary>Настройки дорожки'+trackEntrySummary(t)+'</summary><div class=trackFields>'+fields+eqFields(t,i)+'</div>'+trackEntryControl(t,i)+trackKeyLabel(t)+'<small>Фрагмент: '+fmt(t.sourceStart||0)+'–'+fmt((t.sourceStart||0)+t.duration)+'</small> '+trackActions(t,i)+'</details>'
+ const detail='<details class=studioAdvanced '+(t.open?'open':'')+' ontoggle="if(this.isConnected)state.ts['+i+'].open=this.open"><summary>Настройки дорожки'+trackEntrySummary(t)+'</summary><div class=trackFields>'+fields+field('delay','Задержка, с',0,60,.01)+eqFields(t,i)+'</div>'+trackKeyLabel(t)+'<small>Фрагмент: '+fmt(t.sourceStart||0)+'–'+fmt((t.sourceStart||0)+t.duration)+'</small> '+trackActions(t,i)+'</details>'
  return '<section class="deskTrack '+(t.muted?'muted':'')+'"><div class=channel>'+title+'<div class="line parts">'+buttons+'</div><div class=channelActions>'+muteAction+soloAction+remove+sync+'</div></div><div class=trackLane><div class=signal><canvas aria-label="Место дорожки в миксе" title="Перейти к этому месту микса" onclick="seekWave(event)"></canvas><span aria-hidden=true class=mixPlayhead></span></div><div class=trackMain>'+volume+detail+(t.processing?'<p role=status>'+esc(t.processing)+'</p>'+trackProgress(t):'')+'</div></div></section>'
 
 }
@@ -1364,7 +1373,7 @@ function drawAuto(){
  const result=state.autoIds?.length===2&&state.autoIds.every(id=>state.ts.some(t=>t.id===id&&t.status==='ok'))
  $('autoMix').hidden=(inputs.length<2&&!result)
  $('autoBuild').disabled=inputs.length<2||uploading||separating||busy
- $('autoBuild').textContent=result?'Собрать заново':'Собрать автоматически'
+ $('autoBuild').textContent=result?'Собрать заново':'Собрать'
  $('autoBuild').classList.toggle('primary',!result)
  $('autoBars').disabled=separating
  for(const id of ['autoListen','autoOriginalA','autoOriginalB'])$(id).hidden=!result
@@ -1389,7 +1398,7 @@ function proposeFragment(info,target,seconds){
 async function splitFragment(engine,track,range){
  const id=crypto.randomUUID().replaceAll('-','')
  const result=await engine.separateTrack(track.sourceId,id,range,message=>{
-  track.processing=message
+  track.processing=track.processingLabel?track.processingLabel+' · '+message:message
   if(state.ts.includes(track))draw()
  })
  return {...result,id}
@@ -1450,7 +1459,7 @@ function playAutoMix(){
  if(player.paused)render(false)
  else {player.currentTime=0;player.play().catch(()=>{})}
 }
-async function splitFull(i){
+async function splitFull(i,whole=true){
  const t=state.ts[i]
  if(!t?.sourceAvailable||separating||busy)return
  separating=true
@@ -1461,15 +1470,24 @@ async function splitFull(i){
   const info=engine.originalInfo(t.sourceId)
   if(!info)throw new Error('Добавьте исходный файл снова.')
   const sourcePosition=(t.sourceStart||0)+t.a
-  t.processing='Подготавливаю дорожку…'
+  const currentLength=duration()
+  const seconds=Math.max(30,currentLength||(requestedMixSeconds()<maxMixSeconds?requestedMixSeconds():30))
+  const range=whole?{start:0,end:info.duration}:proposeFragment(info,state.bpm,Math.min(seconds,maxMixSeconds))
+  t.processing=t.processingLabel=whole?'Вся песня · '+fmt(info.duration):'Фрагмент · '+fmt(range.end-range.start)
   draw()
-  const result=await splitFragment(engine,t,{start:0,end:info.duration})
+  const result=await splitFragment(engine,t,range)
   if(!state.ts.includes(t))return
   delete t.processing
+  delete t.processingLabel
   change(()=>{
    if(state.autoIds)state.autoIds=state.autoIds.map(id=>id===t.id?result.id:id)
    Object.assign(t,result)
-   if(previous)t.a=limit(sourcePosition,0,Math.max(0,t.duration-1))
+   if(!whole){
+    t.a=Math.max(0,range.at-result.sourceStart)
+    t.sync=range.sync
+    t.free=!range.sync
+    if(!t.mask)t.mask=14
+   }else if(previous)t.a=limit(sourcePosition,0,Math.max(0,t.duration-1))
    else {
     if(state.ts.filter(track=>track.status==='ok').length===1&&t.bpm)state.bpm=limit(t.bpm,40,250)
     pick(t)
@@ -1478,6 +1496,7 @@ async function splitFull(i){
  }catch(error){notice.textContent=error.message}
  finally{
   delete t.processing
+  delete t.processingLabel
   separating=false
   draw()
  }

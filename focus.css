@@ -298,3 +298,81 @@ body #settings .themeOption input{accent-color:#b4afff}
 body #settings .themeOption strong{display:block;font:600 14px/1.3 system-ui;color:var(--picker-ink)}
 body #settings .themeOption small{display:block;font:400 12px/1.3 system-ui;color:var(--picker-muted);overflow-wrap:anywhere}
 @media(max-width:360px){body #settings{padding:12px}body #settings .themeOption{gap:8px;padding:6px}}
+
+/* Put the controls beside the timeline and keep collapsed tracks shallow. */
+body.focus:not(.home) header{min-height:56px;padding:8px 0}
+body.console.focus .workbench{gap:12px;margin-top:10px}
+body.console.focus .mixControls{padding:12px}
+body.focus .mixHeader{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+body.focus .mixHeader h2{flex:1 0 100%;padding:0;margin:0;border:0}
+body.focus .mixHeader .mixToolbar{padding:0;margin:0 0 4px;gap:5px}
+body.console.focus .mixHeader .mixToolbar button{min-height:30px;padding:5px 8px;font-size:12px}
+body.focus .mixOptions{padding-top:6px}
+body.focus .mixControls .bpmbar{margin:0 0 8px;gap:5px}
+body.focus .mixControls .bpmbar input[type=number]{width:64px}
+body.focus .mixControls .mixLength{margin:6px 0;gap:5px}
+body.console.focus :is(#autoMix,#quality){padding:8px 10px;margin:8px 0;border-radius:11px}
+body.focus #autoMix h2{font-size:13px;margin:0}
+body.focus #autoMix>p:first-of-type{display:none}
+body.focus #autoMix #autoMessage:not(:empty){font-size:11px;margin-top:4px;line-height:1.35}
+body.focus #autoMix .line{display:flex;gap:4px;margin-top:6px}
+body.focus #autoMix .line label{display:flex;align-items:center;justify-content:space-between;flex-basis:100%;margin:0;font-size:12px}
+body.console.focus #autoMix :is(button,select){min-height:27px;padding:4px 6px;font-size:11px}
+body.focus #autoMix .line button{flex:1 1 42%}
+body.focus #autoMix #autoOriginalA{margin-left:0}
+body.focus #recipes{padding:0;gap:2px}
+body.focus #recipes b{display:none}
+body.focus #recipes button{justify-content:flex-start;flex:0 0 calc(50% - 1px);margin:0;min-height:26px;padding:2px 3px;font-size:11px;line-height:1.15}
+body.focus #recipes button svg{width:13px;height:13px;flex-basis:13px}
+body.focus .timelineRuler{min-height:30px}
+body.focus :is(.timelineRuler,.deskTrack){grid-template-columns:268px minmax(0,1fr)}
+body.focus .channel{padding:8px 10px}
+body.focus .channel h2{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.focus .channelActions{margin-top:4px;gap:3px}
+body.console.focus .channelActions button{min-height:24px;min-width:26px;padding:3px}
+body.focus .channelActions button .uiIcon{width:14px;height:14px;flex-basis:14px}
+body.focus .deskTrack .parts{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin:5px 0 0;padding:0}
+body.console.focus .deskTrack .parts button{min-height:24px;padding:3px;font-size:11px}
+body.focus .trackLane{padding:7px 10px}
+body.focus .deskTrack .signal canvas{height:46px}
+body.focus .trackMain{display:flex;gap:6px 12px;align-items:flex-start;flex-wrap:wrap;padding-top:5px}
+body.focus .trackMain .trackField{gap:5px;font-size:11px}
+body.focus .trackMain .trackField input{width:6ch}
+body.console.focus .trackMain input[type=number]{min-height:27px;padding:3px 5px;font-size:13px;font-variant-numeric:tabular-nums}
+body.focus .studioAdvanced{margin:0;min-width:0;max-width:100%}
+body.focus .studioAdvanced[open]{flex:1 0 100%}
+body.focus .studioAdvanced summary{padding:4px 0;line-height:19px;font-size:12px}
+body.focus .studioAdvanced[open] .trackFields{display:flex;flex-wrap:wrap;gap:6px 12px;padding:4px 0 6px}
+body.focus .studioAdvanced .trackFields :is(label,.trackField){display:grid;justify-items:start;gap:3px;min-width:0;white-space:nowrap;font-size:11px}
+body.focus .studioAdvanced .trackFields input{width:8ch}
+body.focus .studioAdvanced .trackFields input[aria-label="Начало, с"]{width:9ch}
+body.console.focus .fieldControl button{min-width:23px;min-height:27px;padding:2px 3px;font-size:11px}
+body.focus .fieldControl .uiIcon{width:13px;height:13px;flex-basis:13px}
+body.focus .trackStatus{padding:8px 10px;align-self:center}
+body.focus :is(.trackStatus,.trackMain)>p{margin:2px 0;font-size:12px}
+body.console.focus .trackStatus button{min-height:28px;padding:4px 8px;font-size:12px}
+body.focus .trackStatus progress{margin:3px 0}
+body.console.focus #msg{padding:6px 0;font-size:12px}
+body.console.focus #saveStatus + footer{padding:6px 8px;bottom:6px;gap:7px}
+body.console.focus #saveStatus + footer button{min-height:32px;padding-block:5px}
+@media(min-width:761px){
+ body.console.focus .workbench{grid-template-columns:minmax(0,1fr) 238px}
+}
+@media(min-width:761px) and (max-width:960px){
+ body.focus :is(.timelineRuler,.deskTrack){grid-template-columns:190px minmax(0,1fr)}
+ body.console.focus .workbench{grid-template-columns:minmax(0,1fr) 206px}
+}
+@media(max-width:760px){
+ body.focus .mixHeader{padding:5px 0}
+ body.focus .mixHeader h2{flex:0 0 auto;margin-right:auto}
+ body.focus .mixOptions{background:var(--surface);border:1px solid var(--edge);border-radius:12px;padding:9px}
+ body.console.focus .deskTrack{grid-template-columns:minmax(0,1fr)}
+ body.focus .deskTrack .parts{grid-template-columns:repeat(6,minmax(0,1fr))}
+ body.console.focus .deskTrack .parts button{min-height:30px}
+ body.console.focus .channelActions button{min-height:30px}
+ body.focus .trackLane{padding-top:1px}
+ body.focus .trackMain .fieldControl input,body.console.focus .trackMain input[type=number]{font-size:16px}
+}
+@media(max-width:400px){
+ body.focus .deskTrack .parts{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
