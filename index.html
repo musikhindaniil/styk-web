@@ -393,7 +393,7 @@ body .mixControls #tempoBox.tempoRecommendation {
   <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></svg>Обучение</button><button aria-label="Тема студии" title="Тема студии" onclick="settings.showModal()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
   <circle cx="12" cy="12" r="3" /></svg>Тема студии</button></header>
 <dialog id=driveDialog aria-labelledby=driveTitle>
-<link rel=stylesheet href="./focus.css">
+<link rel=stylesheet href="./focus.css?v=2">
  <form id=driveForm>
   <div class=line><h2 id=driveTitle>Сохранить микс</h2><button type=button class=right onclick="if(!savingToDrive)driveDialog.close()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" />
   <path d="m6 6 12 12" /></svg>Закрыть</button></div>
@@ -410,6 +410,12 @@ body .mixControls #tempoBox.tempoRecommendation {
 </dialog>
 <dialog id=mixes aria-labelledby=mixTitle><div class=line><h2 id=mixTitle>Мои миксы</h2><button class=right onclick="this.closest('dialog').close()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" />
   <path d="m6 6 12 12" /></svg>Закрыть</button></div><div id=mixList></div></dialog><dialog id=settings aria-labelledby=settingsTitle><div class=line><h2 id=settingsTitle>Тема студии</h2><button class=right onclick="settings.close()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>Готово</button></div>
+<div class=themeList>
+<label class=themeOption>
+ <input type=radio name=look value=focus onchange="setLook(this.value)">
+ <span class=themeThumb data-theme=focus aria-hidden=true><span class=thumbHeader></span><span class=thumbBody><span class=thumbLead></span><span class=thumbButton></span><span class=thumbRows></span></span></span>
+ <span><strong>Фокус</strong><small>Тёмный графит, мягкий контраст и плавные переходы</small></span>
+</label>
 <label class=themeOption>
  <input type=radio name=look value=console onchange="setLook(this.value)">
  <span class=themeThumb data-theme=console aria-hidden=true><span class=thumbHeader></span><span class=thumbBody><span class=thumbLead></span><span class=thumbButton></span><span class=thumbRows></span></span></span>
@@ -417,11 +423,6 @@ body .mixControls #tempoBox.tempoRecommendation {
 </label>
 <label class=themeOption>
  <input type=radio name=look value=glass onchange="setLook(this.value)">
-<label class=themeOption>
- <input type=radio name=look value=focus onchange="setLook(this.value)">
- <span class=themeThumb data-theme=focus aria-hidden=true><span class=thumbHeader></span><span class=thumbBody><span class=thumbLead></span><span class=thumbButton></span><span class=thumbRows></span></span></span>
- <span><strong>Фокус</strong><small>Тёмный графит, мягкий контраст и плавные переходы</small></span>
-</label>
  <span class=themeThumb data-theme=glass aria-hidden=true><span class=thumbHeader></span><span class=thumbBody><span class=thumbLead></span><span class=thumbButton></span><span class=thumbRows></span></span></span>
  <span><strong>Стекло</strong><small>Тепловизор на главной, спокойный тёмный редактор</small></span>
 </label>
@@ -434,11 +435,9 @@ body .mixControls #tempoBox.tempoRecommendation {
  <input type=radio name=look value=classic onchange="setLook(this.value)">
  <span class=themeThumb data-theme=classic aria-hidden=true><span class=thumbHeader></span><span class=thumbBody><span class=thumbLead></span><span class=thumbButton></span><span class=thumbRows></span></span></span>
  <span><strong>Классическая</strong><small>Тёмная студия с оранжевыми кнопками</small></span>
-</label><label id=motionControl><input type=checkbox id=still onchange="localStorage.stykStill=this.checked?'1':'0';syncFx()">Остановить движение фона</label><button id=fxSettings onclick="settings.close();showFx(choice||4)"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2" />
-  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
-  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
-  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
-  <path d="M7 12h10" /></svg>Анимация главной · Превью</button></dialog><div id=guide aria-live=polite></div>
+</label>
+</div>
+</dialog><div id=guide aria-live=polite></div>
 <input hidden type=file id=files multiple accept="audio/*,.flac,.m4a,.ogg">
 <div class=bar><button data-coach=add onclick="files.click()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
   <path d="M12 5v14" /></svg>Добавить песни</button><button onclick="undo()" id=back title="Отменить" aria-label="Отменить"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5" />
@@ -831,6 +830,25 @@ function loop(now){
  if(now-tick>(document.body.classList.contains("home")?62:90)){pose+=Math.min(100,now-tick)*.00057;tick=now;paint()}
  raf=requestAnimationFrame(loop)
 }
+// A static pair of woven waveforms for the Focus start screen.
+function buildFocusWave(){
+ const group=$('focusWave').querySelector('g')
+ if(group.childElementCount)return
+ for(let layer=0;layer<2;layer++)for(let i=0;i<36;i++){
+  const f=i/35,points=[]
+  for(let x=0;x<=1000;x+=3){
+   const t=x/1000,env=Math.sin(Math.PI*t)**2
+   const k=layer?1-t:t
+   const y=104+env*((layer?-1:1)*(68-45*f)*Math.sin(13*k-2.4+f*2.1)+
+    (36+14*f)*Math.sin(19*k-5.4-f*1.6+layer*1.8))
+   points.push(x+','+y.toFixed(2))
+  }
+  const path=document.createElementNS('http://www.w3.org/2000/svg','polyline')
+  path.setAttribute('points',points.join(' '))
+  path.setAttribute('opacity',.14+.6*Math.pow(1-f,3))
+  group.append(path)
+ }
+}
 function syncFx(){
  cancelAnimationFrame(raf)
  const home=document.body.classList.contains('home')
@@ -849,7 +867,7 @@ function syncFx(){
  panel.querySelectorAll('[data-fx]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.fx===choice))
  $('pauseFx').innerHTML=paused?icon('play')+'Пуск':icon('pause')+'Пауза'
  $('pauseFx').disabled=!choice
- const moving=!fx.hidden&&!document.hidden&&!paused&&!(full&&$('still').checked)
+ const moving=!fx.hidden&&!document.hidden&&!paused&&!(full&&localStorage.stykStill==='1')
  document.body.classList.toggle('fx-moving',moving&&consoleTheme)
  if(fx.hidden||document.hidden)return
  paint()
@@ -910,12 +928,17 @@ function factor(t,target){
 }
 function rate(t,target){return target/(t.bpm*factor(t,target))}
 function setLook(value){
+ if(!['focus','console','glass','modern','classic'].includes(value))value='focus'
+ if(value==='focus'){
+  buildFocusWave()
+  if(preview!==null){preview=null;history.replaceState(null,'',location.pathname)}
+ }
+ document.body.classList.toggle('focus',value==='focus')
  if(value==='glass'){
   if(preview!==null||new URLSearchParams(location.search).has('glass')){preview=null;history.replaceState(null,'',location.pathname)}
   choice=5
  }else if(document.body.classList.contains('glass'))choice=+(localStorage.stykFx||0)
  if(preview===null||localStorage.stykLook!=='glass')localStorage.stykLook=value
- $('still').checked=localStorage.stykStill==='1'
  document.body.classList.toggle('console',value==='console'||value==='focus')
  document.body.classList.toggle('glass',value==='glass')
  document.body.classList.toggle('modern',value!=='classic')
@@ -924,25 +947,6 @@ function setLook(value){
 }
 function remix(fn){
  const playing=!player.paused,pos=player.currentTime
-// A static pair of woven waveforms for the Focus start screen.
-function buildFocusWave(){
- const group=$('focusWave').querySelector('g')
- if(group.childElementCount)return
- for(let layer=0;layer<2;layer++)for(let i=0;i<36;i++){
-  const f=i/35,points=[]
-  for(let x=0;x<=1000;x+=3){
-   const t=x/1000,env=Math.sin(Math.PI*t)**2
-   const k=layer?1-t:t
-   const y=104+env*((layer?-1:1)*(68-45*f)*Math.sin(13*k-2.4+f*2.1)+
-    (36+14*f)*Math.sin(19*k-5.4-f*1.6+layer*1.8))
-   points.push(x+','+y.toFixed(2))
-  }
-  const path=document.createElementNS('http://www.w3.org/2000/svg','polyline')
-  path.setAttribute('points',points.join(' '))
-  path.setAttribute('opacity',.14+.6*Math.pow(1-f,3))
-  group.append(path)
- }
-}
  change(fn)
  if(playing&&!play.disabled)render(false,pos)
 }
@@ -1022,11 +1026,6 @@ function trackEntryControl(track,i){
   '" onchange="setTrackValue('+i+',&#39;delay&#39;,this)">'+
   '<small id="track-entry-tip-'+i+'">0 — звучит сразу. 2 — вступает через 2 секунды от начала микса.</small></div>'
 }
- if(value==='focus'){
-  buildFocusWave()
-  if(preview!==null){preview=null;history.replaceState(null,'',location.pathname)}
- }
- document.body.classList.toggle('focus',value==='focus')
 function trackEntrySummary(track){
  return track.delay>0?' · вход через '+track.delay.toLocaleString('ru-RU',{maximumFractionDigits:2})+' с':''
 }
@@ -1196,6 +1195,7 @@ function drawDeskWave(t,i,n){
   const source=t.duration*j/t.wave.length,time=t.delay+(source-t.a)/speed(t)
   if(source<t.a||time>=n)return
   const height=43*v/max
+  if(focus){g.fillRect(w*time/n,48-height,Math.max(1,sampleWidth*.8),height*2);return}
   for(let y=48-height;y<48+height;y+=5)g.fillRect(w*time/n,y,Math.max(1,Math.min(3,sampleWidth*.82)),3)
  })
  const overlay=document.createElement('canvas');overlay.className='playedWave';overlay.setAttribute('aria-hidden','true');canvas.parentElement.appendChild(overlay);overlay.width=w;overlay.height=h;overlay.getContext('2d').drawImage(canvas,0,0);canvas.classList.add('unplayedWave')
@@ -1289,7 +1289,6 @@ async function buildAutoMix(playWhenReady=true){
  draw()
  let prepared=false
  try{
-  if(focus){g.fillRect(w*time/n,48-height,Math.max(1,sampleWidth*.8),height*2);return}
   const engine=await browserAudio
   const originals=tracks.map(t=>engine.originalInfo(t.sourceId))
   if(originals.some(info=>!info))throw new Error('Добавьте исходные песни снова.')

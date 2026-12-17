@@ -257,3 +257,44 @@ body.focus footer label{color:var(--soft)}
 
  body.console.focus .deskTrack .parts button{font-size:11px}
 }
+
+/* The theme picker keeps the same layout and palette when a choice changes. */
+body #settings {
+ --picker-ink:#ededf1;
+ --picker-muted:#aeacba;
+ box-sizing:border-box;
+ width:min(464px,calc(100% - 24px));
+ max-height:calc(100dvh - 24px);
+ overflow:auto;
+ padding:20px;
+ background:#19191d;
+ color:var(--picker-ink);
+ border:1px solid #393941;
+ border-radius:18px;
+ box-shadow:0 16px 64px #0008;
+}
+body #settings::backdrop{background:#08080cb3;backdrop-filter:blur(8px)}
+body #settings>.line{justify-content:space-between;flex-wrap:nowrap;margin-bottom:14px}
+body #settingsTitle{margin:0;font:650 17px/1.35 system-ui,sans-serif;color:var(--picker-ink)}
+body #settings>.line button{margin:0;min-height:36px;padding:6px 11px;font:500 13px system-ui;color:var(--picker-ink);background:#28282f;border:1px solid #404048;border-radius:9px;box-shadow:none}
+#settings .themeList{display:grid;gap:6px}
+body #settings .themeOption{
+ grid-template-columns:16px clamp(48px,17vw,84px) minmax(0,1fr);
+ gap:10px;
+ width:100%;
+ margin:0;
+ min-height:60px;
+ padding:8px;
+ border:1px solid transparent;
+ border-radius:10px;
+ outline:none;
+ background:transparent;
+ color:var(--picker-ink);
+}
+body #settings .themeOption:has(:checked){border-color:#57536f;background:#282736}
+body #settings .themeOption:has(:focus-visible){outline:2px solid #b4afff;outline-offset:1px}
+body #settings .themeOption:hover{background:#282830}
+body #settings .themeOption input{accent-color:#b4afff}
+body #settings .themeOption strong{display:block;font:600 14px/1.3 system-ui;color:var(--picker-ink)}
+body #settings .themeOption small{display:block;font:400 12px/1.3 system-ui;color:var(--picker-muted);overflow-wrap:anywhere}
+@media(max-width:360px){body #settings{padding:12px}body #settings .themeOption{gap:8px;padding:6px}}
