@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="92" height="120" viewBox="0 0 92 120">
+ <defs>
+  <linearGradient id="white">
+   <stop stop-color="#48474a"/><stop offset=".13" stop-color="#c0bdb6"/><stop offset=".32" stop-color="#f5f2ed"/><stop offset=".51" stop-color="#d9d7d1"/><stop offset=".8" stop-color="#938d89"/><stop offset="1" stop-color="#484347"/>
+  </linearGradient>
+  <linearGradient id="red">
+   <stop stop-color="#621011"/><stop offset=".13" stop-color="#ea2e20"/><stop offset=".32" stop-color="#ff6453"/><stop offset=".51" stop-color="#f03824"/><stop offset=".78" stop-color="#ac150e"/><stop offset="1" stop-color="#480507"/>
+  </linearGradient>
+  <linearGradient id="brass">
+   <stop stop-color="#553411"/><stop offset=".23" stop-color="#fbd576"/><stop offset=".45" stop-color="#996631"/><stop offset=".73" stop-color="#f6c56d"/><stop offset="1" stop-color="#4b301d"/>
+  </linearGradient>
+  <g id="plug">
+   <rect x="-9" y="113" width="18" height="7" fill="url(#brass)"/>
+   <path d="M-6 46h12l3 24 3 4v40h-24V74l3-4z"/>
+   <path d="M-6 48H5m-12 4H4m-11 4H4m-12 4H4m-12 4H5m-15 7h19m-20 6h22" stroke="#000" stroke-opacity=".42" stroke-width="1.5"/>
+   <path d="M-10 73h19m-20 5h21m-21 34h21" stroke="#fff" stroke-opacity=".33"/>
+   <rect x="-12" y="90" width="24" height="24" fill="url(#shade)"/>
+  </g>
+  <linearGradient id="shade" x2="0" y2="1"><stop stop-opacity="0"/><stop offset="1" stop-opacity=".56"/></linearGradient>
+ </defs>
+ <path id="cord" d="M25 48Q22 25 25-5M65 48Q65 29 54-5" stroke="#070709" fill="none" stroke-width="9"/>
+ <use href="#cord" transform="translate(-2)" style="filter:brightness(5)"/>
+ <path d="M22 48Q19 25 22-5M62 48Q62 29 51-5" stroke="#404146" stroke-width="2" fill="none"/>
+ <use href="#plug" x="24" fill="url(#white)"/>
+ <use href="#plug" x="65" fill="url(#red)"/>
+</svg>

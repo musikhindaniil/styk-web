@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>СТЫК · Прототип обучения</title>
 <style>
@@ -113,17 +114,17 @@ button[aria-pressed=true]{background:#3b3655;border-color:#695e8d;color:#efeaff}
 const steps=[
  ['Загрузка','Добавьте две песни','Две песни можно перетащить в область загрузки. После обработки они появятся в редакторе отдельными дорожками.', 'add','Две дорожки готовы к работе.'],
  ['Прослушивание','Запустите микс','Кнопка «Слушать» запускает микс. Белая линия на волнах показывает, где сейчас идёт воспроизведение.', 'play','Линия движется от начала микса.'],
- ['Вокал','Оставьте голос первой песни','На дорожке A курсор выключает «Ударные». Когда подсвечен только «Вокал», в миксе остаётся голос этой песни.', 'a-drums','У первой песни остался только вокал.'],
- ['Музыка','Добавьте музыку второй песни','Кнопка «Музыка» оставляет ударные, бас и остальные инструменты второй песни. Теперь голос A звучит поверх музыки B.', 'b-music','В миксе звучит вокал A и музыка B.'],
+ ['Вокал и бит','Оставьте один ритм','На A включите «Вокал» и «Ударные». Подсвеченные партии звучат в миксе.', 'a-drums','Звучат голос и ударные первой песни.'],
+ ['Музыка','Добавьте бас и остальные инструменты','На B выберите «Бас» и «Остальное». Если вместо этого выбрать «Музыка», в миксе появится вторая партия ударных.', 'b-other','Бас и остальные инструменты звучат вместе с вокалом и битом A.'],
  ['Соло','Послушайте одну дорожку','В режиме «Соло» слышна только выбранная дорожка. Повторное нажатие возвращает остальные.', 'solo','Соло временно приглушает остальные дорожки.'],
  ['Громкость','Уравновесьте голос и музыку','Если музыка перекрывает голос, можно убавить её громкость. В примере уровень песни B меняется со 100% до 70%.', 'volume','Громкость второй дорожки уменьшилась.'],
  ['Темп','Измените общий BPM','Общий BPM задаёт скорость для дорожек с включённой синхронизацией. Здесь темп микса меняется со 108 до 120 BPM.', 'bpm','Общий темп установлен на 120 BPM.'],
- ['Синхронизация','Привяжите песню к темпу','Переключатель «В темп» привязывает песню B к общему BPM. Её темп меняется с 96 до 120 BPM.', 'sync','Песня B теперь следует темпу микса.'],
+ ['Синхронизация','Сравните темпы','Если скорости различаются, «Подогнать» применит предложенный BPM. В этом примере 120 и 96 BPM сводятся к 107,3 BPM.', 'sync','Обе дорожки следуют общему темпу.'],
  ['Волна','Перейдите к нужному месту','Щелчок по волне переносит линию воспроизведения в выбранное место.', 'seek','Позиция воспроизведения изменилась.'],
- ['Вход дорожки','Сдвиньте вступление музыки','Задержка сдвигает вход дорожки. Курсор меняет её на 2 секунды, и волна песни B отодвигается вправо.', 'delay','Вторая дорожка вступит через две секунды.'],
+ ['Вход дорожки','Сдвиньте любую волну','Потяните волну вправо, чтобы партия вступила позже. Сдвиньте влево, чтобы услышать её раньше.', 'delay','В этом примере B вступит через две секунды.'],
  ['Длина','Выберите длину микса','Длину можно задать в секундах через панель «Микс». Здесь первые 45 секунд остаются яркими, а всё после них затемняется.', 'length','В экспорт попадут первые 45 секунд.'],
- ['Автомэшап','Соберите мэшап автоматически','Автомэшап подбирает фрагменты и общий темп. Кнопка «Собрать» оставляет голос первой песни и музыку второй.', 'auto','Автомэшап готов. В студии разделение фрагментов занимает время.'],
- ['Экспорт','Откройте сохранение','Кнопка «Сохранить микс» открывает варианты экспорта. Готовый WAV можно скачать на устройство или сохранить на Google Диск.', 'export','В реальной студии здесь скачивается WAV.']
+ ['Переход','Проверьте переход','Нажмите «Слушать переход», чтобы начать за пару секунд до вступления. «Отменить» вернёт последнюю правку.', 'audition','Микс звучит с места перед вступлением второй партии.'],
+ ['Экспорт','Откройте сохранение','Кнопка «Сохранить» открывает варианты экспорта. Готовый WAV можно скачать на устройство или сохранить на Google Диск.', 'export','В реальной студии здесь скачивается WAV.']
 ];
 const get=id=>document.getElementById(id);
 const modal=get('tutorial');
@@ -131,17 +132,17 @@ const stage=get('demo');
 const embedded=new URLSearchParams(location.search).get('embed')==='1' && window.parent!==window;
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let index=0, model, pending=[], settled=false;
-const base=()=>({tracks:false,playing:false,a:3,b:16,solo:false,vol:100,bpm:108,sync:false,at:0,delay:0,len:60,custom:false,autoLength:30,autoDone:false,exported:false});
+const base=()=>({tracks:false,playing:false,a:3,b:12,solo:false,vol:100,bpm:108,sync:false,at:0,delay:0,len:60,custom:false,exported:false});
 const startingPoints=[
- {},{tracks:true},{tracks:true},{tracks:true,a:1},{tracks:true,a:1,b:14},
- {tracks:true,a:1,b:14},{tracks:true,a:1,b:14,vol:70},{tracks:true,a:1,b:14,vol:70,bpm:120},
- {tracks:true,a:1,b:14,vol:70,bpm:120,sync:true},{tracks:true,a:1,b:14,bpm:120,sync:true},
- {tracks:true,a:1,b:14,bpm:120,sync:true},{tracks:true,a:16,b:16},
- {tracks:true,a:1,b:14,bpm:120,sync:true,len:30}
+ {},{tracks:true},{tracks:true,a:1},{tracks:true,b:4},{tracks:true,a:3,b:12},
+ {tracks:true,a:3,b:12},{tracks:true,a:3,b:12,vol:70},{tracks:true,a:3,b:12,vol:70,bpm:120},
+ {tracks:true,a:3,b:12,vol:70,bpm:120,sync:true},{tracks:true,a:3,b:12,bpm:120,sync:true},
+ {tracks:true,a:3,b:12,bpm:120,sync:true},{tracks:true,a:3,b:12,delay:6},
+ {tracks:true,a:3,b:12,bpm:120,sync:true,len:30}
 ];
 const results=[
- {tracks:true},{playing:true,at:14},{a:1},{b:14},{solo:true},{vol:70},{bpm:120},
- {sync:true},{at:18},{delay:2},{len:45,custom:true},{a:1,b:14,bpm:120,sync:true,len:30,autoDone:true},{exported:true}
+ {tracks:true},{playing:true,at:14},{a:3},{b:12},{solo:true},{vol:70},{bpm:120,sync:true},
+ {sync:true,bpm:107.3},{at:18},{delay:2},{len:45,custom:true},{playing:true,at:4},{exported:true}
 ];
 function stop(){for(const timer of pending)clearTimeout(timer);pending=[]}
 function later(action,delay){pending.push(setTimeout(action,delay))}
@@ -177,6 +178,14 @@ function demonstrate(){
  const focused=stage.querySelector('[data-focus=true]');
  if(!focused){endScene();return}
  const [x,y]=relativeCenter(focused);
+ if(target==='delay'){
+  const dx=focused.getBoundingClientRect().width*2/timelineLength()
+  const pointer=cursorAt(x,y)
+  pointer.animate([{transform:'translate('+x+'px,'+y+'px)'},{transform:'translate('+(x+dx)+'px,'+y+'px)'}],{duration:700,fill:'forwards'})
+  focused.querySelector('canvas').animate([{transform:'translateX(0)'},{transform:'translateX('+dx+'px)'}],{duration:700,fill:'forwards'})
+  later(endScene,720)
+  return
+ }
  const begin=[Math.max(6,x-38),Math.max(6,y-28)];
  const cursor=cursorAt(...begin);
  cursor.animate([
@@ -219,11 +228,10 @@ function track(row){
  const controls=parts.map(([label,key,bit])=>button(label,row+'-'+key,bit>=14?mask===bit:Boolean(mask&bit))).join('');
  return '<article class="track"><div class="trackHead"><h3>'+label+(quiet?'':' · '+rate+' BPM')+'</h3>'+
  (first&&model.solo&&!quiet?'<small>Приглушена соло</small>':'')+'</div>'+
- '<button class="wave'+(first&&model.solo?' dim':'')+'" '+(quiet?'tabindex="-1" disabled ':'data-action="seek" ')+'data-row="'+row+'" aria-label="'+(quiet?'Волна ':'Перейти по волне ')+label+'"'+focus('seek')+'><canvas width="590" height="34"></canvas><span class="locator" aria-hidden="true"></span></button>'+
+ '<button class="wave'+(first&&model.solo?' dim':'')+'" '+(quiet?'tabindex="-1" disabled ':'data-action="seek" ')+'data-row="'+row+'" aria-label="'+(quiet?'Волна ':'Перейти по волне ')+label+'"'+focus(target==='delay'&&!first?'delay':'seek')+'><canvas width="590" height="34"></canvas><span class="locator" aria-hidden="true"></span></button>'+
  (quiet?'':'<div class="trackbar">'+controls+'</div><div class="trackActions">'+(first?'':button('Соло','solo',model.solo)+
  '<label'+focus('volume')+'>Громкость <select data-change="volume" aria-label="Громкость песни B"><option value="100">100%</option><option value="85">85%</option><option value="70">70%</option><option value="55">55%</option></select></label>'+
- '<label'+focus('sync')+'><input type="checkbox" data-change="sync"'+(model.sync?' checked':'')+'>В темп</label>'+
- '<label'+focus('delay')+' title="Условный вид поля из настроек дорожки">Задержка, с <select data-change="delay" aria-label="Задержка песни B"><option value="0">0</option><option value="2">2</option><option value="4">4</option></select></label>')+'</div>')+'</article>';
+ '')+'</div>')+'</article>';
 }
 function uploadScene(){
  return '<div class="uploadScene"><div class="fileStack">'+
@@ -231,12 +239,11 @@ function uploadScene(){
  '<div class="dropZone"><strong>Перетащите песни сюда</strong></div></div>';
 }
 function mixControls(target){
- const auto=target==='auto'?'<div class="autoLesson"><strong>Автомэшап</strong><label>Длина <select data-change="autoLength"><option value="30">30 секунд</option><option value="60">1 минута</option><option value="120">2 минуты</option><option value="0">Полные песни</option></select></label>'+
- button(model.autoDone?'Собрать заново':'Собрать','auto')+'</div>':'';
- if(auto)return '<aside class="mockAside"><strong>Микс</strong>'+auto+'</aside>';
+ if(target==='audition')return '<aside class="mockAside">'+button('Слушать переход','audition')+'</aside>';
+ if(target==='sync')return '<aside class="mockAside">'+button(model.sync?'В общем темпе':'Подогнать к 107,3 BPM','sync')+'</aside>';
  const editLength=model.custom?'<label>Секунды <input data-custom type="number" min="30" max="600" step="1" value="'+model.len+'"></label>'+button('Применить','applyLength'):'';
  return '<aside class="mockAside"><strong>Микс</strong><label'+focus('bpm')+'>Темп <select data-change="bpm"><option value="96">96 BPM</option><option value="108">108 BPM</option><option value="120">120 BPM</option><option value="132">132 BPM</option></select></label>'+
- '<label'+focus('length')+'>Длина микса <select data-change="length"><option value="30">30 секунд</option><option value="60">1 минута</option><option value="120">2 минуты</option><option value="full">До конца дорожек</option><option value="custom">Задать в секундах</option></select></label>'+editLength+auto+'</aside>';
+ '<label'+focus('length')+'>Длина микса <select data-change="length"><option value="30">30 секунд</option><option value="60">1 минута</option><option value="120">2 минуты</option><option value="full">До конца дорожек</option><option value="custom">Задать в секундах</option></select></label>'+editLength+'</aside>';
 }
 function timelineLength(){return Math.max(60,model.len)}
 
@@ -249,7 +256,7 @@ function wave(canvas,second){
   if(x<shift)continue;
   const k=x-shift, syllable=.35+.58*Math.abs(Math.sin(k*(second?.103:.041)+.2)*Math.sin(k*.028+.7));
   let amp=(4+syllable*(second?22:25))*Math.abs(Math.sin(k*1.23)+.3*Math.cos(k*.92))/1.3;
-  ctx.fillStyle=second?'#94bece':'#b7a4ef';
+  ctx.fillStyle=second?'#ffac75':'#88ccff';
   ctx.globalAlpha=time>=model.len?.18:.72;
   ctx.fillRect(x,(height-amp)/2,1.5,Math.max(1,amp))
  }
@@ -271,10 +278,10 @@ function render(){
  (model.tracks?'<div class="mockWork"><div class="mockTracks">'+track('a')+track('b')+'</div>'+(quiet?'':mixControls(target))+'</div>'+
  '<div class="transport"><div class="group">'+button(model.playing?'Пауза':'Слушать','play')+
  (quiet?'':button('Стоп','stop')+'<output id="time"></output>')+'</div>'+
- (quiet?'':button('Сохранить микс','export'))+'</div>'+
+ (quiet?'':button('Сохранить','export'))+'</div>'+
  (model.exported?'<div class="exportChoices">'+button('Скачать WAV на устройство','download')+button('Google Диск','drive')+'</div>':'')
  :uploadScene());
- for(const [key,value] of Object.entries({volume:model.vol,bpm:model.bpm,delay:model.delay,length:model.custom?'custom':model.len,autoLength:model.autoLength})){
+ for(const [key,value] of Object.entries({volume:model.vol,bpm:model.bpm,length:model.custom?'custom':model.len})){
   const input=demo.querySelector('[data-change="'+key+'"]');if(input)input.value=value
  }
  get('demo').querySelectorAll('canvas').forEach((canvas,i)=>wave(canvas,Boolean(i)));

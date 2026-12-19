@@ -1,0 +1,369 @@
+/* Two permanent deck bays. The LCD wakes independently from the keys. */
+body.console.focus[data-monitor=studio][data-finish]{
+ --violet:#76ebc2;--peach:#b7a3ff;--case:#35393d;--shade:#1b1d21;
+ padding-block:clamp(5px,calc((100svh - 756px)/2),65px) 10px;
+ & main #rows .channel.digital .monitor{
+  height:116px;padding:14px 16px;
+  grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:auto auto;
+  gap:6px 18px;border-radius:12px;
+  background:linear-gradient(150deg,#191c1e,#08090a 50%,var(--glow)),#08090a;
+  & .channelTop h2{font-size:clamp(16px,1.5vw,24px)}
+  & .scope{grid-area:1/2/3/3}
+  & .readout{gap:14px;font-family:var(--ui)}
+  & :is(.lcdTime,.rateValue,small){font:500 14px/1.2 "SF Mono",Menlo,monospace;color:var(--deck);letter-spacing:-.04em}
+  & .lcdTime{font-size:17px}
+  & .rateValue{margin-left:auto;min-height:28px;border:0;background:none;box-shadow:none;padding:0}
+  & .rateValue:hover{text-decoration:underline}
+ }
+ & main #rows .digital .rateControl{
+  display:flex;gap:8px;align-items:center;flex:1;min-width:0;
+  font-size:12px;color:#c2c4c9;margin-inline:clamp(4px,1.2vw,24px) 6px
+ }
+ & main #rows .digital .rateControl input{
+  width:100%;min-width:40px;margin:0;height:29px;accent-color:var(--deck);
+  background:none;appearance:none;padding:0;border:none;box-shadow:none
+ }
+ & .rateControl input::-webkit-slider-runnable-track{
+  height:5px;border-radius:4px;background:linear-gradient(90deg,#0e0f10 33%,#92969a 33% 34%,#0e0f10 34%);
+  box-shadow:inset 0 1px 2px #0009,0 1px #ffffff20
+ }
+ & .rateControl input::-webkit-slider-thumb{
+  appearance:none;margin-top:-7px;width:16px;height:19px;background:linear-gradient(90deg,#46494b,#18191a 41%,var(--deck) 46% 55%,#141516 60%,#38393b);
+  box-shadow:inset 0 1px #ffffff5c,0 1px 2px #0009;border-radius:4px;border:1px solid #0f1011;cursor:ew-resize
+ }
+ & main #rows .standby{
+  --deck:#8d9298;
+  & .digital .monitor{grid-template-columns:minmax(0,1fr);align-content:center;background:linear-gradient(155deg,#151719,#070809 75%);gap:4px}
+  & .channelTop h2,& .channelTop .num{color:#888d93}
+  & .offStatus{font:12px var(--ui);color:#80848a;letter-spacing:.04em}
+  & .digital :disabled,& .digital label{filter:grayscale(1);opacity:.52;cursor:default}
+  & .digital label :disabled{opacity:1}
+  & .digital .fader input{--fill:0%}
+  & .trackStatus{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;padding:0}
+  & .trackStatus p{margin:0;font:13px var(--ui);line-height:1.2;color:#d4d8dd}
+  & .trackStatus progress{width:100%;height:6px;accent-color:var(--playKey)}
+  & .trackStatus button{font-size:12px;padding:3px 6px}
+  & .laneName{background:#36383a;color:#999}
+  & .idleWave{height:72px;border-radius:8px;background:linear-gradient(#272a2e,#272a2e) center/100% 1px no-repeat,#0c0d10}
+ }
+ & main #rows .standby:is(.loading,.trackError) .monitor .channelTop :is(.num,h2){color:#f1e8da}
+ & main #rows .standby.loading .monitor .channelTop .num{color:var(--playKey)}
+ & main #rows .standby.trackError .monitor .trackStatus p{color:#ffab91}
+ &.standbyMode main :is(#master,footer,.timelineRuler,.instrument){filter:grayscale(1);opacity:.42}
+ &.standbyMode #msg,&.standbyMode #mixLengthStatus,&.standbyMode #warning{display:none}
+ & header .mixHeader:after,& #transition .waveTools{display:none}
+ &.idleDesk header #mine{display:flex!important;order:1}
+ & header :is(#mine,#focusExample,#entryActions button){
+  font-size:0;gap:0;align-items:center;justify-content:center;
+  width:38px;min-height:38px;padding:0;flex:none
+ }
+ & header #entryActions{margin:0;width:auto;flex:none;gap:8px;flex-wrap:nowrap}
+ & header #entryActions:not(:has(button:enabled:not([hidden]), #audition:not([hidden]))){display:none}
+ & header :is(#mine,#focusExample,#entryActions button) svg{width:18px;height:18px;flex-basis:18px;transform:none}
+ & header #focusExample[aria-busy=true] svg{opacity:.5}
+ & main #rows .digital .fader input{--deck:#aaa}
+ & main #transition{padding-block:8px}
+ &.standbyMode main .tracks #timelineRuler.timelineRuler{height:4px;min-height:0;padding:0;overflow:hidden;opacity:1}
+ &.standbyMode main .tracks #timelineRuler .ticks{display:none}
+ & header #entryActions button:disabled{opacity:.42}
+ & header :is(#mine,#focusExample,#entryActions button,#harmony):enabled:hover{background:#ffffff10;color:white}
+ & #rows .channel.digital .compactPanel .extras{flex-wrap:wrap}
+ &.idleDesk header #tour,&.idleDesk header [aria-label="Тема студии"]{order:2}
+ & header #focusExample{color:#c2c6cc}
+ &.idleDesk main header .mixHeader .mixToolbar [data-coach=add]{
+  color:#1b110c;background:linear-gradient(#ff935e,#ff712f);font-size:14px;font-weight:600;
+  border:1px solid #151415;box-shadow:0 1px 2px #0008,inset 0 1px #ffcfaa
+ }
+ &.idleDesk header .instrument{display:none}
+ &.over main{outline:2px solid var(--playKey)}
+ & main #rows .deskTrack.powerOn .digital .monitor{animation:powerOn .36s ease-out}
+}
+@keyframes powerOn{from{filter:brightness(.48)}to{filter:brightness(1)}}
+@media(prefers-reduced-motion:reduce){
+ body.console.focus[data-monitor=studio][data-finish] main #rows .deskTrack.powerOn .digital .monitor{animation:none}
+}
+@media(max-width:1200px){
+ body.console.focus[data-monitor=studio][data-finish] main .tracks #rows .deskTrack .channel.digital{
+  & .monitor{column-gap:9px;padding:9px}
+  & .monitor .readout{gap:6px;font-size:11px}
+  & .monitor :is(.lcdTime,.rateValue,small){font-size:12px}
+  & .rateControl{margin:0 4px;font-size:11px}
+  & .channelActions{gap:3px}
+  & .channelActions button{min-width:32px}
+ }
+}
+@media(max-width:1079px){
+ body.console.focus[data-monitor=studio][data-finish] main .tracks #rows .deskTrack .channel.digital{
+  & .monitor{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+  & .rateControl{font-size:0;gap:0}
+  & .channelActions .settingsKey{padding-inline:4px}
+ }
+ body.console.focus[data-monitor=studio] main #rows .standby .digital .monitor .trackStatus{grid-column:1/-1}
+}
+@media(max-width:1079px) and (orientation:landscape) and (max-height:600px){
+ body.console.focus[data-monitor=studio][data-finish]:not(.home) main .tracks:has(#transition) #rows .deskTrack{
+  & .channel.digital .monitor{padding:3px 6px;gap:0 5px}
+  & .channel.digital .monitor :is(.lcdTime,.rateValue,small){font-size:10px}
+  & .channel.digital .monitor .readout{font-size:10px}
+  & .channel.digital .monitor .rateValue{min-height:25px}
+  & .channel.digital .monitor .trackStatus p{font-size:11px}
+  & .channel.digital .monitor .trackStatus button{padding:0;min-height:18px;font-size:10px}
+  & .channel.digital .monitor .channelTop{gap:4px}
+  & .channel.digital .monitor .channelTop h2{font-size:12px}
+  & .channel.digital .channelActions button{min-width:29px}
+  & .idleWave{height:clamp(30px,calc((100svh - 314px)/2),54px)}
+ }
+ body.console.focus[data-monitor=studio][data-finish]:not(.home) main header{
+  & :is(#mine,#focusExample,#entryActions button){width:32px;min-height:32px}
+  & .mixHeader,& #entryActions{gap:5px}
+  & .mixHeader .mixToolbar [data-coach=add]{font-size:12px}
+ }
+}
+#replaceDeck{width:min(420px,94vw);border:1px solid #55575c;box-shadow:0 24px 60px #000a;background:linear-gradient(155deg,#32353a,#191a1e);padding:22px;border-radius:16px;color:#eee}
+#replaceDeck::backdrop{background:#08090bc9}
+#replaceDeck h2{font-size:20px;margin:0 0 10px}
+#replaceDeck p{font-size:14px;line-height:1.45;color:#cecfd3;overflow-wrap:anywhere}
+#replaceDeck button{display:flex;gap:12px;width:100%;align-items:center;padding:13px;margin-top:8px;background:#202226;color:#eee;border:1px solid #0f1013;box-shadow:inset 0 1px #fff2;border-radius:7px}
+#replaceDeck button span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+#replaceDeck button strong{white-space:nowrap;font-size:14px}
+#replaceDeck button:first-child strong{color:#76ebc2}
+#replaceDeck button:nth-child(2) strong{color:#b7a3ff}
+#replaceDeck button:hover{background:#35383b}
+#replaceDeck button.cancel{justify-content:center;background:none;box-shadow:none;border:none;color:#ccc}
+/* Keep quality feedback above the mix without pushing the timeline down. */
+body.console.focus[data-monitor=studio][data-finish]{
+ & header #quality{
+  padding:0;margin:0 8px;background:none;border:none;box-shadow:none;
+  min-width:0;flex:1;flex-wrap:nowrap;gap:10px
+ }
+ & header #quality .line{margin:0;min-width:0;flex:0 0 auto;gap:8px}
+ & header #quality #qualityTitle{font:500 12px var(--ui);white-space:nowrap}
+ & header #quality #qualityStatus{margin:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:12px var(--ui);color:#b6cad2}
+ & header #quality .line button{width:auto;max-width:none;font-size:12px;padding:5px 8px;min-height:30px;background:#ffffff0b;box-shadow:none;color:var(--printed);border:1px solid #ffffff20;white-space:nowrap}
+ & header .mixHeader .mixToolbar{flex-shrink:0}
+ & .standby .monitor :is(.channelTop,.offStatus,.trackStatus){grid-column:1/-1}
+}
+@media(max-width:1079px){
+ body.console.focus[data-monitor=studio][data-finish] header #quality{
+  & #qualityTitle{display:none}
+  &:not(.working):has(#qualitySwitch:not([hidden])) #qualityStatus{display:none}
+  & .line button{font-size:11px;padding-inline:5px}
+ }
+}
+@media(max-width:1079px) and (orientation:landscape) and (max-height:600px){
+ body.console.focus[data-monitor=studio][data-finish]:not(.home) main{
+   & #transition #master #mixLengthStatus{font-size:11px}
+  & #transition #master #mixLengthStatus:not([hidden]){position:static;line-height:12px;flex-basis:100%;margin:0}
+  & #transition:has(#mixLengthStatus:not([hidden]))~#rows .trackLane .signal canvas,
+  & #transition:has(#mixLengthStatus:not([hidden]))~#rows .trackLane .idleWave{height:clamp(26px,calc((100svh - 332px)/2),48px)}
+  & #rows .deskTrack .digital .rateControl{font-size:10px;gap:4px}
+  & #rows .deskTrack .digital .trackStatus{gap:2px 8px}
+ }
+}
+@media(max-width:760px){
+ body.console.focus[data-monitor=studio][data-finish]:not(.home) main #rows .deskTrack .digital .rateControl{font-size:0;gap:0}
+}
+
+#replaceDeck[open]{animation:none}
+@media(max-width:810px) and (orientation:landscape) and (max-height:600px){
+ body.console.focus[data-monitor=studio][data-finish]:not(.home) main{
+  & #transition #master #tempoBox:has(#tempoApply:not([hidden])) strong{display:none}
+  & #transition #master #tempoBox button{font-size:11px;min-height:31px;padding-inline:5px}
+  & #transition #master #tempoBox:has(#tempoRestore:not([hidden])) strong{display:none}
+  & #transition #master #tempoBox{justify-content:end}
+  & #transition #master #tempoBox #tempoApply{margin:0}
+ }
+}
+@media(min-width:761px) and (max-width:1079px) and (orientation:landscape){
+ body.console.focus[data-monitor=studio][data-finish]:not(.home) main .tracks #rows .deskTrack .channel.digital .rateControl{font-size:10px;gap:5px}
+}
+
+/* Rear sockets occupy only the space above the case. */
+@media(min-width:1080px) and (min-height:720px){
+ body.console.focus[data-monitor=studio][data-finish]{
+  padding-top:clamp(28px,calc((100svh - 680px)/2),105px);
+  & main:before,& main:after{
+   content:"";position:absolute;bottom:calc(100% + 2px);height:120px;
+   pointer-events:none;filter:drop-shadow(4px 2px 3px #0008)
+  }
+  & main:before{left:15%;width:92px;background:url(hardware/rca.svg) center bottom/contain no-repeat}
+  & main:after{right:16%;width:64px;background:url(hardware/usb.svg) center bottom/contain no-repeat}
+ }
+}
+@media(min-width:1080px){
+ body.console.focus[data-monitor=studio][data-finish] main{
+  & #master{column-gap:14px}
+  & #master #tempoBox{flex:1;flex-wrap:nowrap}
+  & #master #tempoBox button{flex:none}
+  & #master #tempoBox strong{font-size:clamp(12px,1vw,14px);text-align:right}
+  & #master .mixLength #len{width:150px}
+  & #rows .channel.digital .monitor .channelTop h2{font-size:clamp(16px,1.3vw,21px)}
+  & #rows .channel.digital .rateControl{flex:1 1 0;margin-inline:4px 6px}
+  & #rows .channel.digital .settingsKey{margin-left:auto}
+ }
+}
+
+body.console.focus[data-monitor=studio][data-finish] main header #harmony{
+ font-size:13px;gap:7px;white-space:nowrap;color:#bed7cd;padding:4px 9px;flex:none
+}
+body.console.focus[data-monitor=studio][data-finish] main header #harmony[data-relation=distant]{color:#ffb47a}
+body.console.focus[data-monitor=studio][data-finish] main header #harmony[data-relation=unknown]{color:#abaeb4}
+#harmony[data-relation=unknown] span,.mixHeader:has(#quality:not([hidden])) #harmony span{display:none}
+#harmonyDetails{width:min(420px,92vw);border:1px solid #55575c;border-radius:15px;padding:20px;background:#22252a;color:#e6e8ec;line-height:1.45}
+#harmonyDetails::backdrop{background:#08090b9c}
+#harmonyDetails h2{font-size:19px;margin:0}
+#harmonyDetails p{font-size:15px;margin:12px 0}
+#harmonyDetails small{color:#b8bbc3}
+#harmonyDetails form{display:flex;align-items:center;justify-content:space-between;margin:14px 0 0}
+#harmonyDetails button{background:#414349;color:#fafafa;border:1px solid #16171b}
+@media(max-width:1079px){
+ body.console.focus[data-monitor=studio][data-finish] main header #harmony{min-height:32px;width:32px;padding:0;justify-content:center}
+ #harmony span{display:none}
+}
+@media(max-width:1079px) and (orientation:landscape) and (max-height:600px){
+ body.console.focus[data-monitor=studio][data-finish] main{
+  & #warning:not(:empty){font-size:11px;padding:4px 8px;line-height:13px}
+  & .tracks:has(#warning:not(:empty)) #rows .deskTrack :is(.signal canvas,.idleWave){height:clamp(22px,calc((100svh - 337px)/2),48px)}
+  & header .mixHeader #quality{margin:0}
+ }
+}
+
+@media(min-width:1000px) and (max-width:1079px) and (min-height:601px){
+ body.console.focus[data-finish][data-monitor=studio] main .tracks #rows .deskTrack .channel.digital .parts{
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  & button{min-height:46px;font-size:11px}
+ }
+}
+
+.separationChoice{display:grid;gap:7px;margin:0 0 16px;font-weight:550}
+.separationChoice select{width:100%;font-size:14px;padding:8px;color:inherit}
+.separationChoice small{font-weight:400;line-height:1.45;color:#bfc2ca}
+body.console.focus[data-monitor=studio][data-finish] main header #arrangement{
+ display:flex;align-items:center;flex:none;background:#191b1e;border-radius:7px;padding:3px;box-shadow:0 1px #ffffff20,inset 0 1px 3px #0009;
+ & button{white-space:nowrap;font:550 13px var(--ui);color:#b0b3bb;padding:5px 12px;min-height:29px;border-radius:5px}
+ & button[aria-pressed=true]{background:#46494e;color:#fff;box-shadow:inset 0 1px #ffffff30,0 1px 2px #0008}
+ & button:hover{color:#fff}
+}
+@media(max-width:1230px){
+ body.console.focus[data-monitor=studio][data-finish] main header{
+  & #harmony span{display:none}
+  & #arrangement button{padding-inline:7px;font-size:12px}
+  & .mixHeader:has(#quality:not([hidden])) .instrument{display:none}
+ }
+}
+@media(max-width:900px){
+ body.console.focus[data-monitor=studio][data-finish] main header:has(#arrangement:not([hidden])){
+  & .mixHeader .mixToolbar [data-coach=add]{font-size:0;gap:0;min-width:32px;justify-content:center}
+  & .mixHeader .mixToolbar [data-coach=add] svg{display:block}
+  & #arrangement{padding:2px}
+  & #arrangement button{font-size:11px;min-height:28px}
+ }
+}
+
+/* Recessed EQ pots. Only the pointer rotates, keeping the light stationary. */
+#rows .eqDial{
+ display:grid;grid-template-columns:52px 1fr;grid-template-rows:1fr 1fr;
+ align-items:center;column-gap:6px;justify-items:start;flex:1;
+ font-size:12px;font-weight:500;color:#e1e3e6;min-width:0;
+ &>span{align-self:end}
+}
+#rows .eqKnob{
+ position:relative;grid-row:1/3;width:52px;height:52px;border-radius:50%;
+ display:grid;place-items:center;cursor:ns-resize;touch-action:none;user-select:none;
+ background:radial-gradient(circle closest-side,#121316 70%,#202125 76%,transparent 81%);
+ clip-path:circle(50%);
+ &::before{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:repeating-conic-gradient(from -136deg,#afb1b5 0 2deg,transparent 2deg 33.75deg);
+  mask:radial-gradient(closest-side,transparent 88%,black 91% 98%,transparent),
+    conic-gradient(black 0 137deg,transparent 137deg 223deg,black 223deg);
+  mask-composite:intersect;
+ }
+ & i{
+  display:block;width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(145deg,#44464b,#292b30 84%);
+  box-shadow:inset 1px 1px 1.5px #ffffff38,inset -1px -1px 1px #0005,
+    0 2px 0 #191a1e,0 0 0 2px #141518,1px 4px 5px #000a;
+ }
+ & i::after{
+  content:"";display:block;margin:4px auto 0;width:4px;height:4px;border-radius:50%;
+  transform-origin:2px 14px;transform:rotate(var(--turn));
+  background:#fbfbff;box-shadow:0 0 3px #ffffff96;
+ }
+ &:focus-visible i{outline:2px solid var(--deck,#ff894d);outline-offset:2px}
+ &:active i::after{background:var(--deck,#ff894d)}
+}
+body.console.focus[data-monitor][data-finish] main #rows .channel.digital .compactPanel .eqDial button.eqReset,
+#rows .eqDial button.eqReset{
+ background:none;border:0;box-shadow:none;align-self:start;min-height:24px;height:24px;
+ color:var(--deck,#ffad80);padding:0;min-width:44px;text-align:left;justify-content:flex-start;
+ font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;
+ &:hover{text-decoration:underline}
+}
+body.console.focus[data-monitor][data-finish] main #rows .channel.digital .compactPanel .eqDial .eqKnob[aria-valuenow="0"]~button.eqReset{color:#b9bcc3}
+@container(max-width:390px){
+ #rows .eqDial{grid-template-columns:44px 1fr;column-gap:1px;font-size:11px}
+ #rows .eqKnob{transform:scale(.87);margin-left:-4px}
+}
+@container(max-width:286px){
+ #rows .eqDial{display:flex;flex-direction:column;align-items:center;font-size:11px}
+ #rows .eqDial>span{align-self:center}
+ body.console.focus[data-monitor][data-finish] main #rows .channel.digital .compactPanel .eqDial button.eqReset{
+  align-self:center;justify-content:center;text-align:center
+ }
+}
+#harmonyDetails{
+ & label{padding:0;margin:0;border:0}
+ & .tuningSwitch{display:flex;gap:9px;align-items:center;border-top:1px solid #ffffff21;padding-top:14px;font-weight:600;font-size:15px}
+ & #autoKey{accent-color:#ff792f;width:19px;height:19px;margin:0}
+ & .keySources{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+ & .keySources label{font-size:12px;color:#c2c5cd;display:grid;gap:5px;min-width:0}
+ & .keySources select{width:100%;background:#151619;color:#fff;padding:6px;border:1px solid #424549;border-radius:6px;font-size:15px}
+ & #tuningResult{color:#ffc198;font-size:14px}
+}
+#harmonyDetails #keyListen{background:linear-gradient(#ff914f,#ff650e);color:#18191b;font-weight:600}
+@media(max-height:540px) and (orientation:landscape){
+ #harmonyDetails{
+  width:min(620px,94vw);padding:12px 16px;line-height:1.25;
+  & p,& #tuningResult{font-size:13px;margin:6px 0}
+  & .tuningSwitch{padding-top:6px}
+  & .keySources{margin:6px 0}
+  & .keySources label{display:flex;align-items:center;gap:8px;white-space:nowrap}
+  & .keySources select{min-width:0;font-size:16px}
+  & form{margin-top:6px}
+  & small{font-size:11px}
+ }
+}
+
+/* The screen is the file target. Transport and retry controls stay independent. */
+body.console.focus[data-monitor][data-finish] main #rows .channel.digital .monitor{
+ & button.screenPicker{
+  position:absolute;inset:0;width:100%;height:100%;z-index:1;cursor:pointer;
+  margin:0;padding:0;border:0;border-radius:inherit;box-shadow:none;background:none;transform:none
+ }
+ & button.screenPicker:disabled{cursor:wait}
+ & button.screenPicker:is(:focus-visible,:enabled:hover){
+  box-shadow:inset 0 0 0 1px var(--deck);background:#ffffff05
+ }
+ & :is(.rateValue,.trackStatus button){position:relative;z-index:2}
+}
+body.console.focus[data-monitor][data-finish] main #saveStatus+footer{
+ position:static;background:none;border:0;border-radius:0;box-shadow:none;
+ backdrop-filter:none;-webkit-backdrop-filter:none
+}
+#harmonyDetails #localChords{color:#a6e5d5;font-variant-numeric:tabular-nums}
+#localChords:empty{display:none}
+body.console.focus[data-monitor][data-finish] main #rows .compactPanel .extras .eqMode[aria-pressed=true]{
+ color:var(--deck);background:#16181b;box-shadow:inset 0 1px 2px #0008
+}
+@media(max-width:1079px) and (orientation:landscape) and (max-height:600px){
+ body.console.focus[data-monitor=studio][data-finish] main #transition #master #tempo{
+  width:62px;padding-inline:2px;appearance:textfield
+ }
+ #tempo::-webkit-inner-spin-button{appearance:none}
+ body.console.focus[data-monitor=studio] main #rows .compactPanel .extras{
+  gap:4px 7px;
+  & .trackKey{order:1;flex-basis:100%}
+  & button{min-height:32px;padding:3px 6px}
+ }
+}

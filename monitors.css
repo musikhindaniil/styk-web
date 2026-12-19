@@ -1,0 +1,374 @@
+/* Monitor comparison only. Each channel uses the existing transport and timeline. */
+#displayPicker{display:flex;justify-content:center;gap:3px;padding:10px 0 13px}
+body.console.focus #displayPicker button{
+ background:none;border:1px solid transparent;padding:6px 14px;color:#9a9ca2;
+ font:500 13px var(--ui);box-shadow:none;border-radius:8px;min-height:34px
+}
+body.console.focus #displayPicker button:is(:hover,[aria-pressed=true]){
+ background:#ffffff10;color:#f0f1f3;border-color:#ffffff1c
+}
+body.console.focus[data-finish][data-monitor]{
+ --case:#383b40;--shade:#202125;--violet:#86d6ff;--peach:#ff9b62;--mint:#8fe3bd;
+ --printed:#e2e3e6;--dim:#b1b4bc;--face:#323336;
+ padding-top:clamp(0px,calc((100svh - 825px)/2),42px);
+ background:radial-gradient(ellipse at 50% 10%,#26282b,#0b0c0e 75%) fixed;
+ & main{border-radius:18px;--inset:clamp(12px,1.8vw,28px)}
+ & header #tour{font-size:0;width:38px;gap:0;padding:0;justify-content:center}
+ & header :is(#tour,#look){opacity:.75}
+ & header #tour:hover{opacity:1}
+ & header #needles{display:none}
+ & header .mixHeader:after{max-width:12vw;opacity:.55}
+ & header #mixInfo{box-shadow:none;background:transparent;border:0;font-family:ui-monospace,monospace;color:#a5a9ae;font-weight:400}
+ & header #mixInfo:before{font-size:20px;text-shadow:none;color:#e3e6e9}
+ & main .mixHeader .mixToolbar button{
+  background:linear-gradient(#ffffff09,#00000009);color:#cdcfd4;border-color:#ffffff25;box-shadow:none;font-size:13px
+ }
+ & #transition .waveTools{padding-block:7px 3px}
+ & #transition #entryActions button,& #master .bpmbar button,& main #saveStatus+footer button,
+ & main #rows .digital :is(.parts,.channelActions) button{
+  --base-key:var(--face);
+  color:#c3c5cb;background:linear-gradient(165deg,#ffffff0c,transparent 70%),linear-gradient(var(--base-key),#00000016),var(--base-key);
+  border:1px solid #111216;border-radius:6px;text-shadow:0 -1px #131416;
+  box-shadow:inset 0 1px 0 #ffffff26,inset 1px 0 #ffffff08,inset 0 -2px 1px #0002,0 1px #08090b,0 2px 1px #0003;
+  transition:transform .08s,box-shadow .1s,filter .1s;transform:translateY(-1px)
+ }
+ & #transition #entryActions button:disabled{opacity:.48;transform:none;box-shadow:none}
+ & main #rows .digital :is(.parts,.channelActions) button[aria-pressed=true]{
+  transform:translateY(1px);color:color-mix(in srgb,var(--deck) 53%,white);
+  background:radial-gradient(ellipse at 50% 70%,color-mix(in srgb,var(--deck) 35%,transparent),transparent 75%),
+    linear-gradient(#202124,#18191b);
+  box-shadow:inset 0 2px 3px #0009,inset 0 -1px 0 color-mix(in srgb,var(--deck) 48%,transparent),0 1px #ffffff21;
+  text-shadow:0 0 9px var(--deck)
+ }
+ & main #rows .digital :is(.parts,.channelActions) button:enabled:active,
+ & main #saveStatus+footer button:enabled:active,& #transition button:enabled:active,
+ & main .mixHeader .mixToolbar button:enabled:active{
+  transform:translateY(2px);box-shadow:inset 0 3px 4px #0009,0 1px #ffffff21;filter:brightness(.91)
+ }
+ & main #saveStatus+footer #play{
+  color:#231308;background:linear-gradient(#ff905c,#ff6929);text-shadow:0 1px #ffffff40;
+  box-shadow:inset 0 1px 0 #ffceac,inset 0 -2px 1px #0002,0 1px 1px #070708
+ }
+ & main #saveStatus+footer #play[aria-pressed=true]{
+  transform:translateY(1px);box-shadow:inset 0 2px 3px #57260f9e,0 1px #fff2;
+  background:radial-gradient(ellipse at center,#ffb470,#ff6f32 85%)
+ }
+ & main #saveStatus+footer #save{background:linear-gradient(#53555a,#424348);color:#eee}
+ & main #saveStatus+footer #seek{opacity:.8;height:18px}
+ & #master :is(#tempo,#len){font-weight:520;color:#ffae7b}
+ & #moveHint{color:#bec0c6}
+ & main #rows .channel.digital{
+  display:grid;grid-template-columns:minmax(0,1fr) 56px;grid-template-areas:"screen vol" "pads vol" "keys vol";
+  padding:19px 18px 15px;gap:13px 16px;min-width:0;border:0;border-radius:0;background:none;box-shadow:none;
+  & .monitor{grid-area:screen}
+  & .parts{grid-area:pads;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:0;gap:5px}
+  & .parts button{padding-inline:0;font-size:clamp(11px,.865vw,14px);min-height:47px;font-weight:540}
+  & .channelActions{grid-area:keys;display:flex;align-items:center;margin:0;gap:6px}
+  & .channelActions button{min-width:37px;min-height:33px}
+  & .channelActions .settingsKey{
+   margin-left:auto;gap:9px;display:flex;align-items:center;padding:5px 10px;font-size:12px;
+   background:none;border-color:transparent;box-shadow:none;color:#c2c4c9;
+   & i{width:6px;height:6px;border-right:1px solid;border-bottom:1px solid;transform:rotate(45deg);margin-bottom:3px}
+   &[aria-expanded=true] i{transform:rotate(225deg);margin:3px 0 0}
+   &:hover,&[aria-expanded=true]{color:white;background:#ffffff09}
+  }
+  & .fader{
+   grid-area:vol;display:flex;flex-direction:column;align-items:center;gap:7px;justify-content:center;
+   align-self:stretch;font-size:11px;color:#b6b9bf
+  }
+  & .fader output{text-align:center}
+  & .fader .peak{display:none}
+  & .fader input{
+   writing-mode:vertical-lr;direction:rtl;background:none;width:40px;height:132px;min-height:100px;
+   flex:1 0 0;cursor:ns-resize;--fill-dir:to top
+  }
+  & .fader input::-webkit-slider-runnable-track{
+   width:7px;height:100%;background:linear-gradient(var(--fill-dir),var(--deck) var(--fill),#08090b var(--fill));
+   box-shadow:inset 0 0 2px 1px #0008,1px 0 #ffffff24;border-radius:4px
+  }
+  & .fader input::-webkit-slider-thumb{
+   width:34px;height:22px;margin:0 -14px;border-radius:4px;border:1px solid #060708;
+   background:linear-gradient(#58595e,#252628 25%,#171719 43%,#e4e3dc 45% 54%,#131416 56%,#393a40 82%,#151619);
+   box-shadow:0 2px 3px #0007,inset 0 1px #ffffff40
+  }
+ }
+ & main .tracks:not(.three) #rows .deskTrack:nth-child(2) .digital{
+  grid-template-columns:56px minmax(0,1fr);grid-template-areas:"vol screen" "vol pads" "vol keys";
+  border-left:1px solid #0009;box-shadow:inset 1px 0 #ffffff1c
+ }
+}
+body.console.focus[data-monitor] main #rows .digital .monitor{
+ min-width:0;position:relative;display:grid;grid-template-rows:auto 1fr auto;align-items:center;
+ height:136px;padding:12px 15px;overflow:hidden;isolation:isolate;
+ --glow:color-mix(in srgb,var(--deck) 15%,transparent);
+ background:linear-gradient(160deg,#ffffff0c,transparent 48%),radial-gradient(ellipse at 45% 105%,var(--glow),transparent 78%),#06080b;
+ border-radius:10px;border:2px solid #101113;
+ box-shadow:inset 0 3px 7px #000,0 -1px 1px #050608,0 1px 1px #ffffff4f,0 0 0 4px #1011133d;
+ &:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(157deg,#ffffff09,transparent 29%,#ffffff05 30%,transparent 50%)}
+ & .channelTop{min-width:0;display:flex;gap:10px;align-items:center}
+ & .channelTop h2{min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:#e7eaef;font-size:18px;font-weight:560;letter-spacing:-.03em}
+ & .num,& small,& .readout{font:500 12px/1.1 ui-monospace,"SF Mono",monospace;letter-spacing:.01em;text-shadow:0 0 8px var(--glow)}
+ & .num{color:var(--deck);border:1px solid currentColor;background:var(--glow);height:21px;width:21px;border-radius:4px}
+ & small{margin-left:auto;padding:0;white-space:nowrap;background:transparent;color:var(--deck);box-shadow:none;border:none}
+ & .scope{height:100%;padding:6px 0;overflow:hidden}
+ & .scope canvas{display:block;height:100%;width:100%;background:transparent;cursor:default;filter:drop-shadow(0 0 4px var(--glow))}
+ & .readout{display:flex;align-items:center;gap:14px;color:#a7b0bc}
+ & .lcdTime{color:var(--deck);font-size:14px}
+ & .lcdTime:before{content:"";display:inline-block;width:6px;height:6px;margin:0 7px 2px 0;border-radius:50%;background:#444850}
+ & .lit:before{background:currentColor;box-shadow:0 0 8px currentColor}
+ & .syncState{font:inherit;color:inherit;max-width:none;white-space:nowrap}
+}
+
+body.console.focus[data-monitor] main #rows .digital .compactPanel{
+ grid-column:1/-1;min-width:0;border-top:1px solid #151619;padding:8px 0 0;box-shadow:inset 0 1px #ffffff0f;
+ display:grid;gap:6px;container-type:inline-size;
+ & :is(.sourceFields,.eqFields){display:flex;gap:14px;align-items:center}
+ & :is(.trackField,label){
+  display:flex;align-items:center;gap:6px;justify-content:space-between;flex:1;min-width:0;
+  color:#c5c7cc;font-size:12px;line-height:1.2
+ }
+ & .trackField:last-child{flex:1.35}
+ & input[type=number]{margin:0;padding:2px 4px;background:#141518;color:#f0f0ed;font-size:14px;
+  width:70px;border:1px solid #0c0d0e;border-radius:4px;min-height:30px;height:30px;box-shadow:0 1px #fff2}
+ & .extras{display:flex;align-items:center;gap:8px}
+ & .extras button{font-size:12px;padding:4px 8px}
+ @container(max-width:485px){
+  & :is(.sourceFields,.eqFields){gap:5px}
+  & :is(.trackField,label){font-size:11px;gap:2px}
+  & .eqFields label{flex-direction:column;align-items:stretch}
+  & .eqFields input[type=number]{width:100%}
+  & .trackField:last-child{flex:1.5}
+ }
+ @container(max-width:380px){
+  & .trackField{flex-direction:column;align-items:stretch}
+  & .trackField input[type=number]{width:100%}
+ }
+}
+/* A phosphor dot display and edge-lit mechanical switches. */
+body.console.focus[data-finish][data-monitor=matrix]{
+ --case:#383736;--shade:#232222;--violet:#ffc176;--peach:#ff8156;
+ & main #rows .channel.digital .monitor{
+  background:radial-gradient(ellipse at 43% 88%,var(--glow),transparent 72%),#100c09;
+  border-radius:5px;color:var(--deck);
+  & .channelTop h2{color:var(--deck);font-weight:520;font-size:17px}
+  & .readout{color:var(--deck)}
+  & .scope canvas{filter:drop-shadow(0 0 5px var(--glow))}
+ }
+ & main #rows .channel.digital .parts button{
+  text-align:left;display:flex;flex-direction:column;align-items:flex-start;padding-left:11px;gap:9px;
+  &:before{content:"";width:16px;height:3px;border-radius:1px;background:#151414;box-shadow:0 1px #ffffff20}
+  &[aria-pressed=true]{
+   background:linear-gradient(#282422,#272322);text-shadow:none;color:#ffe4c6;
+   box-shadow:inset 0 2px 3px #000a,0 1px #ffffff29;
+   &:before{background:#ffecce;box-shadow:0 0 3px 1px var(--deck),0 0 10px 3px #ff671788}
+  }
+ }
+}
+@media(min-width:1080px){
+ body.console.focus[data-finish][data-monitor=matrix] main .tracks:not(.three) #rows{
+  & .channel.digital{
+   grid-template-columns:minmax(0,1fr) minmax(220px,45%) 58px;
+   grid-template-areas:"screen pads vol" "screen keys vol";column-gap:14px;
+  }
+  & .deskTrack:nth-child(2) .digital{
+   grid-template-columns:58px minmax(220px,45%) minmax(0,1fr);
+   grid-template-areas:"vol pads screen" "vol keys screen"
+  }
+  & .digital .monitor{
+   height:208px;grid-template-rows:auto minmax(0,1fr) auto;padding:12px;
+   & .channelTop{display:grid;grid-template-columns:21px minmax(0,1fr);gap:7px}
+   & .channelTop h2{width:100%}
+   & small{grid-column:1/-1;justify-self:start;margin-left:0}
+   & .readout{display:grid;grid-template-columns:1fr auto;gap:7px 4px;font-size:11px}
+   & .lcdTime{grid-column:1/-1;font-size:30px;font-weight:400;letter-spacing:-.04em}
+   & .lcdTime:before{margin-bottom:6px}
+  }
+  & .digital .parts{grid-template-columns:repeat(3,1fr);gap:8px}
+  & .digital .parts button{padding-left:6px;min-height:65px}
+  & .digital .channelActions .settingsKey{padding-inline:3px}
+ }
+}
+/* Split LCD. A history of the rendered peaks sits beside the title. */
+body.console.focus[data-finish][data-monitor=pulse]{
+ --case:#303537;--shade:#191c1e;--violet:#76ebc2;--peach:#b7a3ff;--mint:#ffb66c;
+ & main #rows .channel.digital .monitor{
+  grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto auto;
+  column-gap:18px;height:105px;border-radius:14px;
+  background:linear-gradient(150deg,#18191a,#08090a 52%,var(--glow)),#08090a;
+  & .scope{grid-column:2;grid-row:1/3}
+  & .channelTop h2{font-size:21px}
+  & .readout{gap:9px;font-size:11px}
+  & .lcdTime{font-size:16px}
+ }
+ & main #rows .digital .parts button{
+  border-radius:10px;min-height:55px;
+  &[aria-pressed=true]{
+   background:linear-gradient(#1012123d 0%,transparent 22%,#ffffff1a 96%),var(--deck);
+   color:#15181b;text-shadow:none;box-shadow:inset 0 2px 3px #10111270,0 1px #ffffff28
+  }
+ }
+}
+@media(min-width:1080px){
+ body.console.focus[data-finish][data-monitor=pulse] main .tracks:not(.three) #rows .deskTrack:nth-child(n) .channel.digital{
+  grid-template-areas:"screen screen" "pads pads" "vol keys";grid-template-columns:1fr auto;gap:16px;
+  & .channelActions .settingsKey{margin-left:4px}
+  & .fader{grid-area:vol;flex-direction:row;gap:8px}
+  & .fader input{width:100%;height:36px;min-height:0;writing-mode:horizontal-tb;direction:ltr;cursor:ew-resize;--fill-dir:to right}
+  & .fader input::-webkit-slider-runnable-track{width:100%;height:7px}
+  & .fader input::-webkit-slider-thumb{width:21px;height:31px;margin:-12px 0;background:linear-gradient(90deg,#55565a,#121314 42%,white 44% 54%,#191919 56%,#505154)}
+ }
+}
+@media(max-width:1079px){
+ body.console.focus[data-finish][data-monitor] main .tracks #rows .deskTrack .channel.digital{
+  padding:12px;gap:10px;grid-template-columns:minmax(0,1fr) 58px;
+  & .parts{grid-template-columns:repeat(3,1fr)}
+  & .parts button{min-height:37px;font-size:12px}
+  & .monitor{height:114px;padding:10px}
+ }
+ body.console.focus[data-finish][data-monitor] main .tracks:not(.three) #rows .deskTrack:nth-child(2) .channel.digital{grid-template-columns:58px minmax(0,1fr)}
+}
+body.console.focus[data-finish][data-monitor] main .tracks.three #rows .digital{
+ padding:12px 9px;gap:10px;grid-template-columns:minmax(0,1fr) 58px;
+ & .parts{grid-template-columns:repeat(3,1fr)}
+}
+body.console.focus[data-finish][data-monitor] main .tracks.three #rows .digital .monitor,
+body.console.focus[data-finish][data-monitor] main .tracks #rows .digital .monitor{
+ grid-template-rows:auto minmax(0,1fr) auto
+}
+body.console.focus[data-finish][data-monitor=pulse] main .tracks #rows .digital .monitor{
+ grid-template-rows:auto auto
+}
+body.console.focus[data-finish][data-monitor=pulse] main .tracks.three #rows .digital .monitor{
+ grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;
+ & .scope{grid-area:auto}
+}
+@media(max-width:1079px){
+ body.console.focus[data-finish][data-monitor=pulse] main .tracks #rows .deskTrack .channel.digital .monitor{
+  grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;
+  & .scope{grid-area:auto}
+ }
+ body.console.focus[data-finish][data-monitor=matrix] main #rows .channel.digital .parts button{
+  flex-direction:row;align-items:center;gap:6px;padding:0;
+  &:before{width:4px;height:4px}
+ }
+}
+
+body.console.focus[data-finish][data-monitor] main .tracks #rows .deskTrack .digital{
+ & .monitor .readout{font-family:var(--ui);letter-spacing:.005em}
+ & .monitor .lcdTime{font-family:"SF Mono",Menlo,monospace}
+ & .fader{grid-area:vol}
+}
+body.console.focus[data-finish][data-monitor] main #rows .digital .monitor .scope canvas{pointer-events:none}
+body.console.focus[data-finish][data-monitor] main:has(.compactPanel:not([hidden])) .signal canvas{height:54px}
+body.console.focus[data-finish][data-monitor] main:has(.compactPanel:not([hidden])) #saveStatus+footer{padding-block:9px}
+body.console.focus[data-finish][data-monitor] main #rows .digital .fader input::-moz-range-progress{background:var(--deck)}
+body.console.focus[data-monitor].home #drop .turntables .record{display:none}
+body.console.focus[data-monitor].home #drop #focusWave{transform:none}
+#landscapeHint{display:none}
+@media(orientation:portrait) and (max-width:600px){
+ body.focus[data-monitor] :is(main,#displayPicker){display:none}
+ body.focus[data-monitor] #landscapeHint{
+  display:flex;flex-direction:column;min-height:90svh;align-items:center;justify-content:center;
+  gap:12px;color:#c3c5cc;text-align:center;padding:24px;font-size:15px;
+  & svg{color:var(--playKey);margin-bottom:14px}
+  & strong{font-size:24px;letter-spacing:-.04em;color:#f4f5f6}
+  & button{margin-top:18px;min-width:130px}
+ }
+ body.focus[data-monitor]:not(:has(#play[aria-pressed=true])) #landscapeHint button{display:none}
+}
+/* Keep the two decks side by side on phones. Inline the comparison switch
+   and combine transport and editing strips so the waveforms stay in reach. */
+@media(max-width:1079px) and (orientation:landscape) and (max-height:600px){
+ body.console.focus[data-monitor][data-finish]:not(.home){
+  padding:0;background:#121315;
+  & #displayPicker{position:absolute;top:3px;left:43%;transform:translateX(-50%);padding:0;z-index:2}
+  & #displayPicker button{min-height:31px;font-size:11px;padding:4px 8px}
+  & main{width:100%;border-radius:0;box-shadow:none;border:none;--inset:7px;padding:0 8px;background:linear-gradient(150deg,var(--case),var(--shade))}
+  & main header{min-height:37px;padding:1px 6px;gap:7px;flex-wrap:nowrap}
+  & main header .brand{font-size:16px}
+  & main header .brand svg{width:21px}
+  & main header .instrument,& .mixHeader:after{display:none}
+  & main header .mixHeader .mixToolbar button{min-height:30px;font-size:11px;padding:3px 7px}
+  & main header :is(#tour,button[aria-label="Тема студии"]){width:32px;height:32px;min-height:30px;padding:0}
+  & main .tracks{grid-template-columns:repeat(var(--columns),minmax(0,1fr))}
+  & main .tracks:has(#transition) #rows .deskTrack .channel.digital{
+   grid-row:1;order:0;grid-template-columns:minmax(0,1fr) 38px;gap:5px 8px;padding:7px;margin:0;
+   & .monitor{
+    height:64px;border-radius:6px;padding:4px 8px;
+    & .channelTop{gap:5px}
+    & .num{width:16px;height:16px;font-size:10px}
+    & .channelTop h2{font-size:13px}
+    & .channelTop small,& .readout,& .lcdTime{font-size:10px}
+    & .scope{padding:2px 0}
+   }
+   & .parts{grid-template-columns:.89fr 1.07fr .68fr 1.25fr 1fr 1.27fr;gap:3px}
+   & .parts button{min-height:32px;padding:0;font-size:clamp(9px,1.23vw,12px);gap:2px;border-radius:4px}
+   & .channelActions{gap:5px}
+   & .channelActions button{min-width:33px;min-height:30px;font-size:11px;padding:4px}
+   & .fader{font-size:10px;gap:2px}
+   & .fader span{font-size:0}
+   & .fader span:before{content:"VOL";font-size:9px;letter-spacing:.08em}
+   & .fader input{height:100px;width:32px}
+   & .fader input::-webkit-slider-thumb{width:28px;margin:0 -10px}
+   & .compactPanel input{font-size:16px}
+  }
+  & main .tracks:not(.three):has(#transition) #rows .deskTrack:nth-child(2) .channel.digital{grid-template-columns:38px minmax(0,1fr)}
+  & main .tracks:has(#transition:not([hidden])) #transition{display:flex;flex-wrap:wrap;gap:4px;padding:5px 6px;grid-row:2}
+  & main #master{display:flex;flex:1;gap:5px 7px;flex-wrap:wrap;align-items:center}
+  & main #transition #master .bpmbar{display:flex;flex-wrap:nowrap;align-items:center;white-space:nowrap}
+  & main #master .bpmbar label{margin-right:5px}
+  & main #master :is(strong,label){font-size:11px}
+  & main #master :is(button,input,select){min-height:31px;height:31px;font-size:12px;padding:3px}
+  & main #transition #master .bpmbar button{width:30px;flex:none}
+  & main #master #tempo{width:58px;font-size:16px}
+  & main #master .mixLength #len{width:110px;font-size:12px}
+  & main #master #tempoBox{flex:1 1 auto;justify-content:center;gap:6px}
+  & main #transition .waveTools{padding:0;align-self:center}
+  & main #transition #entryActions{gap:5px;width:auto}
+  & main #transition #entryActions button{font-size:11px;padding:3px 5px;min-height:31px}
+  & main #transition #back span,& main #moveHint{display:none}
+  & main #transition #master #tempoBox{flex-basis:auto}
+  & main #transition #master .mixLength #len{width:103px}
+  & main .tracks:has(#transition) #timelineRuler.timelineRuler{grid-row:3;height:19px;min-height:0;padding:1px 6px;grid-template-columns:28px auto;border-width:1px}
+  & main .tracks:has(#transition) #timelineRuler .ticks{padding:0;margin:0;min-height:0;height:14px;line-height:14px;font-size:10px}
+  & main .tracks #rows .deskTrack .trackLane{grid-row:var(--lane);margin:0!important;padding:3px 6px;grid-template-columns:28px minmax(0,1fr)}
+  & main .tracks #rows .deskTrack .trackLane .laneName{font-size:10px;width:18px;height:18px;border-radius:4px}
+  & main .tracks #rows .signal canvas{height:clamp(30px,calc((100svh - 314px)/2),54px)}
+  & main .cueHandle{width:31px;height:30px;border-radius:6px;left:max(14px,calc(var(--cue) - 17px))}
+  & main .cueHandle svg{width:20px}
+  & main #saveStatus+footer{display:flex;align-items:center;gap:9px;flex-wrap:nowrap;padding:6px 5px;bottom:0;border-radius:0}
+  & main #saveStatus+footer #seek{order:0;min-width:40px;flex:1}
+  & main #saveStatus+footer :is(label,#clock,button){font-size:12px}
+  & main #saveStatus+footer button{min-height:34px;padding:4px 10px;min-width:0}
+  & main #saveStatus+footer #play{min-width:95px}
+  & main #saveStatus+footer button[aria-label="Стоп"]{font-size:0;gap:0}
+  & main #saveStatus+footer #save{padding-inline:10px}
+ }
+ body.console.focus[data-monitor=matrix] main #rows .channel.digital .parts button:before{display:none}
+}
+@media(max-width:725px) and (orientation:landscape){
+ body.console.focus[data-monitor][data-finish] main #transition{
+  & #master :is(label,strong){font-size:10px}
+  & #master #tempo{width:49px}
+  & #master #tempoBox.aligned strong:before{display:none}
+  & #master .mixLength #len{width:92px}
+  & #entryActions #audition svg{display:none}
+ }
+}
+@media(max-width:1079px) and (orientation:landscape) and (max-height:600px){
+ body.console.focus[data-finish][data-monitor]:not(.home) main .tracks.three:has(#transition) #rows .digital{
+  grid-template-columns:minmax(0,1fr) 32px;gap:5px;
+  & .parts{grid-template-columns:repeat(3,1fr)}
+  & .monitor .syncState{display:none}
+  & .channelActions{gap:4px}
+  & .channelActions button{padding:0;min-width:28px}
+ }
+ body.console.focus[data-finish][data-monitor]:not(.home) main .tracks.three:has(#transition) #rows .deskTrack:nth-child(3) .digital{border-left:1px solid #0009}
+}
+@media(min-width:1080px) and (max-width:1199px){
+ body.console.focus[data-finish][data-monitor=matrix] main .tracks:not(.three) #rows .deskTrack .channel.digital{
+  padding-inline:10px;column-gap:9px;
+  & .monitor{padding:8px}
+  & .readout{gap:6px;font-size:10px}
+ }
+}

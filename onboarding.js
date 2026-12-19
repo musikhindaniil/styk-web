@@ -46,7 +46,7 @@ function createOnboarding(getTracks, pauseMix) {
 
   function preparationText() {
     const tracks = getTracks();
-    const pending = tracks.findIndex(track => track.processing || !['ok', 'error', 'source'].includes(track.status));
+    const pending = tracks.findIndex(track => track.processing || !['ok', 'error', 'source', 'empty'].includes(track.status));
     if (pending < 0) {
       if (!tracks.length) return '';
       if (tracks.some(track => track.status === 'source') && visible(get('#autoBuild'))) return 'Запустите автомэшап, когда будете готовы.';
@@ -90,11 +90,11 @@ function createOnboarding(getTracks, pauseMix) {
         return { target: get('#play'), title: quick ? 'Ваш мэшап готов' : 'Услышьте сочетание',
           text: quick ? 'Нажмите «Слушать», чтобы услышать сочетание своих песен.' : 'Запустите микс. «Пауза» оставляет позицию, а «Стоп» возвращает к началу.' };
       case 2:
-        return { target: inFirst('.parts button'), title: 'Оставьте голос первой песни',
-          text: 'Подсвеченные партии звучат в миксе. Оставьте «Вокал» включённым и попробуйте выключить лишние партии.' };
+        return { target: inFirst('.parts button'), title: 'Выберите партии первой песни',
+          text: 'Подсвеченные партии звучат в миксе. Попробуйте оставить «Вокал» и «Ударные».' };
       case 3:
-        return { target: inSecond('.parts > button:nth-child(5)'), title: 'Добавьте музыку второй песни',
-          text: '«Музыка» включает ударные, бас и остальные инструменты. Попробуйте убрать «Ударные», если биты мешают друг другу.' };
+        return { target: inSecond('.parts > button:nth-child(3)'), title: 'Добавьте бас и остальные инструменты',
+          text: 'На B оставьте «Бас» и «Остальное». Кнопка «Музыка» включает ещё и ударные, а они уже звучат на A.' };
       case 4:
         return { target: inSecond('[data-coach="solo"]') || inSecond('.line button:nth-of-type(2)'), title: 'Послушайте дорожку отдельно',
           text: 'Соло оставляет слышимой только эту дорожку. Нажмите ту же кнопку ещё раз, чтобы вернуть обе.' };
@@ -105,24 +105,26 @@ function createOnboarding(getTracks, pauseMix) {
         return { target: get('#tempo'), title: 'Задайте общий темп',
           text: 'BPM — число ударов в минуту. Измените общий темп и послушайте, как меняется ощущение от микса.' };
       case 7:
-        return { target: inSecond('input[type="checkbox"]'), title: 'Привяжите песню к темпу',
-          text: 'Включите «В темп» у второй дорожки, чтобы она следовала общему BPM. Сравните звучание с исходной скоростью.' };
+        return { target: visible(get('#tempoApply')) ? get('#tempoApply') : get('#tempoRecommendation'), title: 'Сверьте темп',
+          text: '«Подогнать» меняет скорость дорожек под общий BPM. Если темп уже выровнен, попробуйте изменить BPM микса. Неизвестный BPM можно ввести в настройках дорожки.' };
       case 8:
-        return { target: inSecond('canvas'), title: 'Найдите нужное место на волне',
+        return { target: inSecond('.signal canvas') || inSecond('canvas'), title: 'Найдите нужное место на волне',
           text: document.body.classList.contains('console')
             ? 'Нажмите на волну, чтобы услышать микс с этого места. Вертикальная линия показывает, где сейчас играет звук.'
             : 'Нажмите на волну, чтобы выбрать начало фрагмента. Вертикальная линия отмечает выбранное место.' };
       case 9: {
+        if(visible(inSecond('.draggableWave')))return {target:inSecond('.draggableWave'),title:'Сдвиньте любую дорожку',
+          text:'Тяните волну влево или вправо, чтобы изменить момент вступления. Проверьте результат кнопкой «Слушать переход». Вернуть прежнее время можно кнопкой «Отменить».'};
         const field = inSecond('[data-coach-field="a"]');
         return { target: visible(field) ? field : inSecond('summary'), title: 'Поправьте первую долю',
           text: 'Если голос входит чуть раньше или позже бита, сдвиньте начало одной дорожки и снова послушайте стык.' };
       }
       case 10:
         return { target: get('#len'), title: 'Выберите длину фрагмента',
-          text: 'Начните с 8 тактов, чтобы быстро услышать один проход. Для более длинной фразы попробуйте 16 тактов.' };
+          text: 'Начните с 30 секунд. Для более длинного микса выберите минуту или задайте длину вручную.' };
       case 11:
         return { target: get('#save'), title: 'Сохраните свой мэшап',
-          text: 'Когда результат нравится, откройте «Сохранить микс». Готовый WAV можно скачать на устройство или загрузить на Google Диск.' };
+          text: 'Когда результат нравится, откройте «Сохранить». Готовый WAV можно скачать на устройство или загрузить на Google Диск.' };
     }
   }
 
@@ -360,6 +362,7 @@ function createOnboarding(getTracks, pauseMix) {
       return;
     }
     if (!firstTwoRows().length) { close(); return; }
+    if ([6,7,10].includes(route[position]) && !get('#mixSettings').hidden) get('#mixSettings').open=true;
     const step = stepInfo();
     const stepTarget = step.target;
     const target = visible(stepTarget) ? stepTarget : null;

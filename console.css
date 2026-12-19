@@ -1,0 +1,388 @@
+@import url("./pult.css?v=20261220-1");
+@import url("./orbit.css?v=20261220-1");
+
+/* Finish studies use one instrument, one transport and the active project. */
+body.console.focus[data-finish]{
+ --case:#414248;--shade:#222327;--edge-top:#a6a8af;--printed:#eeeae5;--dim:#c0bfbc;
+ --pad:#373638;--keyFace:#454447;--playKey:#ff682b;--keyInk:#151211;
+ --washA:transparent;--washB:transparent;--keyLight:#e4dfd4;--radius:5px;
+ background:radial-gradient(ellipse at 43% 0%,#282827,#0b0b0d 76%) fixed;
+ padding:clamp(10px,calc((100svh - 765px)/2),58px) 0 24px
+}
+body.console.focus[data-finish=titanium]{
+ --case:#d2ccc0;--shade:#97948e;--edge-top:#fff;--printed:#1b1a1b;--dim:#363638;
+ --pad:#bbb6ad;--keyFace:#eee9df;--playKey:#ff6326;--keyInk:#131313;
+ --keyLight:#fcf7ed;background:radial-gradient(ellipse at 50% 0,#4f4d48,#191918 80%) fixed
+}
+body.console.focus[data-finish=club]{
+ --case:#242939;--shade:#0d0f19;--edge-top:#8895aa;--printed:#eef4ff;--dim:#c1cada;
+ --pad:#1c2231;--keyFace:#30384b;--playKey:#87e6ff;--keyLight:#d4e3ff;--radius:8px;
+ --washA:#106cce48;--washB:#c4365a4a;
+ background:radial-gradient(ellipse at 10% 20%,#12213c,transparent 44%),radial-gradient(ellipse at 88% 30%,#330d2d,transparent 40%),#05070e
+}
+#finishPicker{display:flex;gap:6px;justify-content:center;margin:10px auto 14px}
+body.focus #finishPicker button{border-radius:24px;padding:6px 18px;font-size:13px}
+body.focus #finishPicker [aria-pressed=true]{background:#f1f1f2;color:#141416}
+body.console.focus[data-finish] main{
+ --inset:clamp(14px,2vw,32px);--bolt:radial-gradient(circle,#080809 0 15%,#111 19%,#5a5957 23%,#222224 36%,#0d0e10 48%,#000 56%,#b7b5af 62%,transparent 70%);
+ width:min(96%,1550px);padding:0 var(--inset) 5px;margin:0 auto;position:relative;
+ background:var(--bolt) left 11px top 12px/11px 11px no-repeat,var(--bolt) right 11px top 12px/11px 11px no-repeat,
+ var(--bolt) left 11px bottom 12px/11px 11px no-repeat,var(--bolt) right 11px bottom 12px/11px 11px no-repeat,
+ url(hardware/grain.svg),radial-gradient(ellipse at 8% 22%,var(--washA),transparent 43%),radial-gradient(ellipse at 94% 22%,var(--washB),transparent 43%),
+ linear-gradient(116deg,#ffffff0e,transparent 35%,#00000012),linear-gradient(166deg,var(--case),var(--shade) 89%);
+ color:var(--printed);border:2px solid #080809;border-radius:23px;
+ box-shadow:inset 0 2px 1px var(--edge-top),inset 2px 0 2px #ffffff54,inset -2px 0 1px #0007,inset 0 -3px 1px #0007,
+ 0 0 0 1px #80818a76,0 3px 0 #121214,0 7px 0 #242427,0 10px 0 #070708,0 18px 22px #000a,0 38px 75px #0007
+}
+body.focus[data-finish]:not(.home) header{padding:10px 8px;min-height:60px;gap:12px;border-bottom:1px solid #0008;box-shadow:0 1px #fff2}
+body.focus[data-finish]:not(.home) header .brand{margin:0!important;color:var(--printed)!important}
+body.focus[data-finish] header .brand svg{color:var(--playKey)}
+body.focus[data-finish] header .mixHeader{flex:1;min-width:0;order:0;gap:10px;flex-wrap:nowrap;padding:0}
+body.focus[data-finish] header .mixHeader:after{
+ content:"";flex:1;order:-1;height:21px;max-width:22vw;margin:0 2vw;
+ background:radial-gradient(circle,#050506 1.1px,#08080970 1.7px,#ffffff2e 2px,transparent 2.5px) 0 0/7px 7px
+}
+body.console.focus[data-finish] header .mixHeader h2{font-size:15px;flex:none;color:var(--printed);letter-spacing:-.02em}
+body.console.focus[data-finish] header #mixInfo{color:var(--printed)}
+body.console.focus[data-finish] header button:not(.brand){color:var(--printed)}
+body.console.focus[data-finish] main .workbench{margin:0;gap:0}
+body.focus[data-finish] .tracks{column-gap:0}
+body.console.focus[data-finish] main #rows .channel:has(.platter){
+ background:none;box-shadow:none;border:none;border-radius:0;padding:20px 18px 10px;align-items:center
+}
+body.console.focus[data-finish] #rows .channel:has(.platter):after{display:none}
+body.console.focus[data-finish] #rows .deskTrack+.deskTrack .channel:has(.platter){border-left:1px solid #0009;box-shadow:inset 1px 0 #ffffff29}
+body.console.focus[data-finish] #rows .channel :is(summary,.fader,label,h2,.syncState,.sourceTip){color:var(--printed)}
+body.console.focus[data-finish] #rows .channel .syncState{font-size:11px;font-weight:500;color:var(--dim)}
+body.focus[data-finish] .channel .studioAdvanced{border:0;margin:0;padding:0}
+body.console.focus[data-finish] main #rows .channel summary{font-size:12px;opacity:.89}
+body.console.focus[data-finish] #rows .channel .channelTop small{border-radius:3px;color:var(--deck)}
+body.focus[data-finish] #rows .channel .num{border-radius:4px}
+body.console.focus[data-finish] main #rows .channel .parts{gap:8px}
+body.console.focus[data-finish] main #rows .channel .parts button,
+body.console.focus[data-finish] main #rows .channel .channelActions button,
+body.console.focus[data-finish] main .mixHeader .mixToolbar button,
+body.console.focus[data-finish] main #saveStatus+footer button,
+body.console.focus[data-finish] #transition #entryActions button{
+ --cap:var(--keyFace);position:relative;border-radius:var(--radius);border:1px solid #080809;padding-inline:6px;
+ color:var(--printed);background:linear-gradient(145deg,#ffffff14,transparent 48%,#0001),linear-gradient(var(--cap),color-mix(in srgb,var(--cap) 83%,black));
+ box-shadow:inset 1px 1px 1px #fff6,inset -1px -2px 1px #0004,0 2px 0 #121214,0 3px 0 1px #0808089c,2px 6px 6px #0007
+}
+body.console.focus[data-finish] main #rows .channel .parts button[aria-pressed=true]{
+ --cap:var(--deck);color:#121214;
+ background:radial-gradient(ellipse at 48% 56%,#fff9,transparent 73%),var(--cap);
+ box-shadow:inset 0 1px 1px #fffa,inset 0 -3px 4px #0003,0 2px 0 #17181b,1px 4px 4px #0006,0 0 10px color-mix(in srgb,var(--deck) 23%,transparent)
+}
+body.console.focus[data-finish] main #rows .channel .channelActions button[aria-pressed=true]{--cap:var(--deck);color:#101219}
+body.console.focus[data-finish] main #rows .channel .channelActions{gap:8px}
+body.console.focus[data-finish] main .mixHeader .mixToolbar button,
+body.console.focus[data-finish] main #saveStatus+footer #save{--cap:var(--keyLight);color:#181818;padding-inline:14px}
+body.console.focus[data-finish] main #saveStatus+footer #play{--cap:var(--playKey);color:var(--keyInk);padding-inline:16px}
+body.console.focus[data-finish] main #saveStatus+footer button{padding-inline:14px}
+body.console.focus[data-finish] main #saveStatus+footer{
+ bottom:0;margin:0;border-radius:0 0 12px 12px;border:none;border-top:1px solid #0008;
+ background:linear-gradient(160deg,var(--case),var(--shade));box-shadow:inset 0 1px 0 #fff2;
+ padding:15px 16px max(16px,env(safe-area-inset-bottom));color:var(--printed);gap:16px
+}
+body.console.focus[data-finish] footer :is(label,#clock){color:var(--printed);accent-color:var(--playKey)}
+body.console.focus[data-finish] footer #seek{accent-color:var(--playKey)}
+body.focus[data-finish] #msg.routine{display:none}
+body.console.focus[data-finish] #transition{background:none;box-shadow:0 -1px #0009,inset 0 1px #ffffff29;border-radius:0;margin:0;padding:13px 8px 9px}
+body.console.focus[data-finish] #master{border:none;padding:0}
+body.console.focus[data-finish] #master :is(label,strong),body.focus[data-finish] #moveHint,body.focus[data-finish] #master #mixLengthStatus{color:var(--printed)}
+body.console.focus[data-finish] #master :is(#tempo,#len){color:#ff9861;font-variant-numeric:tabular-nums;letter-spacing:.03em;border-radius:4px;background:#14110f}
+body.console.focus[data-finish] #master #tempoApply{background:var(--playKey);border-radius:5px}
+body.console.focus[data-finish] #transition .waveTools{padding-block:9px 5px}
+body.console.focus[data-finish] #transition #entryActions button{padding-inline:12px;font-size:13px}
+body.focus[data-finish] #moveHint{font-size:13px}
+body.console.focus[data-finish] .tracks:has(#transition:not([hidden])) :is(.timelineRuler,.trackLane){
+ background:#08090d;border-inline:3px solid #0a0a0b;padding-inline:12px;border-radius:0
+}
+body.console.focus[data-finish] .tracks:has(#transition:not([hidden])) .timelineRuler{
+ border-top:3px solid #030304;padding-top:7px;border-radius:8px 8px 0 0;box-shadow:inset 0 4px 6px #000b,0 -1px 1px #0008
+}
+body.console.focus[data-finish] .tracks .deskTrack:last-child .trackLane{
+ border-radius:0 0 8px 8px;box-shadow:0 1px #ffffff50; margin-bottom:14px
+}
+body.focus[data-finish] #rows .channel .peak{display:none}
+@media(min-width:1080px){
+ body.console.focus[data-finish] .tracks:not(.three) .controls{display:grid;grid-template-columns:minmax(0,1fr) 65px;gap:0 16px}
+ body.console.focus[data-finish] .tracks:not(.three) .controls>*{grid-column:1}
+ body.console.focus[data-finish] .tracks:not(.three) .deskTrack:nth-child(2) .controls{grid-template-columns:65px minmax(0,1fr)}
+ body.console.focus[data-finish] .tracks:not(.three) .deskTrack:nth-child(2) .controls>*{grid-column:2}
+ body.console.focus[data-finish] .tracks:not(.three) #rows .channel .parts button{min-height:46px}
+ body.console.focus[data-finish] .tracks:not(.three) .platter .meter,body.focus[data-finish] .tracks:not(.three) .platter:before{display:none}
+ body.console.focus[data-finish] .tracks:not(.three) #rows .channel .fader{
+  display:grid;grid-template-columns:44px 8px;grid-template-rows:auto 1fr auto;grid-row:1/4;grid-column:2;
+  gap:6px;justify-items:center;justify-content:center;font-size:11px;align-self:stretch
+ }
+ body.console.focus[data-finish] .tracks:not(.three) #rows .deskTrack:nth-child(2) .channel .fader{grid-column:1}
+ body.focus[data-finish] .fader :is(span,output){grid-column:1/-1;text-align:center}
+ body.console.focus[data-finish] .tracks:not(.three) #rows .channel .fader input{
+  writing-mode:vertical-lr;direction:rtl;height:155px;width:42px;grid-column:1;grid-row:2;cursor:ns-resize;
+  background:repeating-linear-gradient(0deg,currentColor 0 1px,transparent 1px 12.5%) center/35px calc(100% - 20px) no-repeat,
+  repeating-linear-gradient(0deg,#888888af 0 1px,transparent 1px 3.125%) center/22px calc(100% - 20px) no-repeat
+ }
+ body.focus[data-finish] .tracks:not(.three) .fader input::-webkit-slider-runnable-track{width:7px;height:100%;background:#07080b;box-shadow:inset 2px 0 3px #000,1px 0 #fff5}
+ body.focus[data-finish] .tracks:not(.three) .fader input::-webkit-slider-thumb{
+  width:36px;height:22px;margin:0 -14px;background:linear-gradient(#060609,#646569 11%,#212125 28%,#07070a 41%,#efebdf 43% 55%,#050507 57%,#47474a 80%,#111113)
+ }
+ body.console.focus[data-finish] .tracks:not(.three) #rows .channel .peak{
+  display:block;width:6px;height:135px;background:linear-gradient(0deg,transparent var(--level,0%),#101114 var(--level,0%)),linear-gradient(0deg,var(--deck) 64%,#ffdb56 85%,#ff4540);
+  mask:repeating-linear-gradient(0deg,black 0 4px,transparent 4px 6px)
+ }
+}
+@media(max-width:760px){
+ body.console.focus[data-finish] main{width:calc(100% - 12px);padding-inline:9px;border-radius:16px}
+ body.console.focus[data-finish] header{gap:4px;padding:12px 7px 6px;min-height:56px}
+ body.console.focus[data-finish] header .mixHeader :is(h2,#mixInfo),body.focus[data-finish] header .mixHeader:after{display:none}
+ body.console.focus[data-finish] header .mixHeader .mixToolbar button{padding:4px 7px;font-size:12px}
+ body.console.focus[data-finish] main #rows .deskTrack+.deskTrack .channel:has(.platter){border-left:none;border-top:1px solid #0008;box-shadow:inset 0 1px #fff2}
+ body.console.focus[data-finish] main #rows .channel:has(.platter){padding:12px 5px 9px;gap:7px}
+ body.console.focus[data-finish] main #rows .channel .parts{gap:6px}
+ body.console.focus[data-finish] main #rows .channel .channelActions{gap:5px}
+ body.console.focus[data-finish] #transition{padding:10px 2px 7px}
+ body.console.focus[data-finish] #transition #entryActions button{padding-inline:6px}
+ body.console.focus[data-finish] main #saveStatus+footer{gap:6px;padding:9px 6px max(11px,env(safe-area-inset-bottom))}
+ body.console.focus[data-finish] main #saveStatus+footer button{padding-inline:4px!important}
+ body.console.focus[data-finish] .tracks:has(#transition:not([hidden])) :is(.trackLane,.timelineRuler){padding-inline:6px}
+}
+body.console.focus[data-finish] main #saveStatus+footer button#play{
+ background:linear-gradient(163deg,#ffffff3b,transparent 65%,#0002),var(--playKey);
+ box-shadow:inset 1px 1px 1px #fffb,inset -1px -3px 1px #0003,0 2px #171718,0 3px 0 1px #000a,2px 6px 6px #0006
+}
+body.console.focus[data-finish] main #rows .channel .parts button{padding-inline:1px}
+body.console.focus[data-finish] main #rows .channel .peak{grid-area:2/2}
+body.console.focus[data-finish] main #rows .channel .channelActions{flex-wrap:wrap}
+body.console.focus[data-finish] main button:enabled:active{transform:translateY(2px);filter:brightness(.93)}
+body.console.focus[data-finish=titanium] .record{filter:saturate(.79)}
+body.console.focus[data-finish=titanium] main #master .bpmbar button{background:linear-gradient(#eae5da,#ada89f);color:#121212}
+body.console.focus[data-finish=club] main #rows .channel .parts button[aria-pressed=true]{
+ background:linear-gradient(#ffffff4f,transparent),var(--deck);
+ box-shadow:inset 0 0 4px 2px #fff7,inset 0 -3px 2px #0003,0 2px #000,0 1px 14px color-mix(in srgb,var(--deck) 48%,transparent)
+}
+body.console.focus[data-finish=club] .wheel{box-shadow:0 0 0 2px var(--deck),0 0 24px 8px var(--deck)}
+body.console.focus[data-finish=club] .record{filter:saturate(1.3) brightness(1.15)}
+body.console.focus[data-finish=club] #master :is(#tempo,#len){color:#a7e8ff;background:#060d19}
+@media(min-width:1080px) and (max-width:1330px){
+ body.console.focus[data-finish] main #rows .channel .parts button{font-size:11px}
+ body.console.focus[data-finish] main #rows .channel:has(.platter){padding-inline:10px;column-gap:10px}
+ body.console.focus[data-finish] main #rows .channel .channelActions{gap:4px}
+ body.console.focus[data-finish] main #rows .channel .syncState{max-width:80px;text-align:right}
+}
+@media(min-width:761px) and (max-width:980px){
+ body.console.focus[data-finish] main #rows .channel:has(.platter){padding-inline:9px;grid-template-columns:90px minmax(0,1fr)}
+ body.console.focus[data-finish] main #rows .channel .channelActions{gap:4px}
+ body.console.focus[data-finish] header .mixHeader:after{display:none}
+}
+
+/* Shared hardware. The scale spans -40 to 0 dBFS of each deck before EQ. */
+.instrument{display:none}
+body.focus[data-finish]:has(#finishPicker){padding-top:0}
+body.console.focus[data-finish] header .instrument{
+ display:flex;gap:8px;align-items:center;justify-self:center
+}
+body.console.focus[data-finish] header .mixHeader h2{display:none}
+body.console.focus[data-finish] header #mixInfo{
+ display:flex;align-items:baseline;color:#abafae;gap:5px;padding:6px 12px;white-space:nowrap;
+ font-size:13px;line-height:1;font-weight:500;letter-spacing:.012em;
+ background:linear-gradient(163deg,#ffffff14 24%,transparent 26%),linear-gradient(#0a0a0c,#121316 70%,#292d33);
+ border:2px solid #0c0c0d;box-shadow:inset 0 2px 5px #0009,0 1px 1px #fff5;border-radius:7px
+}
+body.console.focus[data-finish] header #mixInfo:before{
+ content:attr(data-now);font-size:26px;color:#f0f7fd;letter-spacing:.015em;
+ font-variant-numeric:tabular-nums;text-shadow:0 0 6px #d6f3ff66
+}
+body.console.focus[data-finish] header #mixInfo:empty:before{content:"0:00"}
+body.focus #needles{display:flex;gap:4px}
+.instrumentDial{
+ display:flex;align-items:flex-end;justify-content:flex-start;padding:1px 5px;
+ position:relative;width:86px;height:42px;overflow:hidden;
+ background:linear-gradient(155deg,#fff1 29%,transparent 31%),radial-gradient(ellipse at 50% 120%,#b54114 0,#471909 42%,#120e11 81%);
+ border:2px solid #09090b;border-radius:6px;
+ box-shadow:inset 0 2px 3px #000a,0 1px 1px #fff5;
+ font:600 10px/1.3 var(--ui);color:#ffccb4
+}
+.instrumentDial:before{
+ content:"";position:absolute;width:82px;height:82px;left:0;top:4px;border-radius:50%;
+ background:radial-gradient(circle,transparent 56%,#ff9d6d 57%,transparent 60%),repeating-conic-gradient(from -62deg,#ffb897 0 2deg,transparent 2deg 12.4deg);
+ mask:radial-gradient(circle,transparent 56%,black 57% 67%,transparent 68%)
+}
+.instrumentDial i{
+ position:absolute;left:50%;top:9px;width:1.5px;height:36px;transform-origin:bottom;
+ background:#ffead6;box-shadow:0 0 4px 1px #ff7748;transform:rotate(var(--peak,-62.5deg));transition:transform 95ms linear
+}
+body.console.focus[data-finish] main #saveStatus+footer label{
+ display:flex;gap:9px;align-items:center;cursor:pointer
+}
+body.console.focus[data-finish] footer input[type=checkbox]{
+ appearance:none;position:relative;display:block;width:36px;height:22px;cursor:pointer;
+ margin:0;border:2px solid #0c0d10;border-radius:5px;background:linear-gradient(#101013,#27282b);
+ box-shadow:inset 1px 1px 4px #000,0 1px 1px #fff4
+}
+body.console.focus[data-finish] footer input[type=checkbox]:after{
+ content:"";position:absolute;left:1px;top:1px;width:15px;height:16px;border-radius:3px;
+ background:linear-gradient(#959599,#414144);box-shadow:0 2px 3px #0009;transition:transform .13s
+}
+body.console.focus[data-finish] footer input[type=checkbox]:checked{
+ background:repeating-linear-gradient(45deg,transparent 0 2px,#ffdc8e60 2px 3px),radial-gradient(circle at 27% 50%,#ffdb78,#ff510c 32%,#641405 75%);
+ box-shadow:inset 0 1px 3px #0009,0 1px 1px #fff4,0 0 10px #ff5c2359
+}
+body.console.focus[data-finish] footer input[type=checkbox]:checked:after{transform:translateX(15px)}
+body.console.focus[data-finish] main #saveStatus+footer #play[aria-pressed=true]{
+ background:radial-gradient(ellipse,#ffca71,var(--playKey) 74%);
+ box-shadow:inset 1px 2px 4px #ffefa58c,0 0 15px #ff682b5c,0 2px 1px #000
+}
+body.console.focus[data-finish] #rows .channel .parts button:enabled:active,
+body.console.focus[data-finish] main #saveStatus+footer button:enabled:active{
+ transform:translateY(2px);box-shadow:inset 0 2px 3px #0005,0 1px #080809
+}
+body.console.focus[data-finish] #master .bpmbar button{width:40px;color:var(--printed);background:linear-gradient(#55565c,#323336);border-radius:5px;box-shadow:inset 0 1px #ffffff40,0 2px #060709,1px 3px 3px #0007}
+body.console.focus[data-finish] #master #tempo,body.console.focus[data-finish] #master #len{
+ text-shadow:0 0 6px #ff782359;background:linear-gradient(165deg,#ffffff0f 30%,transparent 31%),linear-gradient(#100d0e,#241b18);
+ border:1px solid #0d0c0b
+}
+body.console.focus[data-finish] .channelTop h2{text-shadow:0 -1px #0005}
+body.console.focus[data-finish] .channelTop{gap:8px}
+body.console.focus[data-finish] .tracks .trackLane .mixPlayhead{background:#ff6131;box-shadow:0 0 6px #ff602b;z-index:1}
+body.console.focus[data-finish] main #saveStatus+footer{background:linear-gradient(#ffffff06,transparent 45%),var(--shade)}
+body.console.focus[data-finish] main .tracks:has(#transition:not([hidden])) .deskTrack:last-child .trackLane{border-radius:0 0 9px 9px}
+body.console.focus[data-finish] main #rows .channel .fader{color:var(--dim);font-weight:500}
+body.focus[data-finish] :is(#notice,#msg,#saveStatus):empty{display:none}
+body.focus[data-finish] #quality{background:#101014;border-color:#050507;box-shadow:0 1px #fff3}
+body.focus[data-finish] header .mixHeader:after{margin-left:1.1vw;flex:1 1 120px}
+body.focus[data-finish] #rows .studioAdvanced input[type=number]{color:#f4f4f5;background:#15161a}
+@media(max-width:1100px){
+ body.focus[data-finish] header .mixHeader:after{display:none}
+}
+@media(max-width:900px){
+ body.console.focus[data-finish] header #needles{display:none}
+}
+@media(max-width:760px){
+ body.console.focus[data-finish] header .mixHeader .instrument{display:none}
+ body.console.focus[data-finish] #master .bpmbar button{width:100%}
+ body.console.focus[data-finish] main #rows .channel .parts button{padding-inline:0}
+ body.console.focus[data-finish] #moveHint{font-size:12px;line-height:1.3}
+ body.console.focus[data-finish] #saveStatus+footer label{gap:5px}
+ body.console.focus[data-finish] footer input[type=checkbox]{flex-shrink:0}
+ body.console.focus[data-finish] main #rows .channel .syncState{max-width:81px;text-align:right}
+ body.console.focus[data-finish] header:has(#pultPicker:not([hidden])){flex-wrap:wrap}
+ body.console.focus[data-finish] header:has(#pultPicker:not([hidden])) .mixHeader{order:2;flex-basis:100%}
+}
+@media(max-width:365px){
+ body.console.focus[data-finish] header .brand svg{display:none}
+ body.console.focus[data-finish] main #saveStatus+footer{grid-template-columns:1fr 34px 34px 1fr;gap:4px;padding-inline:1px}
+ body.console.focus[data-finish] main #saveStatus+footer label{font-size:11px}
+ body.console.focus[data-finish] main #saveStatus+footer #save .uiIcon{display:none}
+}
+@media(min-width:761px) and (max-height:810px){
+ body.console.focus[data-finish] #transition{padding-block:9px 5px}
+ body.console.focus[data-finish] main #rows .channel:has(.platter){padding-block:12px 6px}
+ body.console.focus[data-finish] #transition .waveTools{padding-block:6px}
+ body.console.focus[data-finish] header{padding-block:7px}
+}
+@media(prefers-reduced-motion:reduce){.instrumentDial i{transition:none}}
+
+/* File intake uses the same enclosure and key travel. */
+body.console.focus[data-finish].home main{
+ width:min(1220px,96%);min-height:clamp(540px,88svh,900px);
+ margin:0 auto;justify-content:center
+}
+body.console.focus[data-finish].home header{min-height:66px}
+body.console.focus[data-finish].home #drop{padding-block:26px 18px}
+body.console.focus[data-finish].home #drop .turntables{width:min(84%,920px);margin-bottom:clamp(26px,4vh,46px)}
+body.console.focus[data-finish].home #drop h2{font-family:var(--ui);font-size:clamp(39px,5vw,70px);text-shadow:0 -2px #08080980;color:var(--printed)}
+body.console.focus[data-finish].home #drop p{font-family:var(--ui);color:var(--dim);margin-bottom:22px}
+body.console.focus[data-finish].home #drop button{
+ border:1px solid #101014;border-radius:7px;
+ box-shadow:inset 1px 1px #fff8,inset 0 -3px 2px #0003,0 3px 0 #141416,0 5px 7px #0009;
+ background:linear-gradient(165deg,#f3eee5,#beb9b2);color:#1c1c1d;font-weight:620
+}
+body.console.focus[data-finish].home #drop .primary{background:linear-gradient(#ffffff40,transparent 50%,#0001),var(--playKey)}
+body.console.focus[data-finish].home #drop button:hover{filter:brightness(1.1)}
+body.console.focus[data-finish].home #drop :is(button:active){transform:translateY(3px)}
+body.console.focus[data-finish].home #drop small,body.console.focus[data-finish].home #focusPrivacy{color:var(--dim)}
+body.console.focus[data-finish].home #focusPrivacy{border-top:1px solid #0008;box-shadow:inset 0 1px #fff2;padding:16px}
+body.console.focus[data-finish].home #focusWave{filter:drop-shadow(0 0 9px #97a5ff55)}
+@media(max-width:760px){
+ body.console.focus[data-finish].home main{width:96%;min-height:94svh;padding-inline:12px}
+ body.console.focus[data-finish].home header{padding-inline:6px}
+ body.console.focus[data-finish].home #drop .turntables{width:92%}
+ body.console.focus[data-finish].home #drop p{max-width:32ch}
+ body.console.focus[data-finish].home #drop button{width:min(252px,94%);margin:6px 0}
+ body.console.focus[data-finish].home #drop .record{width:clamp(78px,25vw,140px)}
+}
+/* Leave space for all six pads and keep the labels clear of the scales. */
+.instrumentDial{padding-left:19px}
+@media(min-width:1080px) and (max-width:1330px){
+ body.console.focus[data-finish] .tracks:not(.three) #rows .channel:has(.platter){grid-template-columns:clamp(150px,15vw,184px) minmax(0,1fr)}
+ body.console.focus[data-finish] .tracks:not(.three) #rows .deskTrack:nth-child(2) .channel:has(.platter){grid-template-columns:minmax(0,1fr) clamp(150px,15vw,184px)}
+}
+@media(max-width:760px){
+ body.console.focus[data-finish]{padding-top:5px}
+ body.console.focus[data-finish]:not(.home) header{padding-block:6px;min-height:48px}
+ body.console.focus[data-finish] header .brand{font-size:18px}
+ body.console.focus[data-finish] header .mixHeader .mixToolbar button{min-height:34px;white-space:nowrap}
+ body.console.focus[data-finish] main #rows .channel:has(.platter){gap:3px 8px;padding-block:8px 6px;margin:0}
+ body.console.focus[data-finish] main #rows .channel .studioAdvanced{padding:0}
+ body.console.focus[data-finish] main #rows .channel .studioAdvanced>summary{padding-block:1px}
+ body.console.focus[data-finish] #transition{padding:6px 2px}
+ body.console.focus[data-finish] #master{gap:4px 9px;padding:0}
+ body.console.focus[data-finish] #master .bpmbar{row-gap:3px}
+ body.console.focus[data-finish] #transition .waveTools{padding:5px 0 0;gap:6px}
+ body.console.focus[data-finish] main #rows .channel .parts{padding-bottom:0;margin:4px 0}
+ body.console.focus[data-finish] main #rows .channel .channelActions{margin-top:1px}
+ body.console.focus[data-finish] main #rows .channel .fader input{height:31px}
+ body.console.focus[data-finish] main #rows .channel .syncState{max-width:88px;line-height:1.15}
+ body.console.focus[data-finish] main .tracks #rows .deskTrack:last-child .trackLane{margin-bottom:3px!important}
+ body.console.focus[data-finish] main #saveStatus+footer{padding-block:7px max(9px,env(safe-area-inset-bottom));gap:4px}
+ body.console.focus[data-finish] main #rows .channel .channelTop small{height:21px}
+}
+@media(max-width:355px){
+ body.console.focus[data-finish] header #tour{padding-inline:5px}
+ body.console.focus[data-finish] header .mixHeader .mixToolbar button{padding-inline:7px}
+ body.console.focus[data-finish] header .mixHeader .mixToolbar button svg{display:none}
+}
+
+/* Recessed jog rings, directional light and satin key caps. */
+body.console.focus[data-finish=graphite]:not([data-pult=vinyl]) .record{
+ box-shadow:0 0 0 2px #05060a,0 -2px 1px 4px #08090d,0 -3px 0 5px #18191e,
+ 0 4px 2px 3px #07080c,0 6px 1px 3px #525767,0 9px 0 5px #07080c,0 10px 1px 5px #ffffff38,
+ 5px 13px 12px 3px #0009,8px 19px 22px #0005,0 0 22px var(--tint)
+}
+body.console.focus[data-finish=graphite] main #saveStatus+footer :is(#stop,#save),
+body.console.focus[data-finish=graphite] main .mixHeader .mixToolbar button{
+ background:repeating-linear-gradient(0deg,#ffffff0a 0 .5px,#00000005 .5px 1px,transparent 1px 2.5px),
+ linear-gradient(130deg,#fff2,transparent 42%,#0001),linear-gradient(var(--cap),color-mix(in srgb,var(--cap) 81%,black))
+}
+body.console.focus[data-finish=graphite] header #mixInfo:before{
+ font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:24px;font-weight:400;letter-spacing:-.04em
+}
+.entryTime{display:none}
+/* The narrow layout shares the bottom row with mute, solo and remove.
+   Expanded controls still use the full width of the channel. */
+@media(max-width:760px){
+ body.console.focus[data-finish] main #rows .channel:has(.platter){
+  --disc-column:clamp(65px,calc(100vw - 290px),98px);
+  grid-template-columns:var(--disc-column) minmax(0,1fr);padding-bottom:9px
+ }
+ body.console.focus[data-finish] main #rows .channel .platter{
+  margin-bottom:36px;gap:5px;padding-top:0
+ }
+ body.console.focus[data-finish] .platter .entryTime{
+  display:block;white-space:nowrap;font-size:11px;color:var(--printed)
+ }
+ body.console.focus[data-finish] main #rows .platter .meter{margin-top:10px}
+ body.console.focus[data-finish] main #rows .channel .studioAdvanced{margin-top:-35px}
+ body.console.focus[data-finish] main #rows .channel .studioAdvanced>summary{
+  width:var(--disc-column);padding:7px 0 6px;text-align:center;font-size:11px
+ }
+ body.console.focus[data-finish] main #rows .channel .studioAdvanced>summary span{display:none}
+}
+
+@media(max-width:364px){
+ body.console.focus[data-finish] main #rows .channel .studioAdvanced>summary{list-style:none}
+ body.console.focus[data-finish] main #rows .channel .studioAdvanced>summary::-webkit-details-marker{display:none}
+ body.console.focus[data-finish] main #rows .channel .studioAdvanced>summary{text-decoration:underline;text-underline-offset:3px}
+ body.console.focus[data-finish] .platter .entryTime{white-space:normal;text-align:center}
+}

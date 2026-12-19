@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-150 -150 300 300">
+ <defs><path id="trace" d="M0-135C29-135 36-126 55-119S102-91 117-61 129-40 131-14 143 29 122 56 102 87 77 107 19 127 0 136-42 125-70 116-103 72-122 51-142 13-133-14-134-58-112-77-93-105-65-116-31-135 0-135Z"/></defs>
+ <g stroke="#bbcce8" fill="none" stroke-width=".7">
+  <use href="#trace" opacity=".45" transform="scale(.92)"/>
+  <use href="#trace" opacity=".38" transform="scale(.96)"/>
+  <use href="#trace" opacity=".29"/>
+  <use href="#trace" opacity=".23" transform="scale(1.04)"/>
+  <use href="#trace" opacity=".17" transform="scale(1.08)"/>
+ </g>
+</svg>

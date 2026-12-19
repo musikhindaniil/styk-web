@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-250 -250 500 500">
+ <defs>
+  <radialGradient id="stud" cx=".31" cy=".25" r=".78">
+   <stop stop-color="#fff"/><stop offset=".36" stop-color="#7f92a2"/><stop offset=".58" stop-color="#1a1e2c"/><stop offset=".86" stop-color="#020307"/><stop offset="1" stop-color="#d5faff"/>
+  </radialGradient>
+  <g id="sector" fill="none" stroke="#e5faff">
+   <circle cx="0" cy="-224" r="7" fill="url(#stud)" stroke="#020710" stroke-width="3"/>
+   <path d="M-2-227L2-221" stroke="#090919" stroke-width="2"/>
+   <path d="M14-225 Q83-222 148-167 M-6-206 V-192 L-18-180 V-152 L-6-140 V-112 M-1-205V-190L-13-178V-156L0-143V-114 M6-208V-187L-7-174V-158L15-136V-116 M30-202V-169L49-150V-106 M36-204V-173L56-153V-126 M56-195L78-173V-147L64-133V-104" opacity=".24" stroke-width="1.6"/>
+   <rect x="-14" y="-189" width="22" height="35" rx="4" fill="#010510" stroke-opacity=".22"/>
+   <path d="M-12-182H5M-12-160H5" stroke-width="4" stroke-opacity=".35"/>
+   <circle cy="-127" r="4" fill="#000" stroke-opacity=".46"/>
+  </g>
+  <g id="quarter"><use href="#sector"/><use href="#sector" transform="rotate(45)"/></g>
+ </defs>
+ <g fill="none" stroke="#dbfbff">
+  <circle r="247" stroke-width="2" opacity=".6"/>
+  <circle r="239" stroke-width="9" pathLength="180" stroke-dasharray=".26 .74" opacity=".35"/>
+  <circle r="231" opacity=".52"/>
+  <circle r="212" stroke-width="2" opacity=".65"/>
+  <circle r="199" stroke-width="5" pathLength="96" stroke-dasharray=".34 .66" opacity=".56"/>
+  <circle r="151" stroke-width="8" pathLength="120" stroke-dasharray=".16 .84" opacity=".48"/>
+  <circle r="139" stroke-width="2.2" opacity=".6"/>
+  <circle r="107" stroke-width="1.4" opacity=".54"/>
+ </g>
+ <use href="#quarter"/><use href="#quarter" transform="rotate(90)"/>
+ <use href="#quarter" transform="rotate(180)"/><use href="#quarter" transform="rotate(270)"/>
+</svg>
