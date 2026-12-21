@@ -411,6 +411,21 @@ body #tutorialDialog{padding:0;border:1px solid #3a3c48;border-radius:15px;backg
 body.importingTracks main .workbench{display:block;grid-template-columns:minmax(0,1fr)}
 body.importingTracks .workbench .mixControls{display:none!important}
 body.importingTracks .workbench .tracks{width:100%;min-width:0}
+html:has(#intro[open]){overflow:hidden}
+#intro[open],body.console.focus #intro[open],#intro button{
+ display:block;width:100%;height:100%;max-width:none;max-height:none;margin:0;
+ padding:0;border:0;border-radius:0;box-shadow:none;background:#000;animation:none;filter:none
+}
+#intro::backdrop{background:transparent;backdrop-filter:none}
+#intro video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#intro #introAudio{
+ position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));
+ display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#fff;
+ background:#0008;opacity:0;transition:opacity .2s
+}
+#intro.playing #introAudio{opacity:.8}
+#intro #introAudio:is(:hover,:focus-visible){opacity:1}
+#introAudio[aria-pressed=true] .silent,#introAudio[aria-pressed=false] .audible{display:none}
 </style>
 <script src="./decks.js?v=20261220-1"></script>
 <script src="./onboarding.js?v=20261220-1"></script>
@@ -420,6 +435,64 @@ body.importingTracks .workbench .tracks{width:100%;min-width:0}
 <link rel=stylesheet href="./monitors.css?v=20261220-1">
 <link rel=stylesheet href="./studio.css?v=20261220-1">
 <link rel=icon href="data:,">
+<dialog id=intro aria-label="СТЫК">
+ <button type=button aria-label="Пропустить заставку"><video playsinline aria-hidden=true></video></button>
+ <button type=button id=introAudio aria-label="Звук заставки" aria-pressed=true>
+  <svg aria-hidden=true width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M3 9h4l5-4v14l-5-4H3z"/>
+   <path class=audible d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+   <path class=silent d="m16 10 5 5m0-5-5 5"/>
+  </svg>
+ </button>
+</dialog>
+<script>
+;(()=>{
+ const intro=document.getElementById('intro')
+ const params=new URLSearchParams(location.search)
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches || ['demo','lesson'].some(key=>params.has(key))){
+  intro.remove()
+  return
+ }
+ const video=intro.querySelector('video')
+ const audio=intro.querySelector('#introAudio')
+ const skip=()=>intro.close()
+ intro.querySelector('button').onclick=skip
+ const mute=value=>{
+  video.muted=value
+  audio.setAttribute('aria-pressed',String(!value))
+ }
+ audio.onclick=()=>mute(!video.muted)
+ intro.onclose=()=>{
+  clearTimeout(timeout)
+  video.pause()
+  video.removeAttribute('src')
+  video.load()
+  intro.remove()
+ }
+ // Bound both startup and playback in case the connection stalls.
+ let timeout=setTimeout(skip,3500)
+ video.addEventListener('playing',()=>{
+  intro.classList.add('playing')
+  clearTimeout(timeout)
+  timeout=setTimeout(skip,6500)
+ },{once:true})
+ video.onerror=skip
+ video.onended=()=>{
+  const fade=intro.animate([{opacity:1},{opacity:0}],{duration:260,fill:'forwards'})
+  fade.onfinish=skip
+ }
+ intro.showModal()
+ const clip=matchMedia('(orientation: portrait)').matches?'./intro/portrait':'./intro/landscape'
+ const ultra=Math.max(innerWidth,innerHeight)*devicePixelRatio>2560 && !navigator.connection?.saveData
+ video.src=clip+(ultra?'-4k':'')+'.mp4'
+ video.play().catch(error=>{
+  if(!intro.open)return
+  if(error.name!=='NotAllowedError')return skip()
+  mute(true)
+  video.play().catch(skip)
+ })
+})()
+</script>
 <main>
 <header><button type=button class=brand onclick="goHome()" aria-label="СТЫК — на главную"><svg class=focusOnly aria-hidden=true viewBox="0 0 30 28" width="30" height="28" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M3 12v5m6-10v15m6-19v22m6-17v12m6-9v5"/></svg>СТЫК</button> <span class=tagline>Студия<br>мэшапов</span> <small class=right>СТЕРЕО &nbsp; / &nbsp; 44,1 кГц &nbsp; / &nbsp; ЛОКАЛЬНО</small><button id=mine aria-label="Мои миксы" title="Мои миксы" onclick="library()"><svg class="uiIcon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="18" x="3" y="3" rx="1" />
   <path d="M7 3v18" />
